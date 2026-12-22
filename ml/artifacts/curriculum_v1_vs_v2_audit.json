@@ -1,0 +1,32 @@
+{
+  "v1": {
+    "repo_overlap_count": 0,
+    "ex1_train_rows": 38775,
+    "ex1_orphan_suffix_in_first_4k": 17,
+    "ex2_train_rows": 2500,
+    "ex2_median_lines": 81.0,
+    "ex2_veteran_refactors": 0,
+    "ex3_train_rows": 2000,
+    "ex3_arch_smell_rows": 0,
+    "ex4_train_rows": 638,
+    "ex4_contradictory_request_lines": 71,
+    "ex4_avg_scene_tree_nodes": 1.89,
+    "ex5_train_rows": 2500,
+    "ex5_veteran_style_pairs": 0
+  },
+  "v2": {
+    "repo_overlap_count": 0,
+    "ex1_train_rows": 30316,
+    "ex1_orphan_suffix_in_first_4k": 0,
+    "ex2_train_rows": 2505,
+    "ex2_median_lines": 53.0,
+    "ex2_veteran_refactors": 505,
+    "ex3_train_rows": 2200,
+    "ex3_arch_smell_rows": 440,
+    "ex4_train_rows": 446,
+    "ex4_contradictory_request_lines": 0,
+    "ex4_avg_scene_tree_nodes": 14.28,
+    "ex5_train_rows": 2505,
+    "ex5_veteran_style_pairs": 505
+  }
+}

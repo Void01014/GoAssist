@@ -179,3 +179,73 @@ These live runs directly validate two core GoAssist design choices:
 - **French Synonym Fix (`ml/property_retriever.py`):** Added `zoomer`, `caméra`, `retourne`, `horizontalement`, `désactive`, `gravité` (benchmark remains `Recall@3=95%`, `Recall@5=100%`, `MRR=0.8875`).
 - **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_curriculum.py tests/test_property_and_corpus.py -v` -> `13 passed in 6.21s`.
 - **Status:** Stopped before GPU training awaiting user verification sign-off.
+
+## Data & Training Milestones Roadmap (Zero-Jargon Ablation Plan)
+
+- [x] **Data Milestone 1 — Uncheatable 3-Pillar Scoreboard + Curriculum v2 + Veteran RAG Cookbook (2026-12-22):**
+  - **Extended Static Validator (`mcp_server/static_validator.py`):** Added 8 Godot 3->4 API regression checks (`GD3_DEG2RAD`, `GD3_RAD2DEG`, `GD3_RAND_RANGE`, `GD3_LINEAR_INTERPOLATE`, `GD3_FILE_NEW`, `GD3_TWEEN_NODE`, `GD3_STR2VAR`, `GD3_JSON_PARSE_STATIC`).
+  - **Veteran Idiom Scorer (`ml/veteran_scorer.py`):** Objective best-practices scorer (with fast whole-file regex prechecks) separating `veteran` (`10,533`), `solid` (`7,312`), and `brute_or_basic` (`3,147`) scripts across the 20,992-file corpus and catching `BRUTE_PHYSICS_IN_PROCESS`, `BRUTE_DEEP_REL_PATH`, `BRUTE_RAW_KEY_POLLING`, `BRUTE_SCALE_COLLIDER`, and `BRUTE_MANUAL_DELTA_TIMER`.
+  - **60-FPS Headless Godot 4.7.2 Playtest Harness (`ml/headless_sim.py`):** Runs passing scripts headlessly with `--headless --fixed-fps 60 --log-file ... --quit-after N`, catching real runtime `SCRIPT ERROR:` / `Parse Error:` / `ERROR:` failures that `--check-only` misses (even when Godot exits with code `0`), and verifies 2D/3D movement.
+  - **Read-Only Godot 4 `.tscn` Parser (`ml/tscn_parser.py`):** Fast `os.walk` parser converting real `format=3+` `.tscn` scenes into JSON `SceneTree` + atomic `create_nodes`/`connect_signals` specs (`220` train scenes parsed from `godot-demo-projects` + corpus repos; `0` val leakage).
+  - **Curriculum v2 (`ml/build_curriculum_v2.py` -> `ml/data/curriculum_v2/`, keeping `v1` frozen):**
+    - Inherits exact `v1` `repo_split.json` (`716` train / `79` val, **`repo_overlap_count = 0`**).
+    - **Ex 1 v2 (Structural Block Smart FIM):** `30,316` train / `2,021` val (~`35.32M` tokens; `13,397` whole-function bodies, `1,080` compound blocks, `2,987` API statement blocks, `12,852` declaration blocks).
+    - **Ex 2 v2 (Focused Repair + Veteran Refactors):** `2,505` train / `300` val (`505` brute-force->veteran refactors; median length cut `81.0` -> `53.0` lines).
+    - **Ex 3 v2 (Compiler + Architectural Smell Review):** `2,200` train / `260` val (`1,100` clean / `660` compiler bugs / `440` architectural smells).
+    - **Ex 4 v2 (Zero-Contradiction Multi-Node MCP Tool-Use):** `446` train / `34` val (`202` real `.tscn` hierarchies, avg `14.28` SceneTree nodes, `0` contradictory request labels).
+    - **Ex 5 v2 (Dual-Signal Bootstrap DPO):** `2,505` train / `300` val (`505` veteran-style preference pairs).
+  - **Automated `v1` vs `v2` Audit (`ml/compare_curricula.py` -> `ml/artifacts/curriculum_v1_vs_v2_audit.json`):**
+    - `repo_overlap_count`: `v1=0` | `v2=0`
+    - `ex1_orphan_suffix_in_first_4k`: `v1=17` | `v2=0`
+    - `ex2_median_lines`: `v1=81.0` | `v2=53.0`
+    - `ex2_veteran_refactors`: `v1=0` | `v2=505`
+    - `ex3_arch_smell_rows`: `v1=0` | `v2=440`
+    - `ex4_contradictory_request_lines`: `v1=71` | `v2=0`
+    - `ex4_avg_scene_tree_nodes`: `v1=1.89` | `v2=14.28`
+    - `ex5_veteran_style_pairs`: `v1=0` | `v2=505`
+  - **Veteran RAG Cookbook (`rag/seed_docs/Godot_4_Veteran_Architecture_Cookbook.md` + `pipelines/rag_etl.py`):** 8 official Godot 4 veteran pattern sections with preserved `Source:` URLs; rebuilt ChromaDB (`19` docs, `87` chunks, **`Recall@1/3/5 = 100.00%`, `MRR = 1.0000`**).
+  - **3-Pillar Scoreboard (`ml/benchmark_godot4.py`):** Expanded to `25` GDScript tasks (10 core + 5 GD3 core + 5 veteran traps + 5 GD3 extended/architecture) + `10` Architect tasks + offline `evaluate_script_suite()`.
+  - **Verification:** `ruff check .` -> `All checks passed!`; `pytest -v` -> **`33 passed, 1 warning in 52.89s`**; `benchmark_godot4 --run-name milestone1_check` -> `Recall@1=80.00%, Recall@3=95.00%, Recall@5=100.00%, MRR=0.8875`.
+  - **Next (Stop here for user inspection):** User inspects Milestone 1 outputs (`v1` vs `v2` audit, headless sim, Cookbook RAG) before starting Data Milestone 2.
+- [x] **Data Milestone 2A — Local CUDA QLoRA Stack + Untrained Base `1.5B` Scoreboard (`v0`) + GPU Smoke Tests (2026-12-22):**
+  - **Installed GPU Stack (`.venv`):** `torch==2.6.0+cu124` (`cuda: True`, `bf16: True`, `NVIDIA RTX 2000 Ada Generation Laptop GPU` 8 GB), `transformers==5.27.1`, `peft==0.22.0`, `bitsandbytes==0.51.0`, `trl==1.20.0`, `accelerate==1.16.0`, `datasets==5.2.0`.
+  - **Fixed `transformers 5.27.1` Windows Crash:** Added `use_kernels=False` in `ml/benchmark_godot4.py`, `ml/train_qlora_vast.py`, and `ml/generate_dpo_pairs.py` (prevents auto-loading Linux-only `liger-kernels`/`triton`).
+  - **Added Trainer Controls (`ml/train_qlora_vast.py`):** `--max-steps`, `--max-train-samples`, `--max-val-samples`; upgraded `ml/benchmark_godot4.py` with `--include-architect` and `bf16` compute dtype.
+  - **Untrained Base `Qwen2.5-Coder-1.5B-Instruct` Baseline (`v0` -> `ml/artifacts/benchmark_base_1.5b_v0.json`):**
+    - Property Lookup (`n=20`): `Recall@1=80.00%`, `Recall@3=95.00%`, `Recall@5=100.00%`, `MRR=0.8875`
+    - Architect Multi-Node JSON (`n=10`): **`SchemaValid=0.00%`, `ExactMatch=0.00%`**
+    - 3-Pillar GDScript (`n=25`, all 25 CLI-verified by Godot 4.7.2): **`Compile=16.00%` (4/25)**, **`GD3Regressions=52.00%` (13/25)**, **`HeadlessRuntime=75.00%` (3/4 compiled — `anim_sprite_state` compiled yet crashed at runtime!)**, **`VeteranScore=0.092 / 1.000`** (`fix_physics_in_process_smell` compiled with `0.00` veteran score)
+  - **Real RTX 2000 Ada 5-Step Stacked Smoke Tests (All Passed, Zero OOM, MLflow Logged):**
+    - Stage 1 `fim` (`--fim-middle-only-loss`): `109.5s` (`~21.9s/step`), `train_loss=0.9797`
+    - Stage 2 `sft` (`--init-adapter` stacked on `fim`): `104.8s` (`~21.0s/step`), `train_loss=0.2834`
+    - Stage 3 `dpo` (`--init-adapter` stacked on `sft`): `243.9s` (`~48.8s/step`), `loss: 0.6931 -> 0.6536`, `rewards/accuracies: 0.0 -> 1.0`, `rewards/margins: 0.0 -> +0.088`
+    - Temporary smoke adapters deleted after verification.
+- [ ] **Data Milestone 2B — Model-Surprise Filter (`v2.5`: score `v2` Smart FIM spans with base `1.5B` loss, drop mastered/impossible tails)**
+
+## Flagship Ceiling Leaderboard — OpenRouter Frontier Models vs. Local `1.5B` (`v0`) (2026-12-22)
+
+Evaluated all 5 frontier models against the exact same **25 Godot 4.7.2 CLI + 60-FPS Headless Runtime + Veteran Score tasks** and **10 Architect JSON tasks** (`ml/artifacts/flagship_leaderboard.json`, total spend **`$1.1997 / $1.50 cap`**):
+
+| Model | Compile (25) | Headless Sim | Veteran Score | GD3 Regressions | Architect JSON (10)* | Cost ($) |
+|---|---:|---:|---:|---:|---:|---:|
+| `local: Qwen2.5-Coder-1.5B (v0 base)` | `16.0%` | `75.0%` | `0.092` | `52.0%` | `0%` | local (`$0`) |
+| `google/gemini-4-neon` | `88.0%`** | `100.0%` | `0.525` | `0.0%` | `0%` | `$0.6192` |
+| `deepseek/deepseek-v4-pro-0813` | `96.0%` | `100.0%` | `0.467` | `0.0%` | `0%` | `$0.0715` |
+| `qwen/qwen4-max` | `96.0%` | `91.7%` | **`0.661`** | `0.0%` | `0%` | `$0.1077` |
+| `openai/gpt-6.3-astra` | **`100.0%`** | **`100.0%`** | `0.556` | `0.0%` | `0%` | `$0.2486` |
+| `anthropic/claude-sonnet-5.6` | **`100.0%`** | **`100.0%`** | `0.634` | `0.0%` | `0%` | `$0.1526` |
+
+- **\*Honest Architect Caveat:** `_SYSTEM_ARCHITECT` did not spell out the exact Pydantic field names (`goal`, `intent`, `modify_properties`), so all 5 zero-shot flagships invented their own valid-looking JSON schemas (`actions`, `plan_id`, etc.) and scored `0%`. That proves zero-shot schema mismatch without prompt-injection of the contract, NOT inability to emit JSON.
+- **\*\*Honest `gemini-4-neon` Caveat:** All 3 failures (`camera_shake`, `vet_hitbox_resize` empty; `health_component` truncated mid-`if`) hit the `max_tokens=3000` reasoning budget ceiling before finishing code output.
+- **Notable Real Flagship Failures Caught:** `deepseek/deepseek-v4-pro-0813` failed compiling `vet_coin_signal_up`; `qwen/qwen4-max` failed compiling `vet_hitbox_resize` and crashed 2 passing scripts at runtime in the 60-FPS headless playtest (`timer_spawner` assert, `hud_canvaslayer` `%StatusLabel`).
+- **Key Strategic Insight:** Even top frontier models achieve `0.467–0.661` veteran score, while `local 1.5B (v0)` starts at `16%` compile / `0.092` veteran / `52%` GD3 regressions — giving us a crystal-clear **Gold Ceiling (`100%` compile, `100%` sim, `0.63–0.66+` veteran)** for Milestones 2B–5.
+- [ ] **Data Milestone 3 — Laptop `1.5B` Controlled Bake-Off (`v1` vs `v2` vs `v2.5` in MLflow + 3-Pillar Scoreboard)**
+- [ ] **Data Milestone 4 — Self-Play Compiler & Veteran Preference Training (`v3` DPO) + Live Agent Property Retriever Wiring**
+- [ ] **Data Milestone 5 — Final One-Shot Vast.ai `Qwen2.5-Coder-7B-Instruct` Production Run (< $10 of $25 budget) & Before/After Defense Report**
+
+## Living Engineering Journal (`.docx`)
+- **Word Document:** `GOASSIST_ENGINEERING_JOURNAL.docx` (seeded with `ENTRY-01` through `ENTRY-08` covering the full architecture, real failures, pivots, corpus curation, and Data Milestone 1).
+- **Milestone 1 Presentation:** `GOASSIST_MILESTONE_1_PRESENTATION.pptx` (10-slide clean widescreen deck for Milestone 1 of 5, built via `.venv\Scripts\python.exe -m ml.build_milestone1_deck`).
+- **Source Ledger & CLI:** `ml/data/journal_entries.json` + `ml/engineering_journal.py`.
+- **Rule for every future milestone/experiment:** append a new chronological entry via:
+  `.venv\Scripts\python.exe -m ml.engineering_journal add --title "..." --phase "..." --tag "..." --context "..." --thought "..." --failed "Name::What went wrong::Fix" --succeeded "..." --next "..."`

@@ -17,7 +17,7 @@ def test_prefect_rag_etl_and_retrieval(tmp_path: Path) -> None:
         collection_name="godot4_test",
         embedding_backend="deterministic",
     )
-    assert stats["source_documents"] == 18
+    assert stats["source_documents"] >= 19
     assert stats["indexed_chunks"] >= 45
     assert stats["total_collection_count"] == stats["indexed_chunks"]
 

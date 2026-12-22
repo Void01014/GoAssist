@@ -92,7 +92,13 @@ def _sample_hf_peft(
 
     bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)
     tok = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
-    base = AutoModelForCausalLM.from_pretrained(model_name, quantization_config=bnb, device_map="auto", trust_remote_code=True)
+    base = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        quantization_config=bnb,
+        device_map="auto",
+        trust_remote_code=True,
+        use_kernels=False,
+    )
     model = PeftModel.from_pretrained(base, adapter_path) if adapter_path else base
     model.eval()
 

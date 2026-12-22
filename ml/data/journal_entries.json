@@ -1,0 +1,343 @@
+[
+  {
+    "entry_id": "ENTRY-01",
+    "timestamp_utc": "2026-12-18",
+    "title": "Genesis & The Core Bet — Why Generic LLMs Break Godot 4",
+    "milestone_or_phase": "Milestones 1–6 (Core Architecture)",
+    "status_tag": "Architecture",
+    "context_and_trigger": "Starting GoAssist as a senior AI engineering capstone (Projet Fil Rouge). Generic coding LLMs consistently fail on Godot 4 for two fundamental reasons: (1) they mix deprecated Godot 3 syntax with Godot 4 APIs, and (2) they corrupt `.tscn` scene files whenever they try to edit them as raw text.",
+    "thought_chain": [
+      "Forbid the LLM from ever editing `.tscn` files as raw text — force every scene mutation through typed, undoable atomic tools inside a real Godot 4 EditorPlugin speaking local TCP JSON-RPC (`127.0.0.1:6543`) to a Python MCP server.",
+      "Keep the MCP contract engine-agnostic so a future engine connector (e.g., Unreal Engine) can replace Godot without rewriting the AI core.",
+      "Put a fast (<50 ms) supervised ML intent/complexity classifier *in front of* the LLM agents to guide routing, RAG retrieval, and Evidently AI drift tracking.",
+      "Split AI reasoning across 4 specialized LangGraph agents (Architecte, Constructeur de scène, Codeur GDScript, Réviseur & Débogueur) with a bounded self-correction loop (`max_retries = 2`) backed by static validation.",
+      "Build a swappable LLM adapter (`vllm`, `ollama`, `mock`) so local dev and CI run at zero GPU cost while production swaps cleanly to Vast.ai vLLM.",
+      "Wrap the whole system in production MLOps: FastAPI + JWT/OAuth2 + Prometheus `/metrics`, React/Vite/Tailwind dark console, MLflow tracking, Grafana dashboard, Evidently AI drift reports, Docker Compose, and GitHub Actions CI."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "pandas 3.1.2 + evidently 0.7.23",
+        "what_went_wrong": "`evidently` crashed on import with `cannot import name 'infer_dtype_from_object'`.",
+        "lesson_or_fix": "Pinned `pandas>=2.2,<3.0` (`2.3.3` installed) in `pyproject.toml`."
+      },
+      {
+        "experiment_or_bug": "mcp 2.3.0 import path",
+        "what_went_wrong": "API changed from `FastMCP` to `from mcp.server.mcpserver import MCPServer`.",
+        "lesson_or_fix": "Updated `mcp_server/server.py` to use the official `MCPServer` class."
+      },
+      {
+        "experiment_or_bug": "mlflow 3.18.2 file store deprecation",
+        "what_went_wrong": "Local `./mlruns` filesystem store emitted deprecation errors on newer MLflow.",
+        "lesson_or_fix": "Switched default tracking URI to SQLite (`sqlite:///mlflow.db`)."
+      },
+      {
+        "experiment_or_bug": "Frontend postcss peer conflict & Vite types",
+        "what_went_wrong": "TypeScript/npm build choked on `postcss` version mismatch and missing `import.meta.env` types.",
+        "lesson_or_fix": "Pinned `postcss` to `^8.4.49` and added `frontend/src/vite-env.d.ts`."
+      }
+    ],
+    "what_succeeded": [
+      "Complete 6-layer monorepo built end-to-end with zero placeholder stubs.",
+      "Initial test suite: `ruff check .` passed; `pytest` -> 13/13 passed in 47.62s.",
+      "RAG baseline (18 seed docs, 78 chunks): Recall@1/3/5 = 100.00%, MRR = 1.0000.",
+      "ML Intent Classifier: LogisticRegression winner -> test macro-F1 = 1.0, 5.421 ms CPU inference.",
+      "React frontend built cleanly (`tsc && vite build` in 2.65s); Docker Compose config valid."
+    ],
+    "next_decision": "Connect GoAssist to a REAL live Godot 4.7.2 project with a local Qwen model to see what breaks outside mock mode."
+  },
+  {
+    "entry_id": "ENTRY-02",
+    "timestamp_utc": "2026-12-18",
+    "title": "First Contact With Real Godot 4.7.2 — The `\\0` Crash & The \"RandomTexture\" Incident",
+    "milestone_or_phase": "Live Integration Testing",
+    "status_tag": "Live Failure & Fix",
+    "context_and_trigger": "Installed `addons/goassist_bridge` into a real Godot 4.7.2 project (`C:\\Users\\ycode\\Documents\\go-assist`) and switched `.env` from `mock` mode to local Ollama (`qwen2.5-coder:14b`) + live bridge.",
+    "thought_chain": [
+      "First test confirmed the live TCP JSON-RPC bridge connected cleanly (`ping` -> `Godot 4.7.2 | Scene: res://main.tscn`, `get_scene_tree` worked).",
+      "When asking for a player texture/shape, the un-tuned model failed hilariously — first telling the user to drag `icon.svg` manually, then creating a useless child node literally named `RandomTexture`.",
+      "Investigating why exposed TWO real connector/schema blind spots: (1) our bridge could not deserialize `res://` resource paths or instantiate `Shape2D` resources, and (2) `ArchitecturePlan` could only create *new* nodes — it had no `modify_properties` action to edit *existing* nodes.",
+      "Upgraded `_deserialize_value()` in `goassist_bridge.gd` (with `ResourceLoader.load()` and `CircleShape2D`/`RectangleShape2D`/`CapsuleShape2D`) and added `PropertyUpdateSpec` + `modify_properties` to `agents/schemas.py` and `agents/graph.py`."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "goassist_bridge.gd line 328 null-byte check",
+        "what_went_wrong": "Godot 4.7.2 refused to load the plugin because `path.contains(\"\\0\")` is an invalid escape sequence in GDScript 4.",
+        "lesson_or_fix": "Replaced with `path.to_utf8_buffer().has(0)` and verified `EXIT:0` via Godot `--check-only`."
+      },
+      {
+        "experiment_or_bug": "Asking model to add a texture",
+        "what_went_wrong": "`qwen2.5-coder:14b` created a literal empty node named `RandomTexture` instead of setting `Sprite2D.texture`.",
+        "lesson_or_fix": "Added `modify_properties` to `ArchitecturePlan` and resource deserialization to the bridge."
+      },
+      {
+        "experiment_or_bug": "Unscaled ML complexity features",
+        "what_went_wrong": "Casual phrasing like 'add a random texture so I can see him moving' got misclassified as `high` complexity.",
+        "lesson_or_fix": "Wrapped `DomainFeatureExtractor` in `StandardScaler()` and expanded French/casual regex cues."
+      }
+    ],
+    "what_succeeded": [
+      "Live bridge verified end-to-end inside Godot 4.7.2 with undoable editor actions.",
+      "`\"give the player OC.png as texture\"` succeeded live in Godot 4.7.2 after adding `modify_properties` + `ResourceLoader.load()`."
+    ],
+    "next_decision": "Keep testing real gameplay prompts (movement scripts) on un-tuned `qwen2.5-coder:14b` to gather concrete baseline failure logs before fine-tuning."
+  },
+  {
+    "entry_id": "ENTRY-03",
+    "timestamp_utc": "2026-12-18",
+    "title": "Smoking-Gun Baseline Evidence — Un-Tuned `qwen2.5-coder:14b` Exhausts Retries",
+    "milestone_or_phase": "Baseline Evidence Log",
+    "status_tag": "Empirical Baseline",
+    "context_and_trigger": "Ran real Godot 4.7.2 movement prompts through `qwen2.5-coder:14b` before any fine-tuning to measure how badly an un-tuned 14B code model actually fails in practice.",
+    "thought_chain": [
+      "Observed 4 logged live runs: 2 structural mistakes (`PlayerSprite` with no texture; literal `RandomTexture` node), 1 saved by Agent 4 retry (101.7s), and 1 total retry exhaustion (159.1s).",
+      "In the exhausted run (`2026-12-18T17:17:13Z`), even after Agent 4 explicitly reported Godot 4 errors across 2 retries, `qwen2.5-coder:14b` STILL kept repeating Godot 3 `CharacterBody2D` hallucinations on all 3 attempts.",
+      "This proved two capstone theses simultaneously: (1) static validation + bounded self-correction successfully *protected* the project from broken code (`UNCERTAIN`, `confidence: 0.3`), and (2) prompting alone cannot erase deep Godot 3 pretraining habits — we need real Godot 4 training data."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Un-tuned qwen2.5-coder:14b on CharacterBody2D",
+        "what_went_wrong": "Repeated `Member \"velocity\" redefined` and `Too many arguments for \"move_and_slide()\" call` on all 3 attempts (159.1s, `UNCERTAIN`).",
+        "lesson_or_fix": "Logged exact Godot 4.7.2 CLI errors in PROGRESS.md as hard before-training evidence justifying QLoRA + Compiler-DPO."
+      }
+    ],
+    "what_succeeded": [
+      "Agent 4 (Réviseur) caught every Godot 3 regression using real Godot 4.7.2 CLI errors and refused to corrupt `scripts/player.gd`.",
+      "Gave us an honest, concrete real-world motivation for investing heavily in data engineering rather than chasing prompt tweaks."
+    ],
+    "next_decision": "Stop tweaking boilerplate and pivot fully to the #1 lever: **building genuinely great Godot 4 training data**."
+  },
+  {
+    "entry_id": "ENTRY-04",
+    "timestamp_utc": "2026-12-21",
+    "title": "First-Principles Data Pivot — Rejecting Synthetic Templates & Game Decompilation",
+    "milestone_or_phase": "Data Strategy Rethink",
+    "status_tag": "Strategic Pivot",
+    "context_and_trigger": "Reviewing the initial 300-row `prepare_lora_dataset.py` synthetic `prompt -> code` dataset revealed it felt small, wacky, and unstable. Meanwhile, we confirmed laptop hardware (`RTX 2000 Ada 8 GB VRAM`, `32 GB RAM`) and a `$25` Vast.ai budget.",
+    "thought_chain": [
+      "Realized a core truth about fine-tuning: you cannot beat big labs at general coding logic with a solo budget, so teach the model two focused things instead — (1) the real **Godot 4 coding language**, and (2) **meta-awareness of engine nodes, properties, and signals**.",
+      "Considered downloading/decompiling commercial games to gather real GDScript, but rejected it on EULA, copyright, and capstone jury provenance grounds. Permissively licensed open-source Godot 4 repos (`MIT`, `Apache-2.0`, `BSD`, `CC0`, `ISC`, `Unlicense`, `Zlib`) give massive legal volume.",
+      "To teach engine meta-awareness directly from the source of truth, dumped `extension_api.json` (1,036 classes) and 1,036 official XML docs straight out of `Godot_v4.7.2-stable_win64.exe`.",
+      "Built `ml/property_retriever.py` indexing 4,665 exact Godot 4.7.2 symbols (4,162 properties + 503 signals across 649 classes) with casual EN/FR gameplay synonyms."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Small synthetic `prompt -> code` SFT format (300 rows)",
+        "what_went_wrong": "Low diversity makes the model memorize prompt templates instead of genuinely learning Godot 4 APIs.",
+        "lesson_or_fix": "Abandoned naive template SFT in favor of a large, strictly cleaned open-source corpus + staged targeted exercises."
+      },
+      {
+        "experiment_or_bug": "Decompiling commercial games idea",
+        "what_went_wrong": "Legal/EULA risk and un-defensible provenance for an academic capstone.",
+        "lesson_or_fix": "Adopted a strict SPDX permissive license whitelist with full `provenance_manifest.json` tracking."
+      }
+    ],
+    "what_succeeded": [
+      "Dumped exact Godot 4.7.2 API (`1,036` classes, `1,036` XML docs) locally from the real engine binary.",
+      "`GodotPropertyRetriever` (4,665 exact symbols) scored **Recall@1 = 80%, Recall@3 = 95%, Recall@5 = 100%, MRR = 0.8875** on 20 casual human phrases (e.g., 'make it bouncy' -> `PhysicsMaterial.bounce`).",
+      "Confirmed local RTX 2000 Ada (8 GB VRAM, bf16 capable) can run fast `1.5B` ablations free before spending Vast.ai credits on `7B`."
+    ],
+    "next_decision": "Scale up legal open-source Godot 4 repo harvesting in batches, auditing garbage between every batch and tightening the cleaning script."
+  },
+  {
+    "entry_id": "ENTRY-05",
+    "timestamp_utc": "2026-12-21 to 2026-12-22",
+    "title": "Industrial 1,200-Repo Harvest & Iterative Garbage Hunting",
+    "milestone_or_phase": "Corpus Batches 1–3",
+    "status_tag": "Scale & Data Hygiene",
+    "context_and_trigger": "Scaled iteratively from 5 repos -> 44 -> 300 -> 700 -> 1,200 permissively licensed GitHub repos, auditing what junk crept in after every batch instead of blindly trusting repo counts.",
+    "thought_chain": [
+      "Used GitHub API star-sharded discovery + 8-worker blobless sparse checkout downloading ONLY `*.gd` and `project.godot` — keeping 1,203 repos at just **1,177.1 MB** total disk usage.",
+      "Batch 1 (300 repos) audit exposed boilerplate templates, `pass`-only stubs, minified files, and tutorial clones -> built `ml/data_cleaning.py` with editor boilerplate filters and pure-NumPy MinHash LSH near-deduplication (5-token shingles, >= 0.80 similarity).",
+      "Batch 2 (700 repos) audit exposed sneaky garbage: huge unit-test suites (`BlastTest`, `GdUnitTestSuite`, `GutTest`) and generated API DTO wrappers (`TwitchData`, `DataRequestHandler`, pure `from_json`/`to_dict`) -> added `is_test_or_harness_file`, `is_generated_dto_or_schema`, and `max_files_per_repo=150`.",
+      "Batch 3 (1,200 repos) deep audit caught one last subtle test base (`GSGameCheckSuite`) -> patched into both `data_cleaning.py` and `build_curriculum.py`, leaving **20,992** clean unique Godot 4 files across 795 repos."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "`foxssake/netfox` directory named `nohub.gd`",
+        "what_went_wrong": "`collect_godot4_corpus.py` crashed with `PermissionError` trying to read a directory ending in `.gd` as a file.",
+        "lesson_or_fix": "Added `if not gd_file.is_file(): continue` guard in the harvester."
+      },
+      {
+        "experiment_or_bug": "Hidden junk in 300- and 700-repo scans",
+        "what_went_wrong": "Out of 72,385 scanned `.gd` files, over 70% were non-Godot-4 (`19,084`), unit tests (`8,907`), over-cap mega-repos (`6,263`), stubs (`6,153`), >500-line files (`3,001`), exact dups (`2,360`), noise (`2,014`), static fails (`1,456`), DTOs (`1,246`), or near-dups (`819`).",
+        "lesson_or_fix": "Every scan led to a concrete deterministic filter — turning raw volume into high-signal Gold-tier code (`73.1%` Gold)."
+      }
+    ],
+    "what_succeeded": [
+      "1,200 repos discovered, 1,148/1,149 cloned (0 failures in Batch 3), 1,177.1 MB total footprint.",
+      "72,385 `.gd` files cleaned down to **21,056 accepted files** (**20,992** after `GSGameCheckSuite` removal; **15,397 Gold-tier / 73.1%**).",
+      "Top 18 `extends` classes verified to be 100% genuine Godot 4 native classes."
+    ],
+    "next_decision": "Treat this clean 20,992-file corpus as a *source mine* for targeted exercises rather than wasting GPU compute on 100% raw next-token CPT."
+  },
+  {
+    "entry_id": "ENTRY-06",
+    "timestamp_utc": "2026-12-22",
+    "title": "From Raw CPT to Multi-Exercise Staged Curriculum (`v1`)",
+    "milestone_or_phase": "Curriculum v1 (Frozen Baseline)",
+    "status_tag": "Curriculum Design",
+    "context_and_trigger": "Aligned on the core training insight: Qwen2.5-Coder already knows general syntax (`for`, `if`, `var`). Raw next-token CPT wastes ~70–80% of gradients on easy boilerplate tokens and risks harming `-Instruct` formatting.",
+    "thought_chain": [
+      "Locked a strict **repo-first split** (`716` train repos / `79` val repos, `repo_overlap_count = 0`) BEFORE generating any exercise so validation stays 100% leak-free.",
+      "Designed a 3-stage, 5-exercise curriculum: **Stage 1** Ex 1 Targeted Smart FIM (middle-only loss masking), **Stage 2** SFT (Ex 2 Repair + Ex 3 balanced 50/50 Review for Agent 4 + Ex 4 catalog-grounded MCP Tool-Use for Agent 1, assistant-only loss masking), and **Stage 3** Ex 5 Compiler-in-the-Loop DPO.",
+      "Upgraded `ml/train_qlora_vast.py` with `--mode cpt|fim|sft|dpo`, `--preset local-1.5b|vast-7b`, `--packing`, `--fim-middle-only-loss`, and `--init-adapter` so stages stack cleanly.",
+      "Added `ml/generate_dpo_pairs.py` to sample completions and pair real `Godot_v4.7.2 --check-only` passes (`chosen`) against real compile failures (`rejected`)."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Early Ex 1 Smart FIM masking header lines",
+        "what_went_wrong": "First pass occasionally masked top-of-file `extends` / `@warning_ignore` lines instead of body API logic.",
+        "lesson_or_fix": "Added `_HEADER_LINE_RE` guard so Smart FIM only masks body spans."
+      },
+      {
+        "experiment_or_bug": "Early Ex 4 weight & French gaps",
+        "what_went_wrong": "Ex 4 was only 2.8% of SFT and missed French verbs like `zoomer`/`caméra`/`retourne`.",
+        "lesson_or_fix": "Expanded Ex 4 to 638 train / 87 val (12.4% of SFT) and added French synonyms to `property_retriever.py`."
+      }
+    ],
+    "what_succeeded": [
+      "Built frozen `v1` baseline in `ml/data/curriculum/`: Ex 1 `38,775` train (~45.5M tok), Ex 2 `2,500`, Ex 3 `2,000` (1000/1000), Ex 4 `638`, Ex 5 bootstrap `2,500`.",
+      "Verified zero repo overlap (`repo_overlap_count = 0`), `ruff` clean, 13/13 curriculum & corpus tests passing."
+    ],
+    "next_decision": "Before running GPU training, inspect raw `v1` samples honestly and design an enhanced `v2` for a controlled `v1` vs `v2` ablation."
+  },
+  {
+    "entry_id": "ENTRY-07",
+    "timestamp_utc": "2026-12-22",
+    "title": "Auditing Raw `v1` & Solving \"Veteran Godot AI Without a Human GDScript Expert\"",
+    "milestone_or_phase": "Data Audit & Ablation Design",
+    "status_tag": "Audit & Breakthrough",
+    "context_and_trigger": "Reading raw JSONL rows from `v1` exposed real hidden bugs, AND sparked two key questions: (1) how to stop an LLM from writing brute-force Python-in-Godot instead of veteran Godot tricks, and (2) is this achievable when the developer just started learning GDScript?",
+    "thought_chain": [
+      "Realized a human GDScript professor is NOT required if we replace manual code grading with **4 objective automatic supervisors**: (1) real `Godot_v4.7.2` compiler + ClassDB, (2) official Godot 4 Best-Practices rules + veteran open-source repos/scenes, (3) 60-FPS headless Godot playtesting, and (4) keeping `v1` frozen so `v1` vs `v2` is scored honestly on one locked scoreboard.",
+      "Decided to divide the remaining work into **5 motivating, testable milestones** so we hit real verifiable checkpoints before spending any Vast.ai GPU credits."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "v1 Ex 4 boolean/value label bug",
+        "what_went_wrong": "Crossing valueless phrases with `[True, False]` created **71 contradictory request labels** (e.g., `'flip NPC/Sprite2D horizontally'` labeled `flip_h: false`).",
+        "lesson_or_fix": "Rewrote Ex 4 in `v2` with explicit semantic pairings and a hard assertion forbidding duplicate contradictory prompts."
+      },
+      {
+        "experiment_or_bug": "v1 Ex 1 orphan FIM cuts & Ex 2 bloat",
+        "what_went_wrong": "Random 1–7 line windows caused **17 orphaned `elif`/`else:` suffixes** in the first 4k rows; Ex 2 median file length was **81 lines** (high copy-paste waste).",
+        "lesson_or_fix": "Replaced random slicing with structural whole-function/block masking and focused Ex 2 on 12–115 line scripts + veteran refactors."
+      },
+      {
+        "experiment_or_bug": "v1 Ex 4 toy SceneTrees & Ex 3 blind spots",
+        "what_went_wrong": "Average SceneTree was only **1.89 nodes**, and Ex 3 never taught Agent 4 to flag brute-force architectural smells.",
+        "lesson_or_fix": "Added real `.tscn` parsing (14.28 avg nodes) and 440 architectural smell review rows in `v2`."
+      }
+    ],
+    "what_succeeded": [
+      "Caught 5 concrete dataset weaknesses *before* wasting a single GPU hour training on flawed `v1` labels.",
+      "Defined a crystal-clear, jargon-free 5-milestone ablation roadmap from Scoreboard -> Local `1.5B` Bake-off -> `$25` Vast.ai `7B` final run."
+    ],
+    "next_decision": "Execute **Data Milestone 1**: build the 3-Pillar Uncheatable Scoreboard, Veteran Scorer, Headless Sim, `.tscn` Parser, Veteran RAG Cookbook, and `Curriculum v2` — then stop for inspection."
+  },
+  {
+    "entry_id": "ENTRY-08",
+    "timestamp_utc": "2026-12-22",
+    "title": "Data Milestone 1 Completed — 3-Pillar Scoreboard, Headless Sim & `Curriculum v2`",
+    "milestone_or_phase": "Data Milestone 1",
+    "status_tag": "Milestone Completed",
+    "context_and_trigger": "Built and verified all automated judges and the enhanced Veteran `Curriculum v2` (`ml/data/curriculum_v2/`), keeping `v1` (`ml/data/curriculum/`) 100% frozen for side-by-side ablation.",
+    "thought_chain": [
+      "Added 8 extended Godot 3->4 checks (`deg2rad`, `rad2deg`, `rand_range`, `.linear_interpolate`, `File.new`, `Tween.new`, `str2var`, static `JSON.parse`) to `static_validator.py`.",
+      "Built `ml/veteran_scorer.py` encoding official Godot 4 Best Practices — ranked all 20,992 corpus scripts into **10,533 Veteran**, **7,312 Solid**, and **3,147 Brute/Basic**.",
+      "Built `ml/headless_sim.py` (60-FPS invisible Godot 4.7.2 playtester), `ml/tscn_parser.py` (read-only `format=3+` `.tscn` -> JSON SceneTree + atomic MCP specs), `Godot_4_Veteran_Architecture_Cookbook.md` (RAG), and `ml/compare_curricula.py`.",
+      "Expanded `ml/benchmark_godot4.py` into a **3-Pillar Uncheatable Scoreboard**: 25 GDScript tasks (compile + headless runtime + veteran score) + 10 multi-node Architect tasks + 20 casual Property phrases."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Godot 4.7.2 exit code `0` on runtime errors",
+        "what_went_wrong": "`--headless --quit-after` returns `returncode == 0` even when `SCRIPT ERROR:` crashes every frame, AND variable-rate headless timing skipped `_physics_process` ticks.",
+        "lesson_or_fix": "Added `--fixed-fps 60 --log-file`, deduplicated `SCRIPT ERROR:` / `ERROR:` log parsing, and moved `GOASSIST_SIM_SUMMARY` to `_exit_tree()`."
+      },
+      {
+        "experiment_or_bug": "Slow `Path.rglob('*.tscn')` & slow per-line regex loop",
+        "what_went_wrong": "`rglob` walked `.git/` internals across 1,203 repos (>30s), and `veteran_scorer.py` ran 8 regexes per line across 20,992 files (52.5s).",
+        "lesson_or_fix": "Switched to `.git`-pruned `os.walk` and whole-file regex prechecks before scanning lines."
+      },
+      {
+        "experiment_or_bug": "Old test expectation & auto-stubbed node in sim test",
+        "what_went_wrong": "`tests/test_rag.py` expected exactly 18 docs (now 19 with Cookbook), and the sim error test used `$DoesNotExist` which our smart stubber helpfully created.",
+        "lesson_or_fix": "Updated doc test to `>= 19` and tested a true runtime bug (`dyn.nonexistent_godot_method_xyz()`) that passes `--check-only` yet crashes at runtime."
+      }
+    ],
+    "what_succeeded": [
+      "`v1` -> `v2` Audit wins: repo overlap `0 -> 0`; orphan FIM cuts `17 -> 0`; Ex 2 median lines `81.0 -> 53.0`; veteran refactors `0 -> 505`; Ex 3 arch-smell reviews `0 -> 440`; Ex 4 contradictory labels `71 -> 0`; Ex 4 avg SceneTree nodes `1.89 -> 14.28` (202 real `.tscn` scenes); Ex 5 veteran DPO pairs `0 -> 505`.",
+      "RAG rebuilt with Veteran Cookbook: **19 docs, 87 chunks, Recall@1/3/5 = 100.00%, MRR = 1.0000**.",
+      "Full verification: `ruff check .` -> `All checks passed!`; `pytest -v` -> **33 passed, 1 warning in 52.89s**.",
+      "Property benchmark report saved (`benchmark_milestone1_check.json`): Recall@1 = 80.00%, Recall@3 = 95.00%, Recall@5 = 100.00%, MRR = 0.8875."
+    ],
+    "next_decision": "User inspects Milestone 1 outputs (and this living Word journal), then launch **Data Milestone 2**: install CUDA PyTorch in `.venv`, run untrained `Qwen2.5-Coder-1.5B` baseline on the 3-Pillar Scoreboard, and run a 10-step GPU smoke test."
+  },
+  {
+    "entry_id": "ENTRY-09",
+    "timestamp_utc": "2026-12-22",
+    "title": "Data Milestone 2A Completed — Local RTX 2000 Ada Ready, Brutal v0 Baseline & 3-Stage Smoke Tests",
+    "milestone_or_phase": "Data Milestone 2A",
+    "status_tag": "Milestone Completed",
+    "context_and_trigger": "Split Milestone 2 into 2A (GPU stack, honest v0 baseline, 3-stage smoke tests) and 2B (model-surprise filtering v2.5) so results stay crisp. Installed CUDA PyTorch cu124 + transformers 5.27.1 + peft 0.22.0 + bitsandbytes 0.51.0 + trl 1.20.0 on the RTX 2000 Ada (8 GB VRAM).",
+    "thought_chain": [
+      "Benchmarked untrained Qwen2.5-Coder-1.5B-Instruct on the full 3-Pillar Scoreboard (25 GDScript tasks, all 25 CLI-verified by real Godot 4.7.2) + 10 multi-node Architect tasks so every future model has an uncheatable before-number.",
+      "Added --max-steps and --max-train-samples to train_qlora_vast.py and verified stacked Stage 1 (FIM middle-only) -> Stage 2 (SFT assistant-only) -> Stage 3 (DPO) on real GPU hardware before launching any long training run."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "transformers 5.27.1 auto-loading liger-kernels/triton",
+        "what_went_wrong": "Crashed on Windows with ModuleNotFoundError: No module named 'triton' right after loading all 338 Qwen weights.",
+        "lesson_or_fix": "Passed use_kernels=False in benchmark_godot4.py, train_qlora_vast.py, and generate_dpo_pairs.py."
+      },
+      {
+        "experiment_or_bug": "Untrained 1.5B baseline performance",
+        "what_went_wrong": "Passed only 4/25 GDScript tasks (16%), hit 52% Godot 3 regressions, scored 0.092 veteran score, failed 100% of Architect JSON tasks (0/10), and anim_sprite_state compiled yet crashed in headless playtest!",
+        "lesson_or_fix": "Exactly proves why GoAssist needs both the 3-Pillar exam and staged fine-tuning."
+      }
+    ],
+    "what_succeeded": [
+      "v0 Baseline saved to ml/artifacts/benchmark_base_1.5b_v0.json (Compile=16%, Runtime=75%, Veteran=0.092, GD3=52%, Architect=0%).",
+      "All 3 stacked QLoRA stages ran cleanly on RTX 2000 Ada (8 GB, zero OOM): FIM 109.5s (loss 0.9797), SFT 104.8s (loss 0.2834), DPO 243.9s (loss 0.6931->0.6536, reward acc 0->100%, margin +0.088).",
+      "Exact laptop speed measured (~21s/step FIM/SFT, ~49s/step DPO at eff_batch=16) so Milestone 3 training budgets are grounded in reality."
+    ],
+    "next_decision": "Run Data Milestone 2B (Model-Surprise Filter on ex1_smart_fim_train.jsonl -> v2.5) and proceed into the controlled laptop 1.5B bake-off (Milestone 3)."
+  },
+  {
+    "entry_id": "ENTRY-10",
+    "timestamp_utc": "2026-12-22",
+    "title": "Flagship Ceiling Benchmark — 5 Frontier Models on Our 3-Pillar Godot 4.7.2 Exam",
+    "milestone_or_phase": "Flagship Ceiling Benchmark",
+    "status_tag": "Empirical Baseline",
+    "context_and_trigger": "Ran 5 frontier models via OpenRouter (hard-capped at .50; actual spend .1997) on the exact same 25 Godot 4.7.2 CLI + 60-FPS Headless Runtime + Veteran Score tasks and 10 Architect tasks as our local Qwen2.5-Coder-1.5B v0 baseline.",
+    "thought_chain": [
+      "Pre-flight probed all 5 models (<.003) and added per-model error isolation plus token/cost tracking in ml/run_flagship_leaderboard.py.",
+      "Compared honest failure modes instead of blind headline scores: discovered why Architect JSON scored 0% zero-shot (missing field names in prompt) and why gemini-4-neon failed 3 tasks (3000-token reasoning budget truncation)."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Un-prompted Architect JSON contract",
+        "what_went_wrong": "All 5 flagships scored 0% because _SYSTEM_ARCHITECT didn't list Pydantic field names (goal/intent/modify_properties), so DeepSeek emitted 'actions' and Qwen4 emitted 'plan_id'.",
+        "lesson_or_fix": "Documented fairly as a schema-prompt caveat; fine-tuning internalizes the exact contract without prompt bloat."
+      },
+      {
+        "experiment_or_bug": "Gemini-4-Neon reasoning token ceiling",
+        "what_went_wrong": "3 tasks hit max_tokens=3000 during hidden reasoning before printing code (2 empty, 1 truncated mid-if), driving cost up to .6192.",
+        "lesson_or_fix": "Flagged honestly in PROGRESS.md so we never misrepresent truncation as syntax failure."
+      },
+      {
+        "experiment_or_bug": "Real Godot 4.7.2 failures on flagships",
+        "what_went_wrong": "deepseek-v4-pro failed compiling vet_coin_signal_up; qwen4-max failed vet_hitbox_resize and had 2 runtime crashes caught by our 60-FPS headless playtest (timer_spawner assert, hud_canvaslayer %StatusLabel).",
+        "lesson_or_fix": "Proves our 3-Pillar exam is challenging and catches real runtime bugs even on frontier models."
+      }
+    ],
+    "what_succeeded": [
+      "Claude Sonnet 5.6 (.1526): 100% Compile, 100% Sim, 0.634 Veteran, 0% GD3.",
+      "GPT-6.3 Astra (.2486): 100% Compile, 100% Sim, 0.556 Veteran, 0% GD3.",
+      "Qwen4-Max (.1077): 96% Compile, 91.7% Sim, 0.661 Veteran (highest veteran score!).",
+      "DeepSeek-V4-Pro (.0715): 96% Compile, 100% Sim, 0.467 Veteran, 0% GD3 (best budget pick!).",
+      "Gemini-4-Neon (.6192): 88% Compile (3 truncated by reasoning cap), 100% Sim on compiled, 0.525 Veteran."
+    ],
+    "next_decision": "Proceed to Data Milestone 2B (Model-Surprise Filtering -> v2.5) and Milestone 3 (laptop 1.5B v1 vs v2 vs v2.5 bake-off) aiming to close the gap from 16% compile / 0.092 veteran toward the frontier ceiling locally and on Vast.ai 7B."
+  }
+]

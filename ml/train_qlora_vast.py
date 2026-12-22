@@ -95,6 +95,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--val-file", required=True)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--epochs", type=float, default=1.0)
+    parser.add_argument("--max-steps", type=int, default=-1, help="If > 0, stop after N optimizer steps (smoke test).")
+    parser.add_argument("--max-train-samples", type=int, default=0, help="If > 0, cap training rows before tokenization.")
+    parser.add_argument("--max-val-samples", type=int, default=0, help="If > 0, cap validation rows before tokenization.")
     parser.add_argument("--batch-size", type=int, default=0)
     parser.add_argument("--grad-accum", type=int, default=0)
     parser.add_argument("--lr", type=float, default=0.0)
@@ -165,6 +168,7 @@ def main() -> None:
         quantization_config=bnb_config,
         device_map="auto",
         trust_remote_code=True,
+        use_kernels=False,
     )
     base_model = prepare_model_for_kbit_training(base_model)
     if preset["gradient_checkpointing"]:
@@ -185,6 +189,13 @@ def main() -> None:
         )
 
     dataset = load_dataset("json", data_files={"train": args.train_file, "validation": args.val_file})
+    if args.max_train_samples > 0 and len(dataset["train"]) > args.max_train_samples:
+        dataset["train"] = dataset["train"].select(range(args.max_train_samples))
+    if args.max_val_samples > 0 and len(dataset["validation"]) > args.max_val_samples:
+        dataset["validation"] = dataset["validation"].select(range(args.max_val_samples))
+    eval_strat = "no" if args.max_steps > 0 else "epoch"
+    save_strat = "no" if args.max_steps > 0 else "epoch"
+    log_steps = 1 if (0 < args.max_steps <= 20) else (5 if args.mode == "dpo" else 10)
     bf16 = torch.cuda.is_bf16_supported()
     run_name = f"{args.mode}-{args.preset}-{Path(args.output_dir).name}"
 
@@ -196,6 +207,9 @@ def main() -> None:
                 "model_name": model_name,
                 "init_adapter": args.init_adapter or "none",
                 "epochs": args.epochs,
+                "max_steps": args.max_steps,
+                "train_samples": len(dataset["train"]),
+                "val_samples": len(dataset["validation"]),
                 "lr": lr,
                 "max_seq_len": max_seq_len,
                 "packing": use_packing,
@@ -209,14 +223,15 @@ def main() -> None:
             dpo_cfg = DPOConfig(
                 output_dir=args.output_dir,
                 num_train_epochs=args.epochs,
+                max_steps=args.max_steps,
                 per_device_train_batch_size=batch_size,
                 gradient_accumulation_steps=grad_accum,
                 learning_rate=lr,
                 beta=args.dpo_beta,
                 max_length=max_seq_len,
-                logging_steps=5,
-                eval_strategy="epoch",
-                save_strategy="epoch",
+                logging_steps=log_steps,
+                eval_strategy=eval_strat,
+                save_strategy=save_strat,
                 bf16=bf16,
                 fp16=not bf16,
                 optim="paged_adamw_8bit",
@@ -264,12 +279,13 @@ def main() -> None:
             train_args = TrainingArguments(
                 output_dir=args.output_dir,
                 num_train_epochs=args.epochs,
+                max_steps=args.max_steps,
                 per_device_train_batch_size=batch_size,
                 gradient_accumulation_steps=grad_accum,
                 learning_rate=lr,
-                logging_steps=10,
-                eval_strategy="epoch",
-                save_strategy="epoch",
+                logging_steps=log_steps,
+                eval_strategy=eval_strat,
+                save_strategy=save_strat,
                 bf16=bf16,
                 fp16=not bf16,
                 optim="paged_adamw_8bit",
@@ -286,15 +302,16 @@ def main() -> None:
             sft_cfg = SFTConfig(
                 output_dir=args.output_dir,
                 num_train_epochs=args.epochs,
+                max_steps=args.max_steps,
                 per_device_train_batch_size=batch_size,
                 gradient_accumulation_steps=grad_accum,
                 learning_rate=lr,
                 max_length=max_seq_len,
                 packing=use_packing,
                 dataset_text_field="text",
-                logging_steps=10,
-                eval_strategy="epoch",
-                save_strategy="epoch",
+                logging_steps=log_steps,
+                eval_strategy=eval_strat,
+                save_strategy=save_strat,
                 bf16=bf16,
                 fp16=not bf16,
                 optim="paged_adamw_8bit",

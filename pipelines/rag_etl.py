@@ -189,8 +189,10 @@ def clean_and_chunk_docs(raw_docs: list[dict[str, str]]) -> list[dict[str, Any]]
                         }
                     )
         else:
-            # Markdown guide chunked by ## headings
-            doc_url = _official_doc_url(stem)
+            # Markdown guide chunked by ## headings; preserve explicit Source URL when present
+            src_match = re.search(r"^Source:\s*(https?://\S+)", content, flags=re.M)
+            doc_url = src_match.group(1).strip() if src_match else _official_doc_url(stem)
+            guide_label = stem.replace("_", " ")
             sections = re.split(r"(?=^##\s+)", content, flags=re.MULTILINE)
             for idx, sec in enumerate(sections):
                 cleaned = sec.strip()
@@ -200,7 +202,7 @@ def clean_and_chunk_docs(raw_docs: list[dict[str, str]]) -> list[dict[str, Any]]
                 chunks.append(
                     {
                         "id": f"{stem}__sec_{idx}",
-                        "text": f"Godot 4 Migration Guide — {first_line}\n{cleaned}",
+                        "text": f"{guide_label} — {first_line}\n{cleaned}",
                         "metadata": {
                             "class_name": stem,
                             "section": first_line[:60],

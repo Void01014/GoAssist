@@ -16,6 +16,7 @@ mlartifacts/
 ml/data/godot_api/
 ml/data/corpus/
 ml/data/curriculum/
+ml/data/curriculum_v2/
 rag/chroma_db/
 backend/data/*.db
 monitoring/data/*.jsonl
