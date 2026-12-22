@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="RigidBody2D" inherits="PhysicsBody2D">
+	<brief_description>
+		A 2D physics body that is moved by a physics simulation.
+	</brief_description>
+	<description>
+		RigidBody2D implements full 2D physics simulation controlled by forces, impulses, and gravity rather than setting position directly. Connect to [signal body_entered] with [member contact_monitor] enabled to detect collisions.
+		Source: https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html
+	</description>
+	<members>
+		<member name="mass" type="float" default="1.0">
+			The body's mass in kilograms.
+		</member>
+		<member name="gravity_scale" type="float" default="1.0">
+			Multiplies the gravity applied to the body.
+		</member>
+		<member name="linear_velocity" type="Vector2" default="Vector2(0, 0)">
+			The body's linear velocity in pixels per second.
+		</member>
+	</members>
+	<methods>
+		<method name="apply_impulse">
+			<description>
+				Applies a positioned impulse to the body without affecting time-step integration.
+			</description>
+		</method>
+		<method name="apply_central_force">
+			<description>
+				Applies a directional force without affecting rotation. Should be called in _physics_process or _integrate_forces.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="body_entered">
+			<description>
+				Emitted when a collision with another PhysicsBody2D or TileMapLayer occurs if contact_monitor is true.
+			</description>
+		</signal>
+	</signals>
+</class>

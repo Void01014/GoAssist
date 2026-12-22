@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Camera2D" inherits="Node2D">
+	<brief_description>
+		Camera node for 2D scenes.
+	</brief_description>
+	<description>
+		Camera2D forces the screen to scroll following this node. Supports zoom, position_smoothing_enabled, and camera limits (limit_left, limit_right, limit_top, limit_bottom). In Godot 4, call make_current() instead of setting current = true manually when switching cameras.
+		Source: https://docs.godotengine.org/en/stable/classes/class_camera2d.html
+	</description>
+	<members>
+		<member name="zoom" type="Vector2" default="Vector2(1, 1)">
+			The camera's zoom relative to the viewport.
+		</member>
+		<member name="position_smoothing_enabled" type="bool" default="false">
+			If true, the camera smoothly moves towards the target position.
+		</member>
+		<member name="position_smoothing_speed" type="float" default="5.0">
+			Speed in pixels per second of the camera's smoothing effect.
+		</member>
+	</members>
+	<methods>
+		<method name="make_current">
+			<description>Forces this Camera2D to become the active camera in its viewport.</description>
+		</method>
+	</methods>
+	<signals />
+</class>

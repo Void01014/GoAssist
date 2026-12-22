@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CollisionShape2D" inherits="Node2D">
+	<brief_description>
+		A node that provides a Shape2D to a CollisionObject2D parent.
+	</brief_description>
+	<description>
+		CollisionShape2D provides a 2D collision shape (RectangleShape2D, CircleShape2D, CapsuleShape2D) to a parent Area2D, CharacterBody2D, RigidBody2D, or StaticBody2D. Never scale CollisionShape2D non-uniformly; resize the underlying Shape2D resource instead.
+		Source: https://docs.godotengine.org/en/stable/classes/class_collisionshape2d.html
+	</description>
+	<members>
+		<member name="shape" type="Shape2D">
+			The actual Shape2D resource used for collision detection (e.g., RectangleShape2D, CapsuleShape2D).
+		</member>
+		<member name="disabled" type="bool" default="false">
+			A disabled collision shape has no effect in the world. Use set_deferred("disabled", true) inside signal callbacks.
+		</member>
+		<member name="one_way_collision" type="bool" default="false">
+			Sets whether this shape should only detect collision on one side (useful for jump-through platforms).
+		</member>
+	</members>
+	<methods />
+	<signals />
+</class>

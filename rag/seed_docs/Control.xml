@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Control" inherits="CanvasItem">
+	<brief_description>
+		Base class for all GUI / UI nodes in Godot 4.
+	</brief_description>
+	<description>
+		Control is the base class for all user interface nodes (Button, Label, RichTextLabel, Container). Uses anchors, offsets, and layout presets for responsive scaling. Handle custom input events via _gui_input(event).
+		Source: https://docs.godotengine.org/en/stable/classes/class_control.html
+	</description>
+	<members>
+		<member name="anchor_right" type="float" default="0.0">
+			Anchors the right edge of the node to the parent control.
+		</member>
+		<member name="custom_minimum_size" type="Vector2" default="Vector2(0, 0)">
+			The minimum size of the node's bounding rectangle used by Containers.
+		</member>
+		<member name="mouse_filter" type="int" default="0">
+			Controls whether the Control captures or passes mouse events (MOUSE_FILTER_STOP, PASS, IGNORE).
+		</member>
+	</members>
+	<methods>
+		<method name="set_anchors_preset">
+			<description>Sets the anchor preset (e.g., PRESET_FULL_RECT, PRESET_CENTER) for responsive UI layout.</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="gui_input">
+			<description>Emitted when the node receives an InputEvent.</description>
+		</signal>
+		<signal name="mouse_entered">
+			<description>Emitted when the mouse enters the control's rect.</description>
+		</signal>
+	</signals>
+</class>

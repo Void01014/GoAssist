@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CanvasLayer" inherits="Node">
+	<brief_description>
+		A node used for independent 2D rendering layers such as HUDs and pause menus.
+	</brief_description>
+	<description>
+		CanvasLayer draws child CanvasItem and Control nodes in a separate canvas layer unaffected by Camera2D scrolling or zoom, making it the standard root for HUDs, scoreboards, and dialogue overlays in Godot 4.
+		Source: https://docs.godotengine.org/en/stable/classes/class_canvaslayer.html
+	</description>
+	<members>
+		<member name="layer" type="int" default="1">
+			Layer index for draw order. Higher values draw on top.
+		</member>
+		<member name="visible" type="bool" default="true">
+			If false, this CanvasLayer is hidden.
+		</member>
+	</members>
+	<methods>
+		<method name="hide">
+			<description>Hides the CanvasLayer.</description>
+		</method>
+		<method name="show">
+			<description>Shows the CanvasLayer.</description>
+		</method>
+	</methods>
+	<signals />
+</class>

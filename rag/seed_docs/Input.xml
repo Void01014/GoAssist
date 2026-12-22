@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Input" inherits="Object">
+	<brief_description>
+		A singleton for handling player keyboard, mouse, joypad, and touch input.
+	</brief_description>
+	<description>
+		Input provides polling helpers for InputMap actions in Godot 4. Use Input.get_vector("move_left", "move_right", "move_up", "move_down") for normalized 8-directional movement, Input.get_axis() for 1D movement, and Input.is_action_just_pressed("jump") for single-frame triggers.
+		Source: https://docs.godotengine.org/en/stable/classes/class_input.html
+	</description>
+	<members />
+	<methods>
+		<method name="get_vector">
+			<return type="Vector2" />
+			<description>Gets an input vector by specifying four actions for negative/positive X and Y axes. Automatically normalizes diagonal input.</description>
+		</method>
+		<method name="get_axis">
+			<return type="float" />
+			<description>Gets axis input by specifying two actions (negative and positive), returning a float in [-1.0, 1.0].</description>
+		</method>
+		<method name="is_action_just_pressed">
+			<return type="bool" />
+			<description>Returns true when the user has started pressing the action event in the current frame.</description>
+		</method>
+	</methods>
+	<signals />
+</class>

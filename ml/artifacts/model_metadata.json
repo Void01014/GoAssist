@@ -1,0 +1,65 @@
+{
+  "model_version": "0.1.0",
+  "active_model": "LogisticRegression",
+  "classes": [
+    "architecture_question",
+    "debugging_error_fix",
+    "physics_movement_script",
+    "scene_node_creation",
+    "signals_and_ui"
+  ],
+  "complexity_classes": [
+    "high",
+    "low",
+    "medium"
+  ],
+  "complexity_test_accuracy": 0.9822,
+  "metrics": {
+    "model_name": "LogisticRegression",
+    "val_macro_f1": 1.0,
+    "test_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_precision_macro": 1.0,
+    "test_recall_macro": 1.0,
+    "cpu_inference_latency_ms": 5.421
+  },
+  "all_models": [
+    {
+      "model_name": "LogisticRegression",
+      "val_macro_f1": 1.0,
+      "test_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "cpu_inference_latency_ms": 5.421
+    },
+    {
+      "model_name": "LinearSVC",
+      "val_macro_f1": 1.0,
+      "test_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "cpu_inference_latency_ms": 8.118
+    },
+    {
+      "model_name": "RandomForestClassifier",
+      "val_macro_f1": 0.9911,
+      "test_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "cpu_inference_latency_ms": 64.804
+    },
+    {
+      "model_name": "XGBClassifier",
+      "val_macro_f1": 1.0,
+      "test_macro_f1": 1.0,
+      "test_accuracy": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "cpu_inference_latency_ms": 3.63
+    }
+  ],
+  "artifact_path": "C:\\Users\\ycode\\Desktop\\Youcode\\GoAssist\\ml\\artifacts\\intent_classifier.joblib"
+}

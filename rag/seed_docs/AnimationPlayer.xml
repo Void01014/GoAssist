@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AnimationPlayer" inherits="AnimationMixer">
+	<brief_description>
+		A node used for animation playback of Animation resources.
+	</brief_description>
+	<description>
+		AnimationPlayer animates properties of nodes in the scene tree, calls methods via method tracks, and triggers audio tracks. Play animations with play("anim_name") and await animation_finished in Godot 4.
+		Source: https://docs.godotengine.org/en/stable/classes/class_animationplayer.html
+	</description>
+	<members>
+		<member name="autoplay" type="String" default="&quot;&quot;">
+			The name of the animation to play when the scene loads.
+		</member>
+		<member name="speed_scale" type="float" default="1.0">
+			The speed scaling ratio for animation playback.
+		</member>
+	</members>
+	<methods>
+		<method name="play">
+			<description>Plays the animation with key name, optionally with custom blend and speed.</description>
+		</method>
+		<method name="stop">
+			<description>Stops the currently playing animation.</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="animation_finished">
+			<description>Notifies when an animation finishes playing (receives anim_name: StringName).</description>
+		</signal>
+	</signals>
+</class>

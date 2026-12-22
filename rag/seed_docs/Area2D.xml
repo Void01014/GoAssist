@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Area2D" inherits="CollisionObject2D">
+	<brief_description>
+		A region of 2D space that detects other CollisionObject2D nodes entering or exiting it.
+	</brief_description>
+	<description>
+		Area2D defines a 2D area for overlap detection (pickups, triggers, hitboxes, hurtboxes, damage zones) and local gravity or audio bus overrides. Requires a child CollisionShape2D or CollisionPolygon2D.
+		Source: https://docs.godotengine.org/en/stable/classes/class_area2d.html
+	</description>
+	<members>
+		<member name="monitoring" type="bool" default="true">
+			If true, the area detects bodies or areas entering and exiting it.
+		</member>
+		<member name="monitorable" type="bool" default="true">
+			If true, other monitoring areas can detect this area.
+		</member>
+	</members>
+	<methods>
+		<method name="get_overlapping_bodies">
+			<return type="Node2D[]" />
+			<description>
+				Returns a list of intersecting PhysicsBody2D and TileMapLayer nodes.
+			</description>
+		</method>
+		<method name="get_overlapping_areas">
+			<return type="Area2D[]" />
+			<description>
+				Returns a list of intersecting Area2D nodes.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="body_entered">
+			<description>
+				Emitted when a PhysicsBody2D or TileMapLayer enters this Area2D. Connect in Godot 4 with body_entered.connect(_on_body_entered).
+			</description>
+		</signal>
+		<signal name="body_exited">
+			<description>
+				Emitted when a PhysicsBody2D or TileMapLayer exits this Area2D.
+			</description>
+		</signal>
+		<signal name="area_entered">
+			<description>
+				Emitted when another Area2D enters this Area2D.
+			</description>
+		</signal>
+	</signals>
+</class>

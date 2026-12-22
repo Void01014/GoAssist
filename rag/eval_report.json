@@ -1,0 +1,210 @@
+{
+  "num_queries": 20,
+  "collection_chunks": 78,
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "mrr": 1.0,
+  "details": [
+    {
+      "query": "CharacterBody2D move_and_slide velocity zero arguments",
+      "expected": "CharacterBody2D",
+      "rank": 1,
+      "top3": [
+        "CharacterBody2D",
+        "CharacterBody2D",
+        "CharacterBody2D"
+      ]
+    },
+    {
+      "query": "How to check is_on_floor in 2D character controller",
+      "expected": "CharacterBody2D",
+      "rank": 1,
+      "top3": [
+        "CharacterBody2D",
+        "Sprite2D",
+        "Signal"
+      ]
+    },
+    {
+      "query": "RigidBody2D apply_impulse linear_velocity gravity_scale",
+      "expected": "RigidBody2D",
+      "rank": 1,
+      "top3": [
+        "RigidBody2D",
+        "RigidBody2D",
+        "Timer"
+      ]
+    },
+    {
+      "query": "Area2D body_entered signal pickup trigger",
+      "expected": "Area2D",
+      "rank": 1,
+      "top3": [
+        "Area2D",
+        "Area2D",
+        "Area2D"
+      ]
+    },
+    {
+      "query": "Area2D get_overlapping_bodies",
+      "expected": "Area2D",
+      "rank": 1,
+      "top3": [
+        "Area2D",
+        "Area2D",
+        "Area2D"
+      ]
+    },
+    {
+      "query": "CollisionShape2D disabled set_deferred Shape2D",
+      "expected": "CollisionShape2D",
+      "rank": 1,
+      "top3": [
+        "CollisionShape2D",
+        "CollisionShape2D",
+        "CanvasLayer"
+      ]
+    },
+    {
+      "query": "Sprite2D flip_h texture sprite sheet hframes",
+      "expected": "Sprite2D",
+      "rank": 1,
+      "top3": [
+        "Sprite2D",
+        "GDScript_4_Migration_CheatSheet",
+        "AnimatedSprite2D"
+      ]
+    },
+    {
+      "query": "AnimatedSprite2D play animation_finished sprite_frames",
+      "expected": "AnimatedSprite2D",
+      "rank": 1,
+      "top3": [
+        "AnimatedSprite2D",
+        "AnimatedSprite2D",
+        "AnimatedSprite2D"
+      ]
+    },
+    {
+      "query": "Camera2D make_current position_smoothing_enabled zoom",
+      "expected": "Camera2D",
+      "rank": 1,
+      "top3": [
+        "Camera2D",
+        "Camera2D",
+        "Camera2D"
+      ]
+    },
+    {
+      "query": "Timer timeout wait_time one_shot autostart",
+      "expected": "Timer",
+      "rank": 1,
+      "top3": [
+        "Timer",
+        "Timer",
+        "Timer"
+      ]
+    },
+    {
+      "query": "Control set_anchors_preset custom_minimum_size gui_input",
+      "expected": "Control",
+      "rank": 1,
+      "top3": [
+        "Control",
+        "Control",
+        "Control"
+      ]
+    },
+    {
+      "query": "CanvasLayer HUD draw layer independent Camera2D",
+      "expected": "CanvasLayer",
+      "rank": 1,
+      "top3": [
+        "CanvasLayer",
+        "CanvasLayer",
+        "CanvasLayer"
+      ]
+    },
+    {
+      "query": "RichTextLabel bbcode_enabled meta_clicked append_text",
+      "expected": "RichTextLabel",
+      "rank": 1,
+      "top3": [
+        "RichTextLabel",
+        "RichTextLabel",
+        "RichTextLabel"
+      ]
+    },
+    {
+      "query": "Button pressed signal toggle_mode text",
+      "expected": "Button",
+      "rank": 1,
+      "top3": [
+        "Button",
+        "Button",
+        "Button"
+      ]
+    },
+    {
+      "query": "AnimationPlayer play animation_finished speed_scale",
+      "expected": "AnimationPlayer",
+      "rank": 1,
+      "top3": [
+        "AnimationPlayer",
+        "AnimationPlayer",
+        "AnimationPlayer"
+      ]
+    },
+    {
+      "query": "AudioStreamPlayer2D positional audio max_distance play",
+      "expected": "AudioStreamPlayer2D",
+      "rank": 1,
+      "top3": [
+        "AudioStreamPlayer2D",
+        "AudioStreamPlayer2D",
+        "AudioStreamPlayer2D"
+      ]
+    },
+    {
+      "query": "Node2D look_at global_position transform rotation",
+      "expected": "Node2D",
+      "rank": 1,
+      "top3": [
+        "Node2D",
+        "Node2D",
+        "Node2D"
+      ]
+    },
+    {
+      "query": "Godot 4 Signal connect Callable emit await",
+      "expected": "Signal",
+      "rank": 1,
+      "top3": [
+        "Signal",
+        "Signal",
+        "Signal"
+      ]
+    },
+    {
+      "query": "Input get_vector normalized 8-directional movement is_action_just_pressed",
+      "expected": "Input",
+      "rank": 1,
+      "top3": [
+        "Input",
+        "Input",
+        "Input"
+      ]
+    },
+    {
+      "query": "Godot 3 yield export onready KinematicBody2D migration to Godot 4",
+      "expected": "GDScript_4_Migration_CheatSheet",
+      "rank": 1,
+      "top3": [
+        "GDScript_4_Migration_CheatSheet",
+        "CharacterBody2D",
+        "AnimatedSprite2D"
+      ]
+    }
+  ]
+}

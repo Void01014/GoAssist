@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Signal" inherits="">
+	<brief_description>
+		A built-in type representing a signal of an Object in Godot 4.
+	</brief_description>
+	<description>
+		In Godot 4, Signal is a first-class Variant type. Always connect signals using Callable objects: my_signal.connect(_on_handler) and emit them via my_signal.emit(arg). Do NOT use the removed Godot 3 string syntax object.connect("sig", target, "method") or emit_signal(). You can also await any Signal directly with await my_signal.
+		Source: https://docs.godotengine.org/en/stable/classes/class_signal.html
+	</description>
+	<members />
+	<methods>
+		<method name="connect">
+			<description>Connects this signal to the specified Callable handler with optional flags (e.g., CONNECT_ONE_SHOT, CONNECT_PERSIST).</description>
+		</method>
+		<method name="disconnect">
+			<description>Disconnects this signal from the specified Callable.</description>
+		</method>
+		<method name="emit">
+			<description>Emits this signal with arbitrary arguments: health_changed.emit(new_hp).</description>
+		</method>
+	</methods>
+	<signals />
+</class>

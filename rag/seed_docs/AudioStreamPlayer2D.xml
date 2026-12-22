@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AudioStreamPlayer2D" inherits="Node2D">
+	<brief_description>
+		Plays positional audio in 2D space with distance attenuation and panning.
+	</brief_description>
+	<description>
+		AudioStreamPlayer2D plays an AudioStream (WAV, OGG, MP3) attenuated by distance from the active Camera2D or AudioListener2D. Call play() and listen to finished.
+		Source: https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer2d.html
+	</description>
+	<members>
+		<member name="stream" type="AudioStream">
+			The AudioStream resource to play.
+		</member>
+		<member name="volume_db" type="float" default="0.0">
+			Base volume without attenuation in decibels.
+		</member>
+		<member name="max_distance" type="float" default="2000.0">
+			Maximum distance from which audio is still audible.
+		</member>
+	</members>
+	<methods>
+		<method name="play">
+			<description>Starts playback from the given position in seconds.</description>
+		</method>
+		<method name="stop">
+			<description>Stops audio playback.</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="finished">
+			<description>Emitted when the audio finishes playing.</description>
+		</signal>
+	</signals>
+</class>

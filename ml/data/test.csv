@@ -1,0 +1,226 @@
+text,intent,complexity,language,is_synthetic,sample_id
+Create a CanvasLayer UI with ProgressBar and connect body_entered to _on_score_changed with type hints,signals_and_ui,medium,en,True,go_0435
+Create a Control UI with ProgressBar and connect body_entered to _on_start_pressed in Godot 4.3,signals_and_ui,medium,en,True,go_0968
+Comment structurer proprement autoload EventBus vs direct signals plutôt que TileMapLayer vs StaticBody2D en Godot 4 ? with type hints,architecture_question,high,fr,True,go_0657
+Why does Godot 4 recommend component-based entity composition instead of TileMapLayer vs StaticBody2D? please,architecture_question,medium,en,True,go_0273
+Create a PanelContainer UI with Button and connect score_updated to _on_timer_timeout with type hints,signals_and_ui,medium,en,True,go_1310
+Resolve static check failure 'Node not found: $Sprite' caused by onready var in Godot 4.3,debugging_error_fix,low,en,True,go_0386
+Construis un HUD Control réactif avec Label et signal body_entered with type hints,signals_and_ui,high,fr,True,go_0619
+"Créer une scène avec ., un Area2D 'Hitbox' et un CollisionShape2D (GDScript 4)",scene_node_creation,medium,fr,True,go_0719
+Code un déplacement fluide dash cooldown sur RigidBody2D avec move_and_slide() (GDScript 4),physics_movement_script,medium,fr,True,go_0771
+Connecte le signal score_updated vers _on_start_pressed pour rafraîchir mon RichTextLabel (GDScript 4),signals_and_ui,low,fr,True,go_0240
+"Pourquoi .connect('sig', self, 'fn') provoque 'Identifier 'yield' not declared' dans _ready() callback ? (GDScript 4)",debugging_error_fix,low,fr,True,go_0263
+Add a Button inside PanelContainer that updates when score_updated is emitted please,signals_and_ui,low,en,True,go_1368
+Corrige l'erreur 'Identifier 'yield' not declared' dans mon script _physics_process() sous Godot 4 with type hints,debugging_error_fix,medium,fr,True,go_0867
+Add a ProgressBar inside VBoxContainer that updates when animation_finished is emitted (GDScript 4),signals_and_ui,low,en,True,go_0843
+Create a CanvasLayer UI with RichTextLabel and connect animation_finished to _on_body_entered with type hints,signals_and_ui,medium,en,True,go_1072
+Build a reusable Marker2D hierarchy 'RespawnTimer' with AudioStreamPlayer2D and position_smoothing_enabled = true with type hints,scene_node_creation,high,en,True,go_0596
+Set up a Godot 4 scene tree with Player containing PointLight2D and Timer (GDScript 4),scene_node_creation,medium,en,True,go_1438
+Quelle est la meilleure architecture Godot 4 pour gérer component-based entity composition ? please,architecture_question,medium,fr,True,go_1320
+When should I choose Area2D vs CharacterBody2D for state machines for enemies? with type hints,architecture_question,low,en,True,go_0042
+Add a Area2D child to LevelRoot and configure one_shot = true please,scene_node_creation,low,en,True,go_1474
+When should I choose Callable signals vs direct method calls for autoload EventBus vs direct signals?,architecture_question,low,en,True,go_1311
+Place un RayCast2D dans la scène courante et configure one_shot = true with type hints,scene_node_creation,low,en,True,go_0682
+"Create a AnimationPlayer named EnemySpawner under LevelRoot with zoom = Vector2(2, 2) in Godot 4.3",scene_node_creation,low,en,True,go_0009
+Code un déplacement fluide knockback impulse sur CharacterBody3D avec move_and_slide(),physics_movement_script,medium,fr,True,go_0901
+Implement top-down ZQSD controls movement and dash cooldown for RigidBody2D in GDScript 4 (GDScript 4),physics_movement_script,medium,en,True,go_1369
+Why does Godot 4 recommend component-based entity composition instead of Callable signals vs direct method calls? please,architecture_question,medium,en,True,go_1132
+Why does Godot 4 recommend component-based entity composition instead of Area2D vs CharacterBody2D? with type hints,architecture_question,medium,en,True,go_0646
+Code un déplacement fluide double jump and gravity sur CharacterBody2D avec move_and_slide(),physics_movement_script,medium,fr,True,go_0597
+Explique la différence entre TileMapLayer vs StaticBody2D dans Godot 4,architecture_question,low,fr,True,go_0013
+"Build a reusable Sprite2D hierarchy 'CoinPickup' with AudioStreamPlayer2D and position Vector2(100, 50) (GDScript 4)",scene_node_creation,high,en,True,go_0736
+Write a Godot 4 RigidBody2D movement script using Input.get_axis() and move_and_slide() in Godot 4.3,physics_movement_script,medium,en,True,go_0755
+Corrige cette erreur: Invalid call. Nonexistent function 'instance' in base PackedScene,debugging_error_fix,low,fr,False,go_1176
+"Create a CharacterBody2D controller with 8-directional movement, @export speed, and smooth acceleration please",physics_movement_script,medium,en,True,go_0788
+Add 8-directional movement physics logic to CharacterBody3D using velocity and delta,physics_movement_script,low,en,True,go_1375
+"Build a 2D platformer CharacterBody2D with knockback impulse, coyote time, and jump buffering with type hints",physics_movement_script,high,en,True,go_0256
+Créer une interface CanvasLayer avec ProgressBar connectée au signal animation_finished,signals_and_ui,medium,fr,True,go_0774
+"Create a AudioStreamPlayer2D named Hero under Player with zoom = Vector2(2, 2) in Godot 4.3",scene_node_creation,low,en,True,go_0740
+Migrate legacy Godot 3 code using KinematicBody2D to valid GDScript 4 in enemy_ai.gd (GDScript 4),debugging_error_fix,medium,en,True,go_0631
+"Debug why .connect('sig', self, 'fn') fails in Godot 4.3 inside spawner.gd in Godot 4.3",debugging_error_fix,low,en,True,go_0087
+Instantiate AudioStreamPlayer2D 'EnemySpawner' inside Player alongside a Timer (GDScript 4),scene_node_creation,medium,en,True,go_0157
+Why does Godot 4 recommend custom Resource inventory data instead of Resource vs Node composition? (GDScript 4),architecture_question,medium,en,True,go_0213
+Resolve static check failure 'Too many arguments for move_and_slide()' caused by Spatial please,debugging_error_fix,low,en,True,go_0886
+Connecte le signal body_entered vers _on_start_pressed pour rafraîchir mon Button (GDScript 4),signals_and_ui,low,fr,True,go_0149
+Quelle est la meilleure architecture Godot 4 pour gérer custom Resource inventory data ? with type hints,architecture_question,medium,fr,True,go_1059
+Add a Label inside VBoxContainer that updates when body_entered is emitted (GDScript 4),signals_and_ui,low,en,True,go_0637
+Écris un script GDScript 4 pour CharacterBody2D avec wall slide et WASD actions (GDScript 4),physics_movement_script,medium,fr,True,go_0051
+Migrate legacy Godot 3 code using onready var to valid GDScript 4 in spawner.gd (GDScript 4),debugging_error_fix,medium,en,True,go_0583
+Comment structurer proprement component-based entity composition plutôt que Resource vs Node composition en Godot 4 ? please,architecture_question,high,fr,True,go_1315
+Explain the difference between Callable signals vs direct method calls in Godot 4 architecture (GDScript 4),architecture_question,low,en,True,go_0008
+Create a AudioStreamPlayer2D named FootstepSFX under Player with position_smoothing_enabled = true (GDScript 4),scene_node_creation,low,en,True,go_0459
+"Create a CharacterBody2D controller with knockback impulse, @export speed, and smooth acceleration (GDScript 4)",physics_movement_script,medium,en,True,go_0630
+Why does Godot 4 recommend autoload EventBus vs direct signals instead of @onready vs _ready() get_node()? with type hints,architecture_question,medium,en,True,go_0449
+Créer une interface PanelContainer avec Button connectée au signal score_updated in Godot 4.3,signals_and_ui,medium,fr,True,go_0485
+How should I structure state machines for enemies in a scalable Godot 4 project? please,architecture_question,high,en,True,go_0519
+Add a Sprite2D child to World2D and configure wait_time = 1.5 in Godot 4.3,scene_node_creation,low,en,True,go_1141
+"Build a 2D platformer CharacterBody2D with knockback impulse, coyote time, and jump buffering (GDScript 4)",physics_movement_script,high,en,True,go_0187
+Implement top-down Input.get_vector() movement and dash cooldown for CharacterBody3D in GDScript 4 with type hints,physics_movement_script,medium,en,True,go_0687
+Explique la différence entre TileMapLayer vs StaticBody2D dans Godot 4 with type hints,architecture_question,low,fr,True,go_1137
+"Place un Timer dans la scène courante et configure position Vector2(100, 50) (GDScript 4)",scene_node_creation,low,en,True,go_0477
+"Build an interactive VBoxContainer menu with RichTextLabel, theme styling, and timeout please",signals_and_ui,high,en,True,go_1201
+Écris un script GDScript 4 pour RigidBody2D avec dash cooldown et Input.get_vector() (GDScript 4),physics_movement_script,medium,fr,True,go_0746
+Wire pressed signal using Godot 4 Callable .connect() to update Button with type hints,signals_and_ui,medium,en,True,go_0562
+Add knockback impulse physics logic to CharacterBody2D using velocity and delta,physics_movement_script,low,en,True,go_0065
+Why does Godot 4 recommend scene switching and async loading instead of @onready vs _ready() get_node()? with type hints,architecture_question,medium,en,True,go_0909
+Corrige l'erreur 'Node not found: $Sprite' dans mon script _ready() callback sous Godot 4 in Godot 4.3,debugging_error_fix,medium,fr,True,go_1378
+"Créer une scène avec LevelRoot, un RayCast2D 'RespawnTimer' et un AnimationPlayer please",scene_node_creation,medium,fr,True,go_0712
+Fix Godot 4 error 'Nonexistent function 'instance' in base PackedScene' in spawner.gd (GDScript 4),debugging_error_fix,medium,en,True,go_0579
+Emit custom signal health_changed from Player and display it in HBoxContainer (GDScript 4),signals_and_ui,medium,en,True,go_0922
+Construis un HUD VBoxContainer réactif avec HBoxContainer et signal pressed in Godot 4.3,signals_and_ui,high,fr,True,go_1339
+Add a RichTextLabel inside Control that updates when pressed is emitted (GDScript 4),signals_and_ui,low,en,True,go_0663
+"Build an interactive PanelContainer menu with Label, theme styling, and pressed",signals_and_ui,high,en,True,go_1119
+Code un déplacement fluide 8-directional movement sur RigidBody2D avec move_and_slide() with type hints,physics_movement_script,medium,fr,True,go_1403
+Comment structurer proprement scene switching and async loading plutôt que Callable signals vs direct method calls en Godot 4 ? with type hints,architecture_question,high,fr,True,go_0480
+Pourquoi Spatial provoque 'Node not found: $Sprite' dans enemy_ai.gd ? with type hints,debugging_error_fix,low,fr,True,go_0152
+Écris un script GDScript 4 pour RigidBody2D avec 8-directional movement et ZQSD controls with type hints,physics_movement_script,medium,fr,True,go_1426
+Créer une interface VBoxContainer avec RichTextLabel connectée au signal body_entered (GDScript 4),signals_and_ui,medium,fr,True,go_1451
+Instantiate Timer 'Hitbox' inside World2D alongside a CollisionShape2D in Godot 4.3,scene_node_creation,medium,en,True,go_1418
+"Build an interactive CanvasLayer menu with RichTextLabel, theme styling, and health_changed please",signals_and_ui,high,en,True,go_1023
+Set up a Godot 4 scene tree with LevelRoot containing AnimationPlayer and Sprite2D in Godot 4.3,scene_node_creation,medium,en,True,go_1265
+Debug why KinematicBody2D fails in Godot 4.3 inside spawner.gd please,debugging_error_fix,low,en,True,go_0258
+Resolve static check failure 'Invalid get index on null instance' caused by .instance() (GDScript 4),debugging_error_fix,low,en,True,go_1493
+Explain the difference between Callable signals vs direct method calls in Godot 4 architecture,architecture_question,low,en,True,go_1129
+Resolve static check failure 'Identifier 'yield' not declared' caused by KinematicBody2D with type hints,debugging_error_fix,low,en,True,go_0168
+Comment structurer proprement custom Resource inventory data plutôt que @onready vs _ready() get_node() en Godot 4 ? (GDScript 4),architecture_question,high,fr,True,go_0332
+"Add a PointLight2D child to Player and configure zoom = Vector2(2, 2) (GDScript 4)",scene_node_creation,low,en,True,go_0318
+"Build a 2D platformer CharacterBody2D with double jump and gravity, coyote time, and jump buffering",physics_movement_script,high,en,True,go_0057
+Comment structurer proprement scene switching and async loading plutôt que Area2D vs CharacterBody2D en Godot 4 ? with type hints,architecture_question,high,fr,True,go_1498
+How should I structure state machines for enemies in a scalable Godot 4 project?,architecture_question,high,en,True,go_1048
+Create a Control UI with Button and connect animation_finished to _on_score_changed,signals_and_ui,medium,en,True,go_0775
+Fix Godot 4 error 'Identifier 'yield' not declared' in _ready() callback please,debugging_error_fix,medium,en,True,go_0132
+Ajoute un nœud Marker2D nommé FootstepSFX sous World2D avec wait_time = 1.5,scene_node_creation,low,fr,True,go_1245
+Place un Camera2D dans la scène courante et configure one_shot = true (GDScript 4),scene_node_creation,low,en,True,go_0063
+Écris un script GDScript 4 pour CharacterBody3D avec dash cooldown et WASD actions please,physics_movement_script,medium,fr,True,go_1423
+Emit custom signal animation_finished from Player and display it in Label (GDScript 4),signals_and_ui,medium,en,True,go_0851
+Write a Godot 4 CharacterBody2D movement script using ZQSD controls and move_and_slide() please,physics_movement_script,medium,en,True,go_0310
+Écris un script GDScript 4 pour CharacterBody2D avec 8-directional movement et Input.get_vector() (GDScript 4),physics_movement_script,medium,fr,True,go_1238
+Pourquoi onready var provoque 'Invalid get index on null instance' dans _physics_process() ? please,debugging_error_fix,low,fr,True,go_1272
+Why does Godot 4 recommend custom Resource inventory data instead of @onready vs _ready() get_node()? with type hints,architecture_question,medium,en,True,go_1250
+Construis un HUD CanvasLayer réactif avec Label et signal pressed please,signals_and_ui,high,fr,True,go_1042
+Write a Godot 4 CharacterBody2D movement script using Input.get_axis() and move_and_slide() with type hints,physics_movement_script,medium,en,True,go_1035
+Ajoute un système de knockback impulse et gravité pour mon CharacterBody2D en Godot 4,physics_movement_script,high,fr,True,go_0893
+When should I choose Resource vs Node composition for state machines for enemies? in Godot 4.3,architecture_question,low,en,True,go_0246
+"Quelle est la différence entre CharacterBody2D, RigidBody2D et Area2D ?",architecture_question,low,fr,False,go_1077
+Add a Button inside Control that updates when timeout is emitted in Godot 4.3,signals_and_ui,low,en,True,go_0839
+Set up a Godot 4 scene tree with Enemies containing AnimationPlayer and AnimationPlayer,scene_node_creation,medium,en,True,go_0767
+My game crashes on Too many arguments for move_and_slide() when accessing _physics_process(); how do I repair it? (GDScript 4),debugging_error_fix,high,en,True,go_0857
+Emit custom signal body_entered from Player and display it in Button (GDScript 4),signals_and_ui,medium,en,True,go_0191
+Instantiate RayCast2D 'Hero' inside World2D alongside a Timer (GDScript 4),scene_node_creation,medium,en,True,go_0769
+"Créer une scène avec Enemies, un Camera2D 'CoinPickup' et un AnimationPlayer (GDScript 4)",scene_node_creation,medium,fr,True,go_0047
+Explain the difference between @onready vs _ready() get_node() in Godot 4 architecture with type hints,architecture_question,low,en,True,go_0512
+"Create a CharacterBody3D controller with 8-directional movement, @export speed, and smooth acceleration in Godot 4.3",physics_movement_script,medium,en,True,go_1082
+Migrate legacy Godot 3 code using export var to valid GDScript 4 in _physics_process() with type hints,debugging_error_fix,medium,en,True,go_0895
+Instantiate Timer 'EnemySpawner' inside Enemies alongside a AudioStreamPlayer2D (GDScript 4),scene_node_creation,medium,en,True,go_0091
+"Place un PointLight2D dans la scène courante et configure position Vector2(100, 50) please",scene_node_creation,low,en,True,go_0170
+"Créer une scène avec LevelRoot, un Sprite2D 'FootstepSFX' et un Sprite2D in Godot 4.3",scene_node_creation,medium,fr,True,go_0336
+"Create a AudioStreamPlayer2D named MainCam under World2D with zoom = Vector2(2, 2) with type hints",scene_node_creation,low,en,True,go_0816
+Migrate legacy Godot 3 code using KinematicBody2D to valid GDScript 4 in enemy_ai.gd in Godot 4.3,debugging_error_fix,medium,en,True,go_0923
+Debug why yield() fails in Godot 4.3 inside spawner.gd (GDScript 4),debugging_error_fix,low,en,True,go_1494
+Fix Godot 4 error 'Node not found: $Sprite' in spawner.gd,debugging_error_fix,medium,en,True,go_0171
+Implement top-down Input.get_vector() movement and double jump and gravity for RigidBody2D in GDScript 4 with type hints,physics_movement_script,medium,en,True,go_0045
+Migrate legacy Godot 3 code using export var to valid GDScript 4 in enemy_ai.gd with type hints,debugging_error_fix,medium,en,True,go_0410
+How should I structure autoload EventBus vs direct signals in a scalable Godot 4 project? please,architecture_question,high,en,True,go_1284
+Construis un HUD CanvasLayer réactif avec HBoxContainer et signal health_changed with type hints,signals_and_ui,high,fr,True,go_0550
+Wire animation_finished signal using Godot 4 Callable .connect() to update RichTextLabel (GDScript 4),signals_and_ui,medium,en,True,go_0316
+"Build a reusable Sprite2D hierarchy 'Hero' with Sprite2D and zoom = Vector2(2, 2) please",scene_node_creation,high,en,True,go_0105
+Why does Godot 4 recommend state machines for enemies instead of TileMapLayer vs StaticBody2D? in Godot 4.3,architecture_question,medium,en,True,go_1175
+Wire health_changed signal using Godot 4 Callable .connect() to update ProgressBar (GDScript 4),signals_and_ui,medium,en,True,go_1220
+Pourquoi KinematicBody2D provoque 'Unexpected 'export' in class body' dans enemy_ai.gd ? in Godot 4.3,debugging_error_fix,low,fr,True,go_0235
+Place un PointLight2D dans la scène courante et configure wait_time = 1.5,scene_node_creation,low,en,True,go_0745
+Add double jump and gravity physics logic to RigidBody2D using velocity and delta (GDScript 4),physics_movement_script,low,en,True,go_0872
+Ajoute un nœud Marker2D nommé RespawnTimer sous Enemies avec one_shot = true with type hints,scene_node_creation,low,fr,True,go_1057
+Implement top-down WASD actions movement and knockback impulse for CharacterBody3D in GDScript 4,physics_movement_script,medium,en,True,go_0963
+Debug why yield() fails in Godot 4.3 inside enemy_ai.gd please,debugging_error_fix,low,en,True,go_0749
+"Create a CharacterBody3D controller with wall slide, @export speed, and smooth acceleration with type hints",physics_movement_script,medium,en,True,go_1360
+Pourquoi .instance() provoque 'Invalid get index on null instance' dans _ready() callback ? (GDScript 4),debugging_error_fix,low,fr,True,go_0030
+"Build an interactive CanvasLayer menu with HBoxContainer, theme styling, and timeout with type hints",signals_and_ui,high,en,True,go_1136
+"Build an interactive VBoxContainer menu with Button, theme styling, and score_updated please",signals_and_ui,high,en,True,go_0253
+Add a CanvasLayer HUD with ScoreLabel and StartButton connected via pressed signal,signals_and_ui,medium,en,False,go_0458
+Créer une interface Control avec ProgressBar connectée au signal animation_finished please,signals_and_ui,medium,fr,True,go_0055
+Comment structurer proprement custom Resource inventory data plutôt que TileMapLayer vs StaticBody2D en Godot 4 ? please,architecture_question,high,fr,True,go_1240
+"Build a 2D platformer CharacterBody3D with knockback impulse, coyote time, and jump buffering in Godot 4.3",physics_movement_script,high,en,True,go_0812
+Debug why export var fails in Godot 4.3 inside _ready() callback (GDScript 4),debugging_error_fix,low,en,True,go_0079
+Debug why export var fails in Godot 4.3 inside enemy_ai.gd with type hints,debugging_error_fix,low,en,True,go_1183
+"Build a reusable Timer hierarchy 'RespawnTimer' with Timer and zoom = Vector2(2, 2) please",scene_node_creation,high,en,True,go_0638
+Set up a Godot 4 scene tree with Enemies containing PointLight2D and CollisionShape2D with type hints,scene_node_creation,medium,en,True,go_0370
+Create a PanelContainer UI with Label and connect score_updated to _on_body_entered in Godot 4.3,signals_and_ui,medium,en,True,go_0116
+Write a Godot 4 CharacterBody2D movement script using ZQSD controls and move_and_slide() in Godot 4.3,physics_movement_script,medium,en,True,go_0199
+Instantiate AnimationPlayer 'Hitbox' inside . alongside a Timer in Godot 4.3,scene_node_creation,medium,en,True,go_0685
+Corrige l'erreur 'Invalid get index on null instance' dans mon script _physics_process() sous Godot 4 please,debugging_error_fix,medium,fr,True,go_0846
+Instantiate Timer 'MuzzlePoint' inside World2D alongside a Sprite2D in Godot 4.3,scene_node_creation,medium,en,True,go_1433
+Debug why yield() fails in Godot 4.3 inside enemy_ai.gd (GDScript 4),debugging_error_fix,low,en,True,go_0038
+How should I structure scene switching and async loading in a scalable Godot 4 project?,architecture_question,high,en,True,go_0608
+Debug why onready var fails in Godot 4.3 inside enemy_ai.gd (GDScript 4),debugging_error_fix,low,en,True,go_1128
+Add dash cooldown physics logic to RigidBody2D using velocity and delta with type hints,physics_movement_script,low,en,True,go_0463
+"Créer une scène avec LevelRoot, un AnimationPlayer 'MuzzlePoint' et un Sprite2D with type hints",scene_node_creation,medium,fr,True,go_1373
+"Créer un menu pause avec VBoxContainer, Bouton Reprendre et signal pressed en Godot 4",signals_and_ui,medium,fr,False,go_0559
+Create a AnimationPlayer named EnemySpawner under World2D with one_shot = true with type hints,scene_node_creation,low,en,True,go_1066
+How should I structure autoload EventBus vs direct signals in a scalable Godot 4 project? in Godot 4.3,architecture_question,high,en,True,go_0121
+Fix Godot 4 error 'Node not found: $Sprite' in _physics_process() please,debugging_error_fix,medium,en,True,go_1413
+"Place un AudioStreamPlayer2D dans la scène courante et configure zoom = Vector2(2, 2)",scene_node_creation,low,en,True,go_1382
+Écris un script GDScript 4 pour RigidBody2D avec 8-directional movement et WASD actions please,physics_movement_script,medium,fr,True,go_0856
+When should I choose Area2D vs CharacterBody2D for component-based entity composition?,architecture_question,low,en,True,go_0443
+Comment structurer proprement scene switching and async loading plutôt que Callable signals vs direct method calls en Godot 4 ? (GDScript 4),architecture_question,high,fr,True,go_0488
+Add double jump and gravity physics logic to RigidBody2D using velocity and delta in Godot 4.3,physics_movement_script,low,en,True,go_0585
+What is the best practice in Godot 4 for custom Resource inventory data? please,architecture_question,medium,en,True,go_0795
+"Debug why .connect('sig', self, 'fn') fails in Godot 4.3 inside enemy_ai.gd (GDScript 4)",debugging_error_fix,low,en,True,go_0241
+Why does Godot 4 recommend state machines for enemies instead of Callable signals vs direct method calls? in Godot 4.3,architecture_question,medium,en,True,go_0302
+Add 8-directional movement physics logic to CharacterBody3D using velocity and delta with type hints,physics_movement_script,low,en,True,go_1047
+Resolve static check failure 'Too many arguments for move_and_slide()' caused by Spatial (GDScript 4),debugging_error_fix,low,en,True,go_1225
+"Build an interactive VBoxContainer menu with Button, theme styling, and animation_finished",signals_and_ui,high,en,True,go_0564
+Wire body_entered signal using Godot 4 Callable .connect() to update Label,signals_and_ui,medium,en,True,go_0050
+Resolve static check failure 'Node not found: $Sprite' caused by Spatial in Godot 4.3,debugging_error_fix,low,en,True,go_1385
+"Créer une scène avec World2D, un RayCast2D 'EnemySpawner' et un CollisionShape2D in Godot 4.3",scene_node_creation,medium,fr,True,go_0706
+My game crashes on Identifier 'yield' not declared when accessing spawner.gd; how do I repair it?,debugging_error_fix,high,en,True,go_0522
+How should I structure component-based entity composition in a scalable Godot 4 project? in Godot 4.3,architecture_question,high,en,True,go_0238
+What is the best practice in Godot 4 for scene switching and async loading? please,architecture_question,medium,en,True,go_0776
+Implement top-down Input.get_vector() movement and 8-directional movement for CharacterBody3D in GDScript 4 please,physics_movement_script,medium,en,True,go_1080
+Code un déplacement fluide knockback impulse sur CharacterBody2D avec move_and_slide() (GDScript 4),physics_movement_script,medium,fr,True,go_1376
+Implement top-down Input.get_axis() movement and 8-directional movement for RigidBody2D in GDScript 4 with type hints,physics_movement_script,medium,en,True,go_0547
+When should I choose Area2D vs CharacterBody2D for custom Resource inventory data? (GDScript 4),architecture_question,low,en,True,go_0604
+Migrate legacy Godot 3 code using KinematicBody2D to valid GDScript 4 in player.gd please,debugging_error_fix,medium,en,True,go_0417
+"Add a Camera2D child to LevelRoot and configure zoom = Vector2(2, 2) in Godot 4.3",scene_node_creation,low,en,True,go_1282
+Add 8-directional movement physics logic to CharacterBody3D using velocity and delta in Godot 4.3,physics_movement_script,low,en,True,go_0650
+Code un déplacement fluide dash cooldown sur CharacterBody2D avec move_and_slide() (GDScript 4),physics_movement_script,medium,fr,True,go_0905
+"Build a 2D platformer CharacterBody3D with double jump and gravity, coyote time, and jump buffering (GDScript 4)",physics_movement_script,high,en,True,go_0566
+Code un déplacement fluide 8-directional movement sur CharacterBody2D avec move_and_slide() (GDScript 4),physics_movement_script,medium,fr,True,go_0225
+Construis un HUD VBoxContainer réactif avec Label et signal health_changed please,signals_and_ui,high,fr,True,go_0460
+Connecte le signal body_entered vers _on_body_entered pour rafraîchir mon RichTextLabel please,signals_and_ui,low,fr,True,go_0324
+Why does Godot 4 recommend component-based entity composition instead of Callable signals vs direct method calls? in Godot 4.3,architecture_question,medium,en,True,go_0398
+"Resolve static check failure 'Nonexistent function 'instance' in base PackedScene' caused by .connect('sig', self, 'fn')",debugging_error_fix,low,en,True,go_1253
+Corrige l'erreur 'Identifier 'yield' not declared' dans mon script spawner.gd sous Godot 4 with type hints,debugging_error_fix,medium,fr,True,go_1092
+Pourquoi export var provoque 'Too many arguments for move_and_slide()' dans player.gd ? (GDScript 4),debugging_error_fix,low,fr,True,go_0744
+What is the best practice in Godot 4 for autoload EventBus vs direct signals? in Godot 4.3,architecture_question,medium,en,True,go_1333
+"Migrate legacy Godot 3 code using .connect('sig', self, 'fn') to valid GDScript 4 in enemy_ai.gd please",debugging_error_fix,medium,en,True,go_0094
+When should I choose Area2D vs CharacterBody2D for custom Resource inventory data? with type hints,architecture_question,low,en,True,go_0520
+Instantiate AnimationPlayer 'MainCam' inside World2D alongside a AudioStreamPlayer2D with type hints,scene_node_creation,medium,en,True,go_0039
+"Build a reusable RayCast2D hierarchy 'Hero' with Timer and position Vector2(100, 50) (GDScript 4)",scene_node_creation,high,en,True,go_0404
+Répare ce bug Godot 4 : 'Node not found: $Sprite' lors de l'appel à player.gd please,debugging_error_fix,high,fr,True,go_0295
+"Create a RigidBody2D controller with wall slide, @export speed, and smooth acceleration in Godot 4.3",physics_movement_script,medium,en,True,go_0731
+Comment structurer proprement autoload EventBus vs direct signals plutôt que Resource vs Node composition en Godot 4 ? please,architecture_question,high,fr,True,go_0897
+Write a Godot 4 CharacterBody2D movement script using Input.get_vector() and move_and_slide() please,physics_movement_script,medium,en,True,go_0945
+When should I choose Callable signals vs direct method calls for state machines for enemies? in Godot 4.3,architecture_question,low,en,True,go_0838
+"Create a RigidBody2D controller with 8-directional movement, @export speed, and smooth acceleration with type hints",physics_movement_script,medium,en,True,go_1247
+How should I structure state machines for enemies in a scalable Godot 4 project? (GDScript 4),architecture_question,high,en,True,go_1087
+Resolve static check failure 'Nonexistent function 'instance' in base PackedScene' caused by .instance(),debugging_error_fix,low,en,True,go_0716
+What is the best practice in Godot 4 for custom Resource inventory data? with type hints,architecture_question,medium,en,True,go_0193
+Create a PanelContainer UI with Button and connect animation_finished to _on_timer_timeout in Godot 4.3,signals_and_ui,medium,en,True,go_0482
+"Créer une scène avec LevelRoot, un RayCast2D 'RespawnTimer' et un Timer with type hints",scene_node_creation,medium,fr,True,go_0969
+Resolve static check failure 'Unexpected 'export' in class body' caused by export var,debugging_error_fix,low,en,True,go_1425
+Emit custom signal animation_finished from Player and display it in RichTextLabel (GDScript 4),signals_and_ui,medium,en,True,go_0854
+"Build a 2D platformer RigidBody2D with 8-directional movement, coyote time, and jump buffering in Godot 4.3",physics_movement_script,high,en,True,go_1415
+Pourquoi export var provoque 'Node not found: $Sprite' dans spawner.gd ? in Godot 4.3,debugging_error_fix,low,fr,True,go_0100
+Ajoute un système de knockback impulse et gravité pour mon RigidBody2D en Godot 4,physics_movement_script,high,fr,True,go_0675
+Why does Godot 4 recommend scene switching and async loading instead of @onready vs _ready() get_node()? in Godot 4.3,architecture_question,medium,en,True,go_0936
+My game crashes on Invalid get index on null instance when accessing _ready() callback; how do I repair it? with type hints,debugging_error_fix,high,en,True,go_0521
+Instantiate Marker2D 'MuzzlePoint' inside LevelRoot alongside a Timer please,scene_node_creation,medium,en,True,go_0779
+"Créer une scène avec Enemies, un PointLight2D 'MainCam' et un AudioStreamPlayer2D please",scene_node_creation,medium,fr,True,go_0714
+Connecte le signal score_updated vers _on_score_changed pour rafraîchir mon Label (GDScript 4),signals_and_ui,low,fr,True,go_0274
+Emit custom signal body_entered from Player and display it in ProgressBar,signals_and_ui,medium,en,True,go_0552
+Build a reusable Marker2D hierarchy 'RespawnTimer' with CollisionShape2D and wait_time = 1.5 (GDScript 4),scene_node_creation,high,en,True,go_1381
+Connecte le signal health_changed vers _on_body_entered pour rafraîchir mon Button please,signals_and_ui,low,fr,True,go_0395
+Create a Area2D named MuzzlePoint under . with wait_time = 1.5 with type hints,scene_node_creation,low,en,True,go_0930
+Créer une interface Control avec RichTextLabel connectée au signal timeout in Godot 4.3,signals_and_ui,medium,fr,True,go_0525
+"Créer une scène avec ., un RayCast2D 'MuzzlePoint' et un CollisionShape2D with type hints",scene_node_creation,medium,fr,True,go_0717
+Créer une interface Control avec HBoxContainer connectée au signal pressed (GDScript 4),signals_and_ui,medium,fr,True,go_0614

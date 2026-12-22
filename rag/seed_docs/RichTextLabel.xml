@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="RichTextLabel" inherits="Control">
+	<brief_description>
+		A Control node for displaying formatted text with BBCode, images, and clickable links.
+	</brief_description>
+	<description>
+		RichTextLabel supports BBCode formatting ([b], [color], [url]) when bbcode_enabled is true. Connect to meta_clicked to handle clickable hyperlinks in dialogue or codex screens.
+		Source: https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html
+	</description>
+	<members>
+		<member name="bbcode_enabled" type="bool" default="false">
+			If true, the label interprets BBCode tags inside text.
+		</member>
+		<member name="text" type="String" default="&quot;&quot;">
+			The label's text in BBCode format.
+		</member>
+		<member name="scroll_following" type="bool" default="false">
+			If true, the scrollbar automatically follows newly appended text.
+		</member>
+	</members>
+	<methods>
+		<method name="append_text">
+			<description>Parses bbcode and adds it to the tag stack without resetting scroll position.</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="meta_clicked">
+			<description>Triggered when the user clicks on content between [url] BBCode tags.</description>
+		</signal>
+	</signals>
+</class>

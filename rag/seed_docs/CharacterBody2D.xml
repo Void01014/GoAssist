@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CharacterBody2D" inherits="PhysicsBody2D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<brief_description>
+		A 2D physics body specialized for characters moved by script.
+	</brief_description>
+	<description>
+		CharacterBody2D is a specialized class for physics bodies that are meant to be user-controlled in Godot 4 (replaces Godot 3 KinematicBody2D). They are not affected by physics forces directly unless scripted. Use [member velocity] and call [method move_and_slide] with zero arguments inside [method Node._physics_process].
+		Source: https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html
+	</description>
+	<members>
+		<member name="velocity" type="Vector2" default="Vector2(0, 0)">
+			Current velocity vector in pixels per second, used and modified during calls to [method move_and_slide].
+		</member>
+		<member name="floor_stop_on_slope" type="bool" default="true">
+			If true, the body will not slide on slopes when standing still.
+		</member>
+		<member name="up_direction" type="Vector2" default="Vector2(0, -1)">
+			Vector pointing upwards, used to determine what is a wall and what is a floor or ceiling.
+		</member>
+	</members>
+	<methods>
+		<method name="move_and_slide">
+			<return type="bool" />
+			<description>
+				Moves the body based on [member velocity] without taking any arguments in Godot 4. Automatically multiplies by delta internally. If the body collides with another, it will slide along the other body rather than stop immediately. Returns true if the body collided.
+			</description>
+		</method>
+		<method name="is_on_floor">
+			<return type="bool" />
+			<description>
+				Returns true if the body collided with the floor on the last call of [method move_and_slide].
+			</description>
+		</method>
+		<method name="is_on_wall">
+			<return type="bool" />
+			<description>
+				Returns true if the body collided with a wall on the last call of [method move_and_slide].
+			</description>
+		</method>
+	</methods>
+	<signals />
+</class>

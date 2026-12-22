@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Node2D" inherits="CanvasItem">
+	<brief_description>
+		A 2D game object, with a transform (position, rotation, and scale).
+	</brief_description>
+	<description>
+		Node2D is the base class for all 2D nodes in Godot 4 (sprites, bodies, cameras, lights). Provides local and global 2D transforms (position, global_position, rotation, scale) and helper methods like look_at() and translate().
+		Source: https://docs.godotengine.org/en/stable/classes/class_node2d.html
+	</description>
+	<members>
+		<member name="position" type="Vector2" default="Vector2(0, 0)">
+			Position relative to the node's parent.
+		</member>
+		<member name="rotation" type="float" default="0.0">
+			Rotation in radians relative to the node's parent.
+		</member>
+		<member name="scale" type="Vector2" default="Vector2(1, 1)">
+			The node's scale relative to its parent.
+		</member>
+	</members>
+	<methods>
+		<method name="look_at">
+			<description>Rotates the node so that its local +X axis points towards the global point.</description>
+		</method>
+		<method name="to_local">
+			<description>Transforms a global Vector2 position into local space.</description>
+		</method>
+	</methods>
+	<signals />
+</class>

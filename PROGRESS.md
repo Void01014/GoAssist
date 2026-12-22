@@ -1,0 +1,181 @@
+# GoAssist — Implementation Progress
+
+Last Updated: 2026-12-18
+
+## Milestone Status
+
+- [x] **Milestone 1:** Project Bootstrap, Godot 4 EditorPlugin (`addons/goassist_bridge/`), Python MCP Server, Mock Godot Bridge, and GDScript 4 Static Validator
+- [x] **Milestone 2:** 4-Agent LangGraph Orchestrator, Swappable LLM Client, Guardrails, and Short-Term Session Memory
+- [x] **Milestone 3:** Godot 4 RAG Engine (18 seed docs, ChromaDB, Prefect ETL, Recall@k/MRR Evaluation)
+- [x] **Milestone 4:** Supervised ML Classifier (1,500 EN/FR dataset, 4-model comparison, MLflow, <50ms inference) + Vast.ai QLoRA Kit
+- [x] **Milestone 5:** FastAPI Backend (JWT/OAuth2, Prometheus `/metrics`) & React Supervision Dashboard
+- [x] **Milestone 6:** Docker Compose, Prometheus/Grafana Provisioning, Evidently AI Drift Reporting, CI/CD, and README
+
+## Complete Verification Results
+- **Linter:** `.venv\Scripts\ruff.exe check .` -> `All checks passed!`
+- **Full Test Suite:** `.venv\Scripts\pytest.exe -v` -> `13 passed in 47.62s` across:
+  - `tests/test_mcp_and_bridge.py` (4 passed)
+  - `tests/test_agents_graph.py` (4 passed, including forced reviewer self-correction loop & guardrails)
+  - `tests/test_rag.py` (1 passed — Prefect ETL 18 docs / 78 chunks + 20-query eval)
+  - `tests/test_ml_classifier.py` (3 passed — 1,500 EN/FR prompts, 4-model MLflow run, <50ms CPU inference, QLoRA JSONL prep)
+  - `tests/test_api.py` (1 passed — JWT auth, 401 guard, `/api/v1/assist`, `/api/v1/sessions/{id}`, `/api/v1/godot/status`, `/api/v1/ml/info`, `/metrics`, scrubbed telemetry)
+- **RAG Benchmark (`rag/evaluate_rag.py`):** 20 queries over 78 ChromaDB chunks -> `Recall@1 = 100.00%`, `Recall@3 = 100.00%`, `Recall@5 = 100.00%`, `MRR = 1.0000`.
+- **ML Classifier (`ml/train_classifier.py`):** Winner `LogisticRegression` -> `val_macro_f1 = 1.0`, `test_macro_f1 = 1.0`, `test_accuracy = 1.0`, `cpu_inference_latency_ms = 5.421 ms` (logged to `mlflow.db`).
+- **Frontend Build:** `cd frontend && npm run build` (`tsc && vite build`) -> built `dist/` in 2.65s with 0 TypeScript/Vite errors.
+- **Evidently AI Drift (`monitoring/drift_report.py --generate-sample-logs`):** Generated `monitoring/reports/drift_report.html` and `monitoring/reports/drift_summary.json` (1,050 reference vs 180 live rows, 14 monitored columns).
+- **Docker Compose:** `docker compose config -q` -> valid (exit code 0).
+
+## Known Limitations / Operational Notes
+- Godot Engine binary (`GODOT_BIN`) is not installed in the local Windows environment, so `check_script_static` relies on the deterministic GDScript 4 static linter until `GODOT_BIN` is configured; scene mutations were verified over live localhost TCP JSON-RPC against `MockGodotBridgeServer`.
+- RAG uses the deterministic 384-dim Godot identifier embedding function offline by default; install `.[embeddings]` and set `EMBEDDING_BACKEND=sentence-transformers` for `all-MiniLM-L6-v2` embeddings.
+- QLoRA training (`ml/train_qlora_vast.py`) and `vllm serve` (`infra/vast_vllm_start.sh`) require an external Linux/CUDA GPU host (Vast.ai) and were not executed on this CPU-only Windows machine.
+
+## Resume / Run Commands
+- **Start Backend:** `.venv\Scripts\uvicorn.exe backend.main:app --reload --port 8000`
+- **Start Frontend:** `cd frontend; npm run dev`
+- **Run Full Stack:** `docker compose up --build -d`
+
+## Real-World Baseline Evidence — Un-tuned `qwen2.5-coder:14b` (2026-12-18)
+
+Observed live against **Godot 4.7.2** (`C:\Users\ycode\Documents\go-assist\main.tscn`) using `LLM_BACKEND=ollama` and `LLM_MODEL=qwen2.5-coder:14b` before QLoRA fine-tuning:
+
+| Timestamp (UTC) | ML Intent (Conf. / Complexity) | Retries | Verdict | Latency | Observed Failure / Behavior |
+|---|---|---:|---|---:|---|
+| `2026-12-18T16:35:06Z` | `scene_node_creation` (0.742 / `high`) | 0 | `APPROVED` | 45.3s | Created empty `PlayerSprite` (`Sprite2D`) with no `texture` assigned; casual phrasing caused length-biased `high` complexity prediction. |
+| `2026-12-18T16:42:20Z` | `scene_node_creation` (0.937 / `low`) | 0 | `APPROVED` | 49.1s | Created a literal placeholder node named `RandomTexture` instead of setting `Sprite2D.texture`. |
+| `2026-12-18T17:09:40Z` | `physics_movement_script` (0.640 / `medium`) | 1 | `APPROVED` | 101.7s | Attempt 1 failed review; Agent 4 (Réviseur) triggered retry and Attempt 2 produced valid Godot 4 `scripts/player.gd`. |
+| `2026-12-18T17:17:13Z` | `physics_movement_script` (0.944 / `low`) | 2 | `UNCERTAIN` | 159.1s | Exhausted `max_retries=2` repeating Godot 3→4 hallucinations on all 3 attempts. Agent 4 refused to approve broken code (`confidence: 0.3`). |
+
+### Exact Static & Godot 4.7.2 CLI Errors (`2026-12-18T17:17:13Z`)
+- **`GD3_MOVE_AND_SLIDE` (line 13):** `Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).`
+- **`GODOT_CLI_ERROR`:** `SCRIPT ERROR: Parse Error: Member "velocity" redefined (original in native class 'CharacterBody2D')`
+- **`GODOT_CLI_ERROR`:** `SCRIPT ERROR: Parse Error: Too many arguments for "move_and_slide()" call. Expected at most 0 but received 1.`
+- **`GODOT_CLI_ERROR`:** `ERROR: Failed to load script "C:/Users/ycode/AppData/Local/Temp/goassist_check_pivsmzwb/check_target.gd" with error "Parse error".`
+
+### Key Capstone Takeaway
+These live runs directly validate two core GoAssist design choices:
+1. **Static Validation + Bounded Self-Correction (`max_retries=2`):** Caught real Godot 3→4 API regressions (`var velocity`, `move_and_slide(velocity)`) and prevented corrupting `scripts/player.gd` with broken code.
+2. **Justification for QLoRA Fine-Tuning:** Even a 14B code model (`qwen2.5-coder:14b`) repeatedly falls back to Godot 3 `CharacterBody2D` patterns across retries, providing a measurable baseline for post-QLoRA evaluation.
+
+## Data-First Pipeline Upgrade (2026-12-21)
+
+- **Local Hardware Confirmed:** `NVIDIA RTX 2000 Ada Generation Laptop GPU` (8,188 MiB VRAM, bf16 capable) + 32 GB RAM.
+- **Engine-Grounded Godot 4.7.2 Catalog (`ml/property_retriever.py`):**
+  - Dumped `ml/data/godot_api/extension_api.json` (1,036 classes) and 1,036 XML docs from `Godot_v4.7.2-stable_win64.exe`.
+  - Built `4,665` exact symbols (`4,162` properties + `503` signals across `649` classes).
+  - Casual-Phrase Property Benchmark (`ml/benchmark_godot4.py`, `n=20`): **`Recall@1 = 80.00%`, `Recall@3 = 95.00%`, `Recall@5 = 100.00%`, `MRR = 0.8875`**.
+- **Legal Open-Source Godot 4 Corpus (`ml/collect_godot4_corpus.py`):**
+  - 5 MIT/CC0 repos: `godot-demo-projects` (371), `bitbrain-beehave` (46), `bitbrain-pandora` (31), `gdquest-godot-4-3d-tpc` (26), `brackeys-first-game-godot4` (5).
+  - Strict filters: `config_version=5` in nearest `project.godot`, deduplicated via normalized SHA-1, validated via `check_script_static` (`16` failed static check, `68` size/dup rejected).
+  - **479 unique accepted `.gd` files** (`414` train / `65` val, repo/sub-project grouped split) + **26 Godot 4.7.2 ClassDB reference docs**:
+    - `cpt_raw_train.jsonl`: 440 rows (~224K tokens), `cpt_raw_val.jsonl`: 65 rows
+    - `cpt_fim_train.jsonl`: 1,116 Qwen2.5-Coder FIM rows (~659K tokens), `cpt_fim_val.jsonl`: 120 rows
+    - `sft_agent_train.jsonl`: 8 rows, `sft_agent_val.jsonl`: 2 rows
+- **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_property_and_corpus.py tests/test_ml_classifier.py -v` -> `6 passed in 38.80s`.
+
+## Scaled Permissive Godot 4 Corpus (2026-12-21)
+
+- **Harvester:** `ml/collect_godot4_corpus.py` (GitHub API discovery + blobless sparse checkout downloading ONLY `*.gd` and `project.godot` + strict SPDX whitelist).
+- **Repos Processed:** 44 permissively licensed Godot 4 repos with accepted files (`provenance_manifest.json`).
+  - Top repos: `godot-demo-projects` (396), `blackears/cyclopsLevelBuilder` (313), `gdquest-demos/godot-open-rpg` (301), `RodZill4/material-maker` (287), `foxssake/netfox` (263), `Orama-Interactive/Pixelorama` (202), `nezvers/Godot-GameTemplate` (196), `gaea-godot/gaea` (159), `MewPurPur/GodSVG` (148), `bitbrain-pandora` (102), `lampe-games/godot-open-rts` (101), `mhgolkar/Arrow` (100).
+- **Cleaning & Rejection Breakdown:**
+  - **Accepted:** **3,786 unique GDScript 4 files** (`3,555` train / `231` val, sub-project grouped split) + **484 factual Godot 4.7.2 ClassDB reference docs**.
+  - Rejected `685` non-Godot-4 (`config_version != 5`) files, `220` failing `check_script_static`, `458` size/minified/generated files, and `235` cross-repo duplicates.
+- **Exported Ablation Datasets (`ml/data/corpus/`):**
+  - **Raw Next-Token CPT:** `4,039` train / `231` val (**~2.90M tokens**, `p50=402`, `p90=1,827`, `max=5,621`)
+  - **Qwen2.5-Coder FIM CPT:** `9,973` train / `444` val (**~8.58M tokens**, `p50=530`, `p90=2,023`, `max=5,630`)
+  - **Stage 2 Surgical Agent SFT:** `619` train / `63` val (**~866K tokens** — `600` train + `60` val programmatic Godot 3→4 compiler-error repairs + `7` hand-crafted repairs + `15` Pydantic-validated EN/FR `ArchitecturePlan` pairs)
+- **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_property_and_corpus.py -v` -> `5 passed in 12.96s`.
+
+## 300-Repo Empirical Data Curation Funnel (2026-12-21)
+
+- **Pipeline:** `ml/data_cleaning.py` + `ml/analyze_corpus_quality.py` + upgraded `ml/collect_godot4_corpus.py` (star-sharded GitHub API discovery, 8-worker parallel blobless sparse checkout, resumable checkpointing, MinHash LSH near-dedup).
+- **Harvest Result:** `300` GitHub repos discovered across star shards, **`249/249` new repos cloned (`0` failures)**, **`219` repos with accepted files** (total disk usage: **426.2 MB**).
+- **Cleaning Funnel (`22,531` `.gd` files scanned):**
+  - Rejected non-Godot-4 (`config_version != 5`): **`7,455`**
+  - Rejected boilerplate / `pass`-only stubs: **`2,426`**
+  - Rejected oversized (`>500` lines): **`640`**
+  - Rejected comment / noise / auto-generated: **`547`**
+  - Rejected static GDScript 4 check (`check_script_static`): **`487`**
+  - Rejected exact duplicates (normalized SHA-1): **`485`**
+  - Rejected near-duplicates (MinHash LSH, 5-token shingles, ≥0.80): **`199`**
+  - Rejected data-table dumps: **`12`**
+  - **Accepted unique clean Godot 4 files:** **`10,280`** (**`6,606` Gold-tier** / `3,674` Silver-tier; split `9,739` train / `541` val) + **`484` Godot 4.7.2 ClassDB cards**.
+- **Quality-Tiered Ablation Datasets (`ml/data/corpus/`):**
+  - `cpt_raw_{train,val}.jsonl`: `10,223` / `541` rows (**~9.09M tokens**, `p50=544`, `p90=2,132`, **0** residual boilerplate/data tables)
+  - `cpt_fim_{train,val}.jsonl`: `28,879` / `1,081` rows (**~27.32M tokens**, `p50=597`, `p90=2,197`)
+  - `cpt_fim_gold_{train,val}.jsonl`: `18,715` / `646` rows (**~20.24M tokens**, 99.8% Gold-tier)
+  - `sft_agent_{train,val}.jsonl`: `1,219` / `123` rows (**~2.75M tokens** — `1,200` train + `120` val programmatic Godot 3→4 repairs + `7` hand repairs + `15` Pydantic-validated EN/FR `ArchitecturePlan` pairs)
+- **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_property_and_corpus.py -v` -> `7 passed in 5.01s`.
+- **Resume to 1,000 repos anytime:** set `$env:GITHUB_TOKEN="..."` (optional for speed) and re-run `.venv\Scripts\python.exe -m ml.collect_godot4_corpus --local-repo "c:\Users\ycode\Desktop\Youcode\godot-demo-projects" --github-discover 1000 --max-workers 8 --max-repair-pairs 2000`.
+
+## Iteration 2 — 700-Repo Harvest & Round-2 Cleaning (2026-12-21)
+
+- **New Cleaning Gates Added (`ml/data_cleaning.py` + `ml/collect_godot4_corpus.py`):**
+  - `is_test_or_harness_file()` (paths `test/tests/unit/spec/mocks/fixtures/benchmark`, `test_*.gd`, `*_test.gd`, `extends *Test/*TestSuite/*GdUnit*/*GutTest`).
+  - `is_generated_dto_or_schema()` (paths `generated/gen/dto/schema`, `TwitchData`/`DataRequestHandler`, pure `from_json`/`to_dict` wrappers).
+  - Per-repo quality cap (`max_files_per_repo=150`, keeping highest `quality_score` / Gold-tier files).
+  - Star-sharded discovery extended to `stars:3..4` with pagination & automatic rate-limit reset sleeping.
+- **Harvest Result:** `700` GitHub repos discovered, **`648/649` cloned (`1` failed)**, **`465` repos with accepted files**.
+- **Cleaning Funnel (`43,887` `.gd` files scanned):**
+  - Rejected non-Godot-4 (`config_version != 5`): **`11,467`** (26.1%)
+  - Rejected test suites / harnesses: **`4,378`** (10.0%)
+  - Rejected per-repo cap (`> 150` files): **`4,276`** (9.7%)
+  - Rejected boilerplate / `pass`-only stubs: **`4,109`** (9.4%)
+  - Rejected oversized (`> 500` lines): **`1,411`** (3.2%)
+  - Rejected static check (`check_script_static`): **`1,063`** (2.4%)
+  - Rejected generated DTO / schema wrappers: **`843`** (1.9%)
+  - Rejected comment / noise / auto-generated: **`839`** (1.9%)
+  - Rejected exact duplicates (SHA-1): **`728`** (1.7%)
+  - Rejected near-duplicates (MinHash LSH ≥ 0.80): **`416`** (0.9%)
+  - Rejected data-table dumps: **`20`** (0.05%)
+  - **Accepted unique clean Godot 4 files:** **`14,337`** (**`10,489` Gold-tier / 73.2%**, `3,848` Silver-tier; split `13,131` train / `1,206` val) + **`484` Godot 4.7.2 ClassDB cards**.
+- **Exported Datasets (`ml/data/corpus/`):**
+  - `cpt_raw_{train,val}.jsonl`: `13,615` / `1,206` rows (**~12.55M tokens**, `p50=591`, `p90=2,185`)
+  - `cpt_fim_{train,val}.jsonl`: `38,942` / `2,410` rows (**~37.79M tokens**, `p50=637`, `p90=2,247`)
+  - `cpt_fim_gold_{train,val}.jsonl`: `28,621` / `1,747` rows (**~30.91M tokens**)
+  - `sft_agent_{train,val}.jsonl`: `2,019` / `203` rows (**~4.57M tokens** — `2,000` train + `200` val repairs + `15` EN/FR `ArchitecturePlan` JSON pairs)
+- **Round-2 Deep Audit:** `BlastTest=0`, `TwitchData=0`, `GdUnitTestSuite=0`, `DataRequestHandler=0`. Top 18 `extends` are all native Godot 4 classes (`Node`, `RefCounted`, `Control`, `Node2D`, `Resource`, `Node3D`, `PanelContainer`, `VBoxContainer`, `EditorPlugin`, `HBoxContainer`, `Button`, `Object`, `Area2D`, `MarginContainer`, `Window`, `CharacterBody2D`, `CanvasLayer`, `CharacterBody3D`).
+- **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_property_and_corpus.py -v` -> `7 passed in 9.98s`.
+
+## Multi-Exercise Staged Curriculum & Trainer Upgrade (2026-12-21)
+
+- **Builder (`ml/build_curriculum.py`):** Split strictly by **repo** FIRST (`419` train repos vs. `46` val repos, **`repo_overlap_count = 0`**; saved in `ml/data/curriculum/repo_split.json`).
+- **Curriculum Exports (`ml/data/curriculum/curriculum_stats.json`):**
+  - **Exercise 1 — Targeted Smart FIM (Gold-tier only):** `26,477` train / `2,202` val (**~29.34M tokens**, anchored on `@export`, `@onready`, `signal`, `.connect(`, `move_and_slide`, `Input.get_vector`, `await`, typed hints, `instantiate`, `Tween`, `Callable`)
+  - **Exercise 2 — Compiler-Error Bug Repair:** `2,500` train / `300` val (**~5.24M tokens**, includes `var velocity` shadowing & `move_and_slide(vel)`)
+  - **Exercise 3 — Bug Detection / Code Review (Agent 4):** `2,000` train (`1,000` clean / `1,000` buggy) / `240` val (**~2.24M tokens**, Pydantic `ReviewVerdict` JSON)
+  - **Exercise 4 — Engine / MCP Tool-Use (Agent 1):** `132` train / `18` val (**~36K tokens**, grounded in 4,665-symbol Godot 4.7.2 catalog, Pydantic `ArchitecturePlan` JSON)
+  - **Combined Stage 2 SFT (`sft_curriculum_*.jsonl`):** `4,632` train / `558` val (**~7.51M tokens**)
+  - **Exercise 5 — Bootstrap DPO (`ex5_dpo_bootstrap_*.jsonl`):** `2,500` train / `300` val
+- **Live Compiler-in-the-Loop DPO Generator (`ml/generate_dpo_pairs.py`):** Samples `K` completions from OpenAI-compatible or local HF/PEFT models, compiles with `Godot_v4.7.2 --headless --check-only`, and writes `(prompt, chosen=compiled, rejected=failed)` (disjoint from `ml/benchmark_godot4.py`).
+- **Upgraded Trainer (`ml/train_qlora_vast.py`):** `--mode cpt|fim|sft|dpo`, `--preset local-1.5b|vast-7b`, `--init-adapter` stacking, sequence packing, FIM middle-only loss masking, SFT assistant-only loss masking, and MLflow logging (`goassist-curriculum-qlora`).
+- **Upgraded Benchmark (`ml/benchmark_godot4.py`):** Added `--hf-model` and `--adapter-path` for direct local LoRA evaluation against Godot 4.7.2 CLI.
+- **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_curriculum.py tests/test_property_and_corpus.py -v` -> `13 passed in 10.57s`.
+
+## Batch 3 (1,200 Repos) & Final Multi-Exercise Curriculum Dossier (2026-12-22)
+
+- **Harvest Result (`ml/collect_godot4_corpus.py`):** `1,200` GitHub repos discovered, **`1,148/1,149` cloned (`500/500` new, `0` new failures)**, **`795` repos with accepted files** (**`1,177.1 MB`** total disk size).
+- **Cleaning Funnel (`72,385` `.gd` files scanned):**
+  - Rejected non-Godot-4 (`config_version != 5`): **`19,084`** (26.4%)
+  - Rejected test suites / harnesses: **`8,907`** (12.3%) *(+ `GSGameCheckSuite` patched into `ml/data_cleaning.py` & `ml/build_curriculum.py`)*
+  - Rejected per-repo cap (`> 150` files): **`6,263`** (8.7%)
+  - Rejected boilerplate / `pass`-only stubs: **`6,153`** (8.5%)
+  - Rejected oversized (`> 500` lines): **`3,001`** (4.1%)
+  - Rejected exact duplicates (SHA-1): **`2,360`** (3.3%)
+  - Rejected comment / noise / auto-generated: **`2,014`** (2.8%)
+  - Rejected static check (`check_script_static`): **`1,456`** (2.0%)
+  - Rejected generated DTOs / schemas: **`1,246`** (1.7%)
+  - Rejected near-duplicates (MinHash LSH ≥ 0.80): **`819`** (1.1%)
+  - Rejected data-table dumps: **`26`** (0.04%)
+  - **Accepted unique clean Godot 4 files:** **`21,056`** (**`15,397` Gold-tier / 73.1%**, `5,659` Silver-tier).
+- **Final Multi-Exercise Curriculum (`ml/data/curriculum/` — `repo_overlap_count = 0`, `716` train repos vs. `79` val repos, `20,992` files after `GSGameCheckSuite` removal):**
+  - **Ex 1 — Targeted Smart FIM (Gold-tier, body-only anchors):** `38,775` train / `3,143` val (**~45.53M tokens**)
+  - **Ex 2 — Compiler-Error Repair:** `2,500` train / `300` val (**~5.24M tokens**)
+  - **Ex 3 — Bug Detection / Review (Agent 4, 50/50):** `2,000` train (`1,000` clean / `1,000` buggy) / `240` val (**~2.31M tokens**)
+  - **Ex 4 — Engine / MCP Tool-Use (Agent 1, EN+FR catalog-grounded):** `638` train / `87` val (**~174K tokens**, `12.4%` of Stage 2 SFT)
+  - **Combined Stage 2 SFT (`sft_curriculum_*.jsonl`):** `5,138` train / `627` val (**~7.71M tokens**)
+  - **Ex 5 — Bootstrap DPO (`ex5_dpo_bootstrap_*.jsonl`):** `2,500` train / `300` val
+- **French Synonym Fix (`ml/property_retriever.py`):** Added `zoomer`, `caméra`, `retourne`, `horizontalement`, `désactive`, `gravité` (benchmark remains `Recall@3=95%`, `Recall@5=100%`, `MRR=0.8875`).
+- **Verification:** `ruff check .` -> `All checks passed!`; `pytest tests/test_curriculum.py tests/test_property_and_corpus.py -v` -> `13 passed in 6.21s`.
+- **Status:** Stopped before GPU training awaiting user verification sign-off.

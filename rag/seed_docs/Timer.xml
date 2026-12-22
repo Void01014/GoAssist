@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Timer" inherits="Node">
+	<brief_description>
+		A countdown timer node.
+	</brief_description>
+	<description>
+		Timer counts down a specified wait_time interval and emits the timeout signal on completion. Can be configured as one_shot or repeating, and started with start() or autostart. In Godot 4, connect via timer.timeout.connect(_on_timeout) or await timer.timeout.
+		Source: https://docs.godotengine.org/en/stable/classes/class_timer.html
+	</description>
+	<members>
+		<member name="wait_time" type="float" default="1.0">
+			The wait time in seconds. Must be greater than 0.
+		</member>
+		<member name="one_shot" type="bool" default="false">
+			If true, the timer will stop after emitting timeout once.
+		</member>
+		<member name="autostart" type="bool" default="false">
+			If true, the timer automatically starts when entering the scene tree.
+		</member>
+	</members>
+	<methods>
+		<method name="start">
+			<description>Starts the timer (optionally overriding time_sec).</description>
+		</method>
+		<method name="stop">
+			<description>Stops the timer.</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="timeout">
+			<description>Emitted when the timer reaches 0.</description>
+		</signal>
+	</signals>
+</class>

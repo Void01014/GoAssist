@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="Button" inherits="BaseButton">
+	<brief_description>
+		A standard themed button that can contain text and an icon.
+	</brief_description>
+	<description>
+		Button is the standard themed UI button in Godot 4. Connect to the [signal pressed] signal in Godot 4 using Callable syntax: button.pressed.connect(_on_button_pressed).
+		Source: https://docs.godotengine.org/en/stable/classes/class_button.html
+	</description>
+	<members>
+		<member name="text" type="String" default="&quot;&quot;">
+			The button's text displayed inside the button area.
+		</member>
+		<member name="disabled" type="bool" default="false">
+			If true, the button cannot be interacted with.
+		</member>
+		<member name="toggle_mode" type="bool" default="false">
+			If true, the button stays pressed until clicked again and emits toggled(toggled_on).
+		</member>
+	</members>
+	<methods />
+	<signals>
+		<signal name="pressed">
+			<description>Emitted when the button is clicked or activated via ui_accept.</description>
+		</signal>
+		<signal name="toggled">
+			<description>Emitted when toggle_mode is true and button_pressed changes.</description>
+		</signal>
+	</signals>
+</class>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AnimatedSprite2D" inherits="Node2D">
+	<brief_description>
+		2D sprite node that plays frame-by-frame animations from a SpriteFrames resource.
+	</brief_description>
+	<description>
+		AnimatedSprite2D renders animations defined in a SpriteFrames resource. Call play("walk") or stop() and listen to animation_finished in Godot 4.
+		Source: https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html
+	</description>
+	<members>
+		<member name="sprite_frames" type="SpriteFrames">
+			The SpriteFrames resource containing animation sequences.
+		</member>
+		<member name="animation" type="StringName" default="&amp;&quot;default&quot;">
+			The current animation name from SpriteFrames.
+		</member>
+		<member name="flip_h" type="bool" default="false">
+			Flips the animated frames horizontally.
+		</member>
+	</members>
+	<methods>
+		<method name="play">
+			<description>Plays the animation with key name, e.g., animated_sprite.play("idle").</description>
+		</method>
+		<method name="stop">
+			<description>Stops the currently playing animation.</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="animation_finished">
+			<description>Emitted when a non-looping animation reaches its end.</description>
+		</signal>
+	</signals>
+</class>
