@@ -109,6 +109,25 @@ def _node_exists_in_tree(tree: dict[str, Any], target_path: str) -> bool:
     return _walk(tree["root"])
 
 
+def _extract_scene_node_types(scene_dict: dict[str, Any]) -> list[str]:
+    """Collect unique Godot node class types present in the current SceneTree."""
+    types: list[str] = []
+    seen: set[str] = set()
+
+    def _walk(node: dict[str, Any] | None) -> None:
+        if not isinstance(node, dict):
+            return
+        nt = str(node.get("type") or "").strip()
+        if nt and nt not in seen:
+            seen.add(nt)
+            types.append(nt)
+        for child in node.get("children", []):
+            _walk(child)
+
+    _walk(scene_dict.get("root"))
+    return types
+
+
 class GoAssistOrchestrator:
     """Compiles and executes the 4-agent LangGraph workflow with bounded self-correction."""
 
@@ -119,6 +138,7 @@ class GoAssistOrchestrator:
         memory_store: SessionMemoryStore | None = None,
         ml_predict_fn: Callable[[str], MLPrediction] | None = None,
         rag_search_fn: Callable[[str, int, str | None], list[dict[str, Any]]] | None = None,
+        property_retriever: Any | None = None,
         max_retries: int = 2,
     ) -> None:
         self.toolbox = toolbox
@@ -145,8 +165,38 @@ class GoAssistOrchestrator:
                 toolbox.rag_search_fn = search_godot4_docs
             except Exception:
                 self.rag_search_fn = None
+        if property_retriever is not None:
+            self.property_retriever = property_retriever
+        else:
+            try:
+                from ml.property_retriever import GodotPropertyRetriever
+
+                self.property_retriever = GodotPropertyRetriever.load()
+            except Exception:
+                self.property_retriever = None
         self.max_retries = max_retries
         self.graph = self._build_graph()
+
+    def _retrieve_engine_properties(
+        self, prompt: str, scene_dict: dict[str, Any], limit: int = 6
+    ) -> list[dict[str, Any]]:
+        """Query the 4,665-symbol Godot 4.7.2 catalog grounded in current SceneTree node types."""
+        if self.property_retriever is None:
+            return []
+        try:
+            by_symbol: dict[str, dict[str, Any]] = {}
+            for hit in self.property_retriever.search(prompt, top_k=4):
+                by_symbol[str(hit["full_symbol"])] = hit
+            for nt in _extract_scene_node_types(scene_dict)[:5]:
+                for hit in self.property_retriever.search(prompt, node_type=nt, top_k=2):
+                    sym = str(hit["full_symbol"])
+                    prev = by_symbol.get(sym)
+                    if prev is None or float(hit.get("score", 0.0)) > float(prev.get("score", 0.0)):
+                        by_symbol[sym] = hit
+            ranked = sorted(by_symbol.values(), key=lambda x: float(x.get("score", 0.0)), reverse=True)
+            return ranked[:limit]
+        except Exception:
+            return []
 
     def _build_graph(self) -> Any:
         builder = StateGraph(GoAssistState)
@@ -212,6 +262,15 @@ class GoAssistOrchestrator:
                 ).model_dump()
             ]
 
+        prop_hits = self._retrieve_engine_properties(prompt, scene_dict, limit=6)
+        engine_props_block = ""
+        if prop_hits:
+            lines = [
+                f"- {h['full_symbol']} ({h['value_type']}, {h['kind']}): {str(h.get('description', ''))[:140]}"
+                for h in prop_hits
+            ]
+            engine_props_block = "\nEngine Context (exact Godot 4.7.2 properties/signals):\n" + "\n".join(lines) + "\n"
+
         memory_ctx = self.memory.get_context_summary(session_id)
         system_prompt = (
             "You are Agent 1 (Architecte) for Godot 4.3. Plan safe atomic SceneTree mutations and GDScript 4 "
@@ -224,6 +283,7 @@ class GoAssistOrchestrator:
             f"Developer request: {prompt}\n"
             f"ML intent={ml_pred.intent} (confidence={ml_pred.confidence:.2f}, complexity={ml_pred.complexity})\n"
             f"Current SceneTree: {scene_dict}\n"
+            f"{engine_props_block}"
             f"{memory_ctx}"
         )
         plan, usage = await self.llm.generate_structured(
@@ -231,7 +291,12 @@ class GoAssistOrchestrator:
             system_prompt=system_prompt,
             user_prompt=user_msg,
             schema=ArchitecturePlan,
-            context={"intent": ml_pred.intent, "scene_tree": scene_dict, "rag_docs": rag_raw},
+            context={
+                "intent": ml_pred.intent,
+                "scene_tree": scene_dict,
+                "rag_docs": rag_raw,
+                "engine_properties": prop_hits,
+            },
         )
 
         elapsed = round((time.perf_counter() - t0) * 1000.0, 2)

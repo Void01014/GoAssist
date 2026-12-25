@@ -1,0 +1,378 @@
+{
+  "best_model": "local: 1.5B (v3)",
+  "weak_task_count": 25,
+  "weak_tasks": [
+    {
+      "id": "cb2d_wasd",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_MOVE_AND_SLIDE",
+        "GD3_MOVE_AND_SLIDE",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.25
+    },
+    {
+      "id": "cb2d_platformer",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_MOVE_AND_SLIDE",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "area2d_pickup",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.22
+    },
+    {
+      "id": "timer_spawner",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.49
+    },
+    {
+      "id": "hud_canvaslayer",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.35
+    },
+    {
+      "id": "rb2d_projectile",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.28
+    },
+    {
+      "id": "camera_shake",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.14
+    },
+    {
+      "id": "cb3d_fps",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_MOVE_AND_SLIDE",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.1
+    },
+    {
+      "id": "anim_sprite_state",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "MISSING_EXTENDS",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.22
+    },
+    {
+      "id": "health_component",
+      "category": "generation",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "MISSING_EXTENDS",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.38
+    },
+    {
+      "id": "fix_velocity_redefined",
+      "category": "gd3_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_MOVE_AND_SLIDE",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.32
+    },
+    {
+      "id": "fix_kinematic_yield",
+      "category": "gd3_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_KINEMATIC2D",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.28
+    },
+    {
+      "id": "fix_instance_export",
+      "category": "gd3_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.1
+    },
+    {
+      "id": "fix_spatial_window",
+      "category": "gd3_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "fix_area_connect",
+      "category": "gd3_repair",
+      "reasons": [
+        "low_veteran_score"
+      ],
+      "error_codes": [],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "vet_hit_flash_tween",
+      "category": "veteran_trap",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_YIELD",
+        "GD3_YIELD",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "vet_weapon_resource",
+      "category": "veteran_trap",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.2
+    },
+    {
+      "id": "vet_coin_signal_up",
+      "category": "veteran_trap",
+      "reasons": [
+        "runtime_crash",
+        "low_veteran_score"
+      ],
+      "error_codes": [],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "vet_hitbox_resize",
+      "category": "veteran_trap",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "MISSING_EXTENDS",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.22
+    },
+    {
+      "id": "vet_smooth_acceleration",
+      "category": "veteran_trap",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.22
+    },
+    {
+      "id": "fix_deg_rand_lerp",
+      "category": "gd3_extended_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_RAND_RANGE",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "fix_file_access",
+      "category": "gd3_extended_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_FILE_NEW",
+        "MISSING_EXTENDS",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "fix_tween_node",
+      "category": "gd3_extended_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.3
+    },
+    {
+      "id": "fix_json_parse",
+      "category": "gd3_extended_repair",
+      "reasons": [
+        "compile_fail",
+        "low_veteran_score"
+      ],
+      "error_codes": [
+        "GD3_JSON_PARSE_STATIC",
+        "MISSING_EXTENDS",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "veteran_score": 0.0
+    },
+    {
+      "id": "fix_physics_in_process_smell",
+      "category": "gd3_extended_repair",
+      "reasons": [
+        "low_veteran_score"
+      ],
+      "error_codes": [],
+      "veteran_score": 0.0
+    }
+  ]
+}

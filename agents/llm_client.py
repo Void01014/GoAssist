@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
@@ -16,8 +17,47 @@ from agents.schemas import LLMUsage
 T = TypeVar("T", bound=BaseModel)
 
 
+_HF_CACHE: dict[tuple[str, str], tuple[Any, Any]] = {}
+
+
+def _load_local_hf_peft(model_name: str, adapter_path: str) -> tuple[Any, Any]:
+    """Lazily load a local 4-bit HF model + optional PEFT LoRA adapter into cache."""
+    key = (model_name, adapter_path)
+    if key in _HF_CACHE:
+        return _HF_CACHE[key]
+
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    is_prequant_4bit = "bnb-4bit" in model_name.lower() or "-4bit" in model_name.lower()
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    load_kwargs: dict[str, Any] = {
+        "device_map": "auto",
+        "trust_remote_code": True,
+        "use_kernels": False,
+    }
+    if is_prequant_4bit:
+        load_kwargs["torch_dtype"] = compute_dtype
+    else:
+        load_kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=compute_dtype,
+            bnb_4bit_use_double_quant=True,
+        )
+    base = AutoModelForCausalLM.from_pretrained(model_name, **load_kwargs)
+    model = PeftModel.from_pretrained(base, adapter_path) if adapter_path else base
+    model.eval()
+    _HF_CACHE[key] = (model, tokenizer)
+    return model, tokenizer
+
+
 class LLMSettings(BaseModel):
-    backend: Literal["mock", "ollama", "vllm"] = Field(
+    backend: Literal["mock", "ollama", "vllm", "hf_peft"] = Field(
         default_factory=lambda: os.getenv("LLM_BACKEND", "mock").lower()  # type: ignore[arg-type]
     )
     base_url: str = Field(
@@ -99,7 +139,84 @@ class LLMClient:
             )
             return validated, usage
 
+        if self.settings.backend == "hf_peft":
+            return await self._call_local_hf_peft(system_prompt, user_prompt, schema, t0)
+
         return await self._call_openai_compatible(system_prompt, user_prompt, schema, t0)
+
+    async def _call_local_hf_peft(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        schema: type[T],
+        t0: float,
+    ) -> tuple[T, LLMUsage]:
+        model_name = self.settings.model
+        adapter_path = self.settings.lora_adapter
+        schema_json = json.dumps(schema.model_json_schema(), indent=2)
+        messages: list[dict[str, str]] = [
+            {
+                "role": "system",
+                "content": (
+                    f"{system_prompt}\n\n"
+                    "Respond ONLY with a single valid JSON object matching this JSON Schema:\n"
+                    f"{schema_json}"
+                ),
+            },
+            {"role": "user", "content": user_prompt},
+        ]
+
+        def _generate(msgs: list[dict[str, str]]) -> tuple[str, int, int]:
+            import torch
+
+            model, tokenizer = _load_local_hf_peft(model_name, adapter_path)
+            rendered = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            inputs = tokenizer(rendered, return_tensors="pt").to(model.device)
+            plen = int(inputs["input_ids"].shape[1])
+            with torch.no_grad():
+                seq = model.generate(
+                    **inputs,
+                    max_new_tokens=900,
+                    do_sample=False,
+                    pad_token_id=tokenizer.pad_token_id,
+                )
+            gen_ids = seq[0][plen:]
+            return tokenizer.decode(gen_ids, skip_special_tokens=True), plen, int(gen_ids.shape[0])
+
+        total_prompt = 0
+        total_comp = 0
+        last_error: Exception | None = None
+        for attempt in range(2):
+            content, ptok, ctok = await asyncio.to_thread(_generate, messages)
+            total_prompt += ptok
+            total_comp += ctok
+            try:
+                parsed = extract_json_payload(content)
+                validated = schema.model_validate(parsed)
+                elapsed = (time.perf_counter() - t0) * 1000.0
+                label = f"{model_name}+{adapter_path}" if adapter_path else model_name
+                return validated, LLMUsage(
+                    backend="hf_peft",
+                    model=label,
+                    prompt_tokens=total_prompt,
+                    completion_tokens=total_comp,
+                    total_tokens=total_prompt + total_comp,
+                    latency_ms=round(elapsed, 2),
+                )
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    messages.append({"role": "assistant", "content": content})
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": (
+                                f"Your previous JSON failed validation with error: {exc}. "
+                                "Return ONLY a corrected raw JSON object matching the schema."
+                            ),
+                        }
+                    )
+        raise ValueError(f"Local hf_peft structured output failed after retry: {last_error}")
 
     async def _call_openai_compatible(
         self,

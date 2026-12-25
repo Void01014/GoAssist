@@ -1,0 +1,78 @@
+{
+  "out_dir": "C:\\Users\\ycode\\Desktop\\Youcode\\GoAssist\\ml\\data\\curriculum_round2_master",
+  "repo_overlap_count": 0,
+  "val_repo_leak_in_sft_train": 0,
+  "benchmark_prompt_overlap_count": 0,
+  "train_repos_total": 874,
+  "val_repos_total": 96,
+  "stage1_fim": {
+    "train_rows": 4845,
+    "val_rows": 526,
+    "v2_5_train_rows": 2745,
+    "expansion_train_rows": 2100,
+    "v2_5_val_rows": 346,
+    "expansion_val_rows": 180
+  },
+  "stage2_sft": {
+    "train_rows": 8614,
+    "val_rows": 462,
+    "orig_flagship_rows": 392,
+    "r2_tutor_scratch_rows": 392,
+    "r2_tutor_repair_rows": 168,
+    "blindspot_gold_rows": 160,
+    "vet_orig_train_rows": 800,
+    "vet_orig_val_rows": 80,
+    "vet_exp_train_rows": 355,
+    "vet_exp_val_rows": 28,
+    "nightshift_repairs_rows": 1297,
+    "nightshift_reviewer_balanced_rows": 1200,
+    "core_v2_5_train": {
+      "dropped_for_length_budget": 1591,
+      "ex2_kept": 1800,
+      "ex3_kept": 1000,
+      "ex4_kept_after_upsample": 1050,
+      "ex4_unique_fitting": 446
+    },
+    "core_v2_5_val": {
+      "dropped_for_length_budget": 229,
+      "ex2_kept": 160,
+      "ex3_kept": 126,
+      "ex4_kept_after_upsample": 68,
+      "ex4_unique_fitting": 34
+    },
+    "exercise_counts_train": {
+      "ex2_repair_v2": 1436,
+      "nightshift_review_real_bug": 600,
+      "nightshift_review_clean_expansion": 363,
+      "round2_7b_blindspot_gold": 160,
+      "r2_tutor_flagship_scratch": 392,
+      "overnight_veteran_gen": 1155,
+      "ex3_review_clean": 571,
+      "ex4_mcp_real_tscn": 477,
+      "r2_orig_flagship_upsampled": 392,
+      "ex4_mcp_modify_property_v2": 505,
+      "ex2_veteran_refactor_v2": 359,
+      "ex3_review_arch_smell": 138,
+      "nightshift_compiler_repair": 1297,
+      "nightshift_review_clean": 237,
+      "ex3_review_compiler_bug": 291,
+      "r2_tutor_flagship_repair": 168,
+      "ex4_mcp_texture_v2": 45,
+      "ex2_veteran_refactor_curated": 5,
+      "ex4_mcp_veteran_qa_v2": 19,
+      "ex4_mcp_compound_v2": 4
+    }
+  },
+  "stage3_dpo": {
+    "train_rows": 1816,
+    "val_rows": 120,
+    "r2_tutor_dpo_rows": 245,
+    "nightshift_compiler_dpo_rows": 1121,
+    "extends_contrast_train_rows": 150,
+    "extends_contrast_val_rows": 20,
+    "ex5_compact_train_rows": 300,
+    "ex5_compact_train_dropped": 1040,
+    "ex5_compact_val_rows": 100,
+    "ex5_compact_val_dropped": 129
+  }
+}

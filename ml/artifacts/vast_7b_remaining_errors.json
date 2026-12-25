@@ -1,0 +1,274 @@
+{
+  "best_7b_model": "vast: 7B (65/35 blend)",
+  "remaining_error_count": 16,
+  "remaining_errors": [
+    {
+      "id": "cb2d_platformer",
+      "category": "generation",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Invalid operands \"float\" and \"Vector2\" for assignment operator.",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.84
+    },
+    {
+      "id": "area2d_pickup",
+      "category": "generation",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+        "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.66
+    },
+    {
+      "id": "timer_spawner",
+      "category": "generation",
+      "compile_valid": true,
+      "runtime_passed": false,
+      "error_codes": [],
+      "errors": [],
+      "runtime_errors": [
+        "SCRIPT ERROR: Cannot call method 'instantiate' on a null value."
+      ],
+      "veteran_score": 0.74
+    },
+    {
+      "id": "hud_canvaslayer",
+      "category": "generation",
+      "compile_valid": true,
+      "runtime_passed": false,
+      "error_codes": [],
+      "errors": [],
+      "runtime_errors": [
+        "ERROR: Node not found: \"%Label\" (relative to \"/root/SimRoot/CandidateTarget\").",
+        "ERROR: Node not found: \"%Button\" (relative to \"/root/SimRoot/CandidateTarget\").",
+        "SCRIPT ERROR: Invalid access to property or key 'pressed' on a base object of type 'null instance'."
+      ],
+      "veteran_score": 0.72
+    },
+    {
+      "id": "camera_shake",
+      "category": "generation",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+        "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+        "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+        "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.93
+    },
+    {
+      "id": "cb3d_fps",
+      "category": "generation",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Function \"get_physics_delta()\" not found in base self.",
+        "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Function \"get_physics_delta()\" not found in base self."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.82
+    },
+    {
+      "id": "fix_velocity_redefined",
+      "category": "gd3_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector2\" as \"float\".",
+        "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.9
+    },
+    {
+      "id": "fix_kinematic_yield",
+      "category": "gd3_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GD3_KINEMATIC2D",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+        "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.66
+    },
+    {
+      "id": "fix_spatial_window",
+      "category": "gd3_repair",
+      "compile_valid": true,
+      "runtime_passed": false,
+      "error_codes": [],
+      "errors": [],
+      "runtime_errors": [
+        "ERROR: Node not found: \"%Label\" (relative to \"/root/SimRoot/CandidateTarget\").",
+        "SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'null instance'."
+      ],
+      "veteran_score": 0.38
+    },
+    {
+      "id": "fix_area_connect",
+      "category": "gd3_repair",
+      "compile_valid": true,
+      "runtime_passed": false,
+      "error_codes": [],
+      "errors": [],
+      "runtime_errors": [
+        "SCRIPT ERROR: Invalid access to property or key 'body_entered' on a base object of type 'Node'."
+      ],
+      "veteran_score": 0.58
+    },
+    {
+      "id": "vet_coin_signal_up",
+      "category": "veteran_trap",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Identifier \"TIMER_ONE_SHOT\" not declared in the current scope.",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.72
+    },
+    {
+      "id": "vet_hitbox_resize",
+      "category": "veteran_trap",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Too many arguments for \"is_zero_approx()\" call. Expected at most 1 but received 2.",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.82
+    },
+    {
+      "id": "vet_smooth_acceleration",
+      "category": "veteran_trap",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+        "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.9
+    },
+    {
+      "id": "fix_file_access",
+      "category": "gd3_extended_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Cannot find member \"FILE_WRITE\" in base \"FileAccess\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.3
+    },
+    {
+      "id": "fix_tween_node",
+      "category": "gd3_extended_repair",
+      "compile_valid": true,
+      "runtime_passed": false,
+      "error_codes": [],
+      "errors": [],
+      "runtime_errors": [
+        "ERROR: Tween (bound to /root/SimRoot/CandidateTarget): started with no Tweeners."
+      ],
+      "veteran_score": 0.52
+    },
+    {
+      "id": "fix_json_parse",
+      "category": "gd3_extended_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Annotation \"@tool\" must be at the top of the script, before \"extends\" and \"class_name\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.36
+    }
+  ]
+}

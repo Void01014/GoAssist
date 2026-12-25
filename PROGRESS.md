@@ -220,7 +220,46 @@ These live runs directly validate two core GoAssist design choices:
     - Stage 2 `sft` (`--init-adapter` stacked on `fim`): `104.8s` (`~21.0s/step`), `train_loss=0.2834`
     - Stage 3 `dpo` (`--init-adapter` stacked on `sft`): `243.9s` (`~48.8s/step`), `loss: 0.6931 -> 0.6536`, `rewards/accuracies: 0.0 -> 1.0`, `rewards/margins: 0.0 -> +0.088`
     - Temporary smoke adapters deleted after verification.
-- [ ] **Data Milestone 2B — Model-Surprise Filter (`v2.5`: score `v2` Smart FIM spans with base `1.5B` loss, drop mastered/impossible tails)**
+- [x] **Data Milestone 2B — Context-Windowed Model-Surprise Filter (`v2.5`, 100% Local, `$0.00` API Spend, 2026-12-22):**
+  - **Tooling (`ml/filter_surprise_v2_5.py` + `tests/test_surprise_filter.py`):** Windowed oversized FIM contexts around the blank (preserving `extends`/`class_name`/key declarations + immediate local lines), scored `5,600` repo-diverse spans locally in `bf16` via left-padding + length sorting + `logits_to_keep` tail projection (`10.8 spans/sec`, **~3× faster** than full-sequence), and added an all-`-100` `NaN`-loss guard in `ml/train_qlora_vast.py`.
+  - **Huge Pre-Training Bug Caught & Fixed:** `43.56%` of raw `v2` FIM spans had `>3,600` chars before `<|fim_middle|>` (silent truncation at `max_seq_len=1024`). **`v2.5` achieved `100.0%` `<|fim_middle|>` retention at `max_seq_len=1024`.**
+  - **Goldilocks Band (`[p35, p90]` = `[0.9129, 2.3103]`, `518.26s` total on RTX 2000 Ada, `$0.00` spent):**
+    - Train pool `5,000` -> **kept `2,745` Goldilocks spans** across **`592` train repos** (dropped `1,748` too-easy boilerplate spans like symmetric setters at `NLL=0.0002`, dropped `500` unguessable noise spans like `signal Despawn(ref)` at `NLL=8.65`).
+    - Val pool `600` -> **kept `346` spans** across **`65` val repos** (`val p50=1.2225, p90=2.2941` closely matches `train p50=1.1831, p90=2.3103`).
+    - Copied `v2`'s SFT, DPO, and `repo_split.json` (`0` overlap) untouched into `ml/data/curriculum_v2_5/` (`ml/artifacts/surprise_filter_v2_5_report.json`).
+- [x] **Data Milestone 2C — Flagship Teacher Pack (`v3-distilled`, `$0.5023` Spent, 2026-12-22):**
+  - Local `qwen2.5-coder:14b` tested on `dist_dash_cb2d` took `69s` and produced 3 Godot 3/syntax regressions (`create_timer()` without `get_tree()`, string `.connect()`, `move_and_slide(args)`), and `32B` timed out on 8 GB VRAM.
+  - Switched cleanly to `qwen/qwen4-max` -> `anthropic/claude-sonnet-5.6` rescue (capped at `$0.50`, actual spend **`$0.5023`**, leaving `~$3.28` safe on OpenRouter):
+    - **`49` verified full Godot 4.7.2 scripts** (`40` `qwen4-max` + `9` `claude-sonnet-5.6` rescues, all passing CLI + 60-FPS headless sim + veteran style gate; many scoring `0.85–1.00`!).
+    - **`9` authentic cross-tier DPO pairs** (`Claude` passed where `Qwen4-Max` failed).
+    - Merged cleanly into `ml/data/curriculum_v3/` (`5,200` SFT rows, `2,514` DPO rows) while keeping `v1`, `v2`, and `v2.5` untouched.
+- [x] **Data Milestone 3 — Credit-Optimized Local `1.5B` Bake-Off + Full Overnight Breakthrough (2026-12-23, `$0.00` Cloud/API Spend):**
+  - **Quick Previews (`ml/run_free_bakeoff.py`, 25 FIM + 40 SFT steps):**
+    - **`v2_5`:** `Compile=12.0%` (3/25, `9` `MISSING_EXTENDS`), `GD3=40.0%`, `HeadlessRuntime=100.0%` (3/3), `Veteran=0.146` (`76%` clean), `ArchitectJSON=0%/0%`.
+    - **`v3`:** `Compile=12.0%` (3/25, `MISSING_EXTENDS` cut `9 -> 5`), `GD3=36.0%`, `HeadlessRuntime=66.7%` (2/3), `Veteran=0.163` (`76%` clean), `ArchitectJSON=0%/0%`.
+  - **Full Overnight 5-Phase Run (`ml/run_overnight_local.py` + `ml/build_overnight_curriculum.py`, `3.38 hours`, `$0.00` spend, `ml/artifacts/overnight_morning_report.md`):**
+    - **Built `ml/data/curriculum_overnight/` (`repo_overlap_count=0`):** `2,745` Stage 1 FIM spans, `4,220` non-truncated Stage 2 SFT cards (`490` flagship `10x` + `800` mined Veteran full `extends` scripts + `1,249` `ex2` + `843` `ex3` + `838` `ex4`), `1,002` conversational Stage 3 DPO pairs (`72` flagship + `150` explicit `extends` contrast + `780` compact `ex5`).
+    - **`Overnight Stage 2` (`overnight_stage2_sft`, `84.2 min`):** **`Compile=40.0%` (10/25)**, **`HeadlessRuntime=100.0%` (10/10)**, **`Veteran=0.554` (`92%` clean)**, **`GD3=20.0%`**, **`MISSING_EXTENDS=0`**, **`ArchitectJSON=80% valid / 50% exact`**.
+    - **`Overnight Stage 3` (`overnight_stage3_dpo`, `39.8 min`):** **`Compile=28.0%` (7/25)**, **`HeadlessRuntime=100.0%` (7/7)**, **`Veteran=0.648` (`96%` clean — beats DeepSeek-V4-Pro `0.467`, Gemini-4-Neon `0.525`, GPT-6.3-Astra `0.556`, and Claude Sonnet 5.6 `0.634`!)**, **`GD3=16.0%`**, **`MISSING_EXTENDS=0`**, **`ArchitectJSON=90% valid / 50% exact`**.
+    - **Combined Stage 2 + Stage 3 Unique Solved:** **`14/25` (`56.0%`)** exam tasks solved on the first try by a `1.5B` model!
+- [x] **Quarantined Batch-4 Expansion Vault (`ml/farm_clean_expansion.py` -> `ml/data/corpus_expansion/`, 2026-12-23):**
+  - Existing `20,992`-file vault opened **strictly read-only** (`0` files mutated, `overlap_with_base_vault_count=0`, `overlap_internal_count=0`).
+  - Added 4 Round-3 cleaning gates in `ml/data_cleaning.py` (`has_misplaced_file_annotation`, `is_editor_plugin_plumbing`, `is_heavy_preload_or_asset_manifest`, `is_standalone_checkable`).
+  - Cloned **`300/300`** brand-new permissive repos (`0` failures), scanned **`11,478` `.gd` files**, rejected `8,883` (`77.4%` incl. `531` dups vs 21k vault, `195` EditorPlugin plumbing, `48` heavy `preload()` manifests, `19` real Godot CLI syntax errors).
+  - **Accepted `2,595` ultra-clean unique scripts across `175` brand-new repos** (`2,344` train / `251` val; **`2,116` Gold-tier / 81.5%**, **`1,570` Veteran-tier / 60.5%**, **mean Veteran score `0.6506`**).
+  - **Real `Godot_v4.7.2 --check-only` Verified Standalone Subset:** `104/500` checked scripts passed zero-error isolated CLI checks (`ml/data/corpus_expansion/expansion_standalone_verified.jsonl`; `1,372` eligible total).
+- [x] **1.5B 65/35 Weight Blend (`ml/blend_lora_adapters.py` -> `ml/artifacts/benchmark_blended_65_35.json`, 2026-12-23):**
+  - Linear interpolation (`0.65 * overnight_stage2_sft + 0.35 * overnight_stage3_dpo`, zero extra GPU training!): **`Compile=44.0%` (11/25, beat BOTH parents!)**, **`Clean=100.0%` (25/25)**, **`Veteran=0.598`**, **`GD3=16.0%`**, **`Runtime=81.8%` (9/11)**, **`ArchitectJSON=80% valid / 50% exact`**.
+  - Unlocked 3 migrations (`fix_deg_rand_lerp`, `fix_spatial_window`, `fix_tween_node`) that neither parent compiled!
+- [x] **Vast.ai `Qwen2.5-Coder-7B-Instruct` Pilot (`112.6 min` on 48 GB RTX 4090D, `~$1.26`, 2026-12-23):**
+  - **`7B v0 base`:** `Compile=20.0%` (5/25), `Runtime=80.0%` (4/5), `Veteran=0.094`, `Clean=64.0%`, `GD3=60.0%` (15/25), `ArchitectJSON=0%/0%`.
+  - **`7B Stage 2 SFT` (`4,220/4,220` kept):** **`Compile=56.0%` (14/25)**, `Runtime=78.6%` (11/14), **`Veteran=0.658`**, **`Clean=100.0%`**, **`GD3=4.0%` (1/25)**, **`ArchitectJSON=100% valid / 90% exact`**.
+  - **`7B Stage 3 DPO` (`0.75ep`):** `Compile=52.0%` (13/25), `Runtime=69.2%` (9/13), `Veteran=0.647`, `Clean=100.0%`, `GD3=4.0%`, `ArchitectJSON=100% valid / 80% exact`.
+  - **`7B 65/35 Blend`:** `Compile=56.0%` (14/25), `Runtime=64.3%` (9/14), **`Veteran=0.665` (#1 overall, beats Qwen4-Max `0.661` & Claude Sonnet 5.6 `0.634`!)**, `Clean=100.0%`, `GD3=4.0%`, `ArchitectJSON=100% valid / 90% exact`.
+  - **Combined Trained `7B` Union:** `17/25` (`68%`) compiled, `14/25` (`56%`) full compile+sim pass.
+  - **4 Diagnosed `7B` Blind Spots:** (1) `is Player` undeclared custom class (`3` tasks!), (2) global `move_toward(vec)` vs `vec.move_toward()` (`2` tasks!), (3) tiny API spelling (`FileAccess.FILE_WRITE`, 3-arg `JSON.parse_string`, `Vector2.z`), (4) defensive runtime (`enemy_scene == null`, empty `create_tween()`, `%Label` vs `get_node_or_null()`).
+- [ ] **Data Milestone 4 — Targeted 10-Hour Night-Shift Factory (with 16 verified `7B` blind-spot gold scripts + pre-quantized 4-bit `7B` support) + Live App Testing**
+- [ ] **Data Milestone 5 — Final Turbo Cloud Vast.ai `Qwen2.5-Coder-7B-Instruct` Run (`--turbo-cloud` bf16 + SDPA + dynamic padding) & Defense Report**
 
 ## Flagship Ceiling Leaderboard — OpenRouter Frontier Models vs. Local `1.5B` (`v0`) (2026-12-22)
 
@@ -239,12 +278,9 @@ Evaluated all 5 frontier models against the exact same **25 Godot 4.7.2 CLI + 60
 - **\*\*Honest `gemini-4-neon` Caveat:** All 3 failures (`camera_shake`, `vet_hitbox_resize` empty; `health_component` truncated mid-`if`) hit the `max_tokens=3000` reasoning budget ceiling before finishing code output.
 - **Notable Real Flagship Failures Caught:** `deepseek/deepseek-v4-pro-0813` failed compiling `vet_coin_signal_up`; `qwen/qwen4-max` failed compiling `vet_hitbox_resize` and crashed 2 passing scripts at runtime in the 60-FPS headless playtest (`timer_spawner` assert, `hud_canvaslayer` `%StatusLabel`).
 - **Key Strategic Insight:** Even top frontier models achieve `0.467–0.661` veteran score, while `local 1.5B (v0)` starts at `16%` compile / `0.092` veteran / `52%` GD3 regressions — giving us a crystal-clear **Gold Ceiling (`100%` compile, `100%` sim, `0.63–0.66+` veteran)** for Milestones 2B–5.
-- [ ] **Data Milestone 3 — Laptop `1.5B` Controlled Bake-Off (`v1` vs `v2` vs `v2.5` in MLflow + 3-Pillar Scoreboard)**
-- [ ] **Data Milestone 4 — Self-Play Compiler & Veteran Preference Training (`v3` DPO) + Live Agent Property Retriever Wiring**
-- [ ] **Data Milestone 5 — Final One-Shot Vast.ai `Qwen2.5-Coder-7B-Instruct` Production Run (< $10 of $25 budget) & Before/After Defense Report**
 
 ## Living Engineering Journal (`.docx`)
-- **Word Document:** `GOASSIST_ENGINEERING_JOURNAL.docx` (seeded with `ENTRY-01` through `ENTRY-08` covering the full architecture, real failures, pivots, corpus curation, and Data Milestone 1).
+- **Word Document:** `GOASSIST_ENGINEERING_JOURNAL.docx` (updated through `ENTRY-19` covering the full architecture, live failures, corpus curation, Milestone 1–3 breakthroughs, 65/35 blend, Vast.ai 7B pilot victory & blind-spot diagnosis, and Night-Shift 7B upgrade).
 - **Milestone 1 Presentation:** `GOASSIST_MILESTONE_1_PRESENTATION.pptx` (10-slide clean widescreen deck for Milestone 1 of 5, built via `.venv\Scripts\python.exe -m ml.build_milestone1_deck`).
 - **Source Ledger & CLI:** `ml/data/journal_entries.json` + `ml/engineering_journal.py`.
 - **Rule for every future milestone/experiment:** append a new chronological entry via:

@@ -1,0 +1,942 @@
+{
+  "run_name": "vast_7b_v0_base",
+  "property_benchmark": {
+    "num_queries": 20,
+    "recall_at_1": 0.8,
+    "recall_at_3": 0.95,
+    "recall_at_5": 1.0,
+    "mrr": 0.8875,
+    "details": [
+      {
+        "query": "make it bouncy",
+        "node_type": "PhysicsMaterial",
+        "expected": "PhysicsMaterial.bounce",
+        "rank": 1,
+        "top3": [
+          "PhysicsMaterial.bounce"
+        ]
+      },
+      {
+        "query": "make the floor less slippery",
+        "node_type": "PhysicsMaterial",
+        "expected": "PhysicsMaterial.friction",
+        "rank": 1,
+        "top3": [
+          "PhysicsMaterial.friction"
+        ]
+      },
+      {
+        "query": "stop the rigidbody from falling with gravity",
+        "node_type": "RigidBody2D",
+        "expected": "RigidBody2D.gravity_scale",
+        "rank": 1,
+        "top3": [
+          "RigidBody2D.gravity_scale",
+          "RigidBody2D.mass",
+          "RigidBody2D.center_of_mass"
+        ]
+      },
+      {
+        "query": "make the sprite see-through transparent",
+        "node_type": "Sprite2D",
+        "expected": "CanvasItem.modulate",
+        "rank": 1,
+        "top3": [
+          "CanvasItem.modulate",
+          "CanvasItem.self_modulate",
+          "CanvasItem.visibility_changed"
+        ]
+      },
+      {
+        "query": "flip the character sprite horizontally",
+        "node_type": "Sprite2D",
+        "expected": "Sprite2D.flip_h",
+        "rank": 2,
+        "top3": [
+          "Sprite2D.flip_v",
+          "Sprite2D.flip_h"
+        ]
+      },
+      {
+        "query": "make the camera follow smoothly",
+        "node_type": "Camera2D",
+        "expected": "Camera2D.position_smoothing_enabled",
+        "rank": 1,
+        "top3": [
+          "Camera2D.position_smoothing_enabled",
+          "Camera2D.position_smoothing_speed"
+        ]
+      },
+      {
+        "query": "zoom in the 2D camera",
+        "node_type": "Camera2D",
+        "expected": "Camera2D.zoom",
+        "rank": 1,
+        "top3": [
+          "Camera2D.zoom",
+          "Node.unique_name_in_owner",
+          "Node2D.scale"
+        ]
+      },
+      {
+        "query": "make the platform jump-through from below",
+        "node_type": "CollisionShape2D",
+        "expected": "CollisionShape2D.one_way_collision",
+        "rank": 1,
+        "top3": [
+          "CollisionShape2D.one_way_collision"
+        ]
+      },
+      {
+        "query": "temporarily turn off this collision shape",
+        "node_type": "CollisionShape2D",
+        "expected": "CollisionShape2D.disabled",
+        "rank": 1,
+        "top3": [
+          "CollisionShape2D.disabled",
+          "CollisionShape2D.shape",
+          "CollisionShape2D.one_way_collision"
+        ]
+      },
+      {
+        "query": "make the timer fire only once",
+        "node_type": "Timer",
+        "expected": "Timer.one_shot",
+        "rank": 1,
+        "top3": [
+          "Timer.one_shot",
+          "Timer.timeout",
+          "Timer.paused"
+        ]
+      },
+      {
+        "query": "start the timer automatically when entering scene",
+        "node_type": "Timer",
+        "expected": "Timer.autostart",
+        "rank": 1,
+        "top3": [
+          "Timer.autostart",
+          "Timer.timeout",
+          "Timer.paused"
+        ]
+      },
+      {
+        "query": "change how many seconds the timer waits",
+        "node_type": "Timer",
+        "expected": "Timer.wait_time",
+        "rank": 1,
+        "top3": [
+          "Timer.wait_time",
+          "Timer.timeout",
+          "Timer.paused"
+        ]
+      },
+      {
+        "query": "allow BBCode bold and color tags in text",
+        "node_type": "RichTextLabel",
+        "expected": "RichTextLabel.bbcode_enabled",
+        "rank": 1,
+        "top3": [
+          "RichTextLabel.bbcode_enabled",
+          "RichTextLabel.text",
+          "RichTextLabel.text_direction"
+        ]
+      },
+      {
+        "query": "ignore mouse clicks on this UI control",
+        "node_type": "Control",
+        "expected": "Control.mouse_filter",
+        "rank": 1,
+        "top3": [
+          "Control.mouse_filter",
+          "Control.gui_input",
+          "Control.mouse_entered"
+        ]
+      },
+      {
+        "query": "prevent clicking this button",
+        "node_type": "Button",
+        "expected": "BaseButton.disabled",
+        "rank": 1,
+        "top3": [
+          "BaseButton.disabled",
+          "BaseButton.button_pressed",
+          "Button.text"
+        ]
+      },
+      {
+        "query": "make the button stay pressed when clicked",
+        "node_type": "Button",
+        "expected": "BaseButton.toggle_mode",
+        "rank": 4,
+        "top3": [
+          "BaseButton.pressed",
+          "BaseButton.button_pressed",
+          "BaseButton.keep_pressed_outside"
+        ]
+      },
+      {
+        "query": "change draw order layer of the HUD",
+        "node_type": "CanvasLayer",
+        "expected": "CanvasLayer.layer",
+        "rank": 1,
+        "top3": [
+          "CanvasLayer.layer",
+          "Node.child_order_changed",
+          "Node.process_thread_group_order"
+        ]
+      },
+      {
+        "query": "make the 2D sound quieter in decibels",
+        "node_type": "AudioStreamPlayer2D",
+        "expected": "AudioStreamPlayer2D.volume_db",
+        "rank": 2,
+        "top3": [
+          "Node.unique_name_in_owner",
+          "AudioStreamPlayer2D.volume_db"
+        ]
+      },
+      {
+        "query": "speed up or slow down the animation playback",
+        "node_type": "AnimationPlayer",
+        "expected": "AnimationPlayer.speed_scale",
+        "rank": 1,
+        "top3": [
+          "AnimationPlayer.speed_scale",
+          "AnimationPlayer.playback_auto_capture",
+          "AnimationPlayer.animation_changed"
+        ]
+      },
+      {
+        "query": "detect when a physics body enters this trigger area",
+        "node_type": "Area2D",
+        "expected": "Area2D.body_entered",
+        "rank": 2,
+        "top3": [
+          "Area2D.area_entered",
+          "Area2D.body_entered",
+          "Area2D.monitorable"
+        ]
+      }
+    ]
+  },
+  "architect_benchmark": {
+    "num_tasks": 10,
+    "schema_valid_rate": 0.0,
+    "exact_match_rate": 0.0,
+    "details": [
+      {
+        "id": "arch_flip_h",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...es': {'flip_h': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...es': {'flip_h': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_unflip_h",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...s': {'flip_h': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...s': {'flip_h': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_texture",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...ure': 'res://OC.png'}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...ure': 'res://OC.png'}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_hide",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...': {'visible': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...': {'visible': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_one_way",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...ghSensor_body_exited'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...ghSensor_body_exited'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_gravity_zero",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'type': 'mo... {'gravity_scale': 0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'type': 'mo... {'gravity_scale': 0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_cam_smooth",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...low_smoothing': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...low_smoothing': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_timer_oneshot",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "Expecting ',' delimiter: line 8 column 26 (char 178)"
+      },
+      {
+        "id": "arch_signal_btn",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...: '_on_start_pressed'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...: '_on_start_pressed'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "arch_qa_tween",
+        "schema_valid": false,
+        "exact_match": false,
+        "error": "16 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'create_nodes': [], 'mod..., 'connect_signals': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'create_nodes': [], 'mod..., 'connect_signals': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.0.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 0}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.0.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 0}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.1.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 1}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.1.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 1}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.2.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 2}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.2.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 2}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.3.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 3}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.3.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 3}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.4.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 4}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.4.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 4}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.5.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 5}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.5.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 5}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.6.property_name\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 6}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmodify_properties.6.value\n  Field required [type=missing, input_value={'node_path': '/root/Worl...: {'_process_order': 6}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      }
+    ]
+  },
+  "gdscript_benchmark": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "num_tasks": 25,
+    "compile_pass_rate": 0.2,
+    "gd3_regression_rate": 0.6,
+    "godot_cli_verified_tasks": 25,
+    "headless_sim_ran_tasks": 5,
+    "headless_runtime_pass_rate": 0.8,
+    "mean_veteran_score": 0.0936,
+    "veteran_clean_rate": 0.64,
+    "mean_latency_ms": 4302.7,
+    "details": [
+      {
+        "id": "cb2d_wasd",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Too few arguments for \"get_vector()\" call. Expected at least 4 but received 2.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "BRUTE_PHYSICS_IN_PROCESS"
+        ],
+        "latency_ms": 8074.2
+      },
+      {
+        "id": "cb2d_platformer",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_MOVE_AND_SLIDE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+          "SCRIPT ERROR: Parse Error: Member \"velocity\" redefined (original in native class 'CharacterBody2D')",
+          "SCRIPT ERROR: Parse Error: Too few arguments for \"get_axis()\" call. Expected at least 2 but received 1.",
+          "SCRIPT ERROR: Parse Error: Too few arguments for \"get_axis()\" call. Expected at least 2 but received 1.",
+          "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "BRUTE_PHYSICS_IN_PROCESS"
+        ],
+        "latency_ms": 8595.3
+      },
+      {
+        "id": "area2d_pickup",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 2 should be \"Callable\" but is \"res://check_target.gd\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"String\" as \"int\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 3 should be \"int\" but is \"String\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.2,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 2174.3
+      },
+      {
+        "id": "timer_spawner",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_CONNECT",
+          "GD3_INSTANCE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 string-based '.connect(\"sig\", target, \"method\")' is deprecated/invalid.",
+          "Godot 3 '.instance()' was renamed in Godot 4.",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 2 should be \"Callable\" but is \"res://check_target.gd\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"String\" as \"int\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 3 should be \"int\" but is \"String\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.32,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 5698.0
+      },
+      {
+        "id": "hud_canvaslayer",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 2 should be \"Callable\" but is \"res://check_target.gd\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"String\" as \"int\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 3 should be \"int\" but is \"String\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.22,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 3660.0
+      },
+      {
+        "id": "rb2d_projectile",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_YIELD",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'yield()' is removed in Godot 4.",
+          "SCRIPT ERROR: Parse Error: \"yield\" was removed in Godot 4. Use \"await\" instead.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 2264.6
+      },
+      {
+        "id": "camera_shake",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 5797.9
+      },
+      {
+        "id": "cb3d_fps",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_MOVE_AND_SLIDE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+          "SCRIPT ERROR: Parse Error: Member \"velocity\" redefined (original in native class 'CharacterBody3D')",
+          "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "BRUTE_PHYSICS_IN_PROCESS"
+        ],
+        "latency_ms": 11470.3
+      },
+      {
+        "id": "anim_sprite_state",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_MOVE_AND_SLIDE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+          "SCRIPT ERROR: Parse Error: Member \"velocity\" redefined (original in native class 'CharacterBody2D')",
+          "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "BRUTE_PHYSICS_IN_PROCESS"
+        ],
+        "latency_ms": 7213.6
+      },
+      {
+        "id": "health_component",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.44,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 6221.6
+      },
+      {
+        "id": "fix_velocity_redefined",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_EXPORT",
+          "GD3_MOVE_AND_SLIDE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+          "SCRIPT ERROR: Parse Error: The \"export\" keyword was removed in Godot 4. Use an export annotation (\"@export\", \"@export_range\", etc.) instead.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.22,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 2051.0
+      },
+      {
+        "id": "fix_kinematic_yield",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_KINEMATIC2D",
+          "GD3_CONNECT",
+          "GD3_CONNECT",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+          "Godot 3 string-based '.connect(\"sig\", target, \"method\")' is deprecated/invalid.",
+          "Godot 3 string-based '.connect(\"sig\", target, \"method\")' is deprecated/invalid.",
+          "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.14,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 2066.4
+      },
+      {
+        "id": "fix_instance_export",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_EXPORT",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "SCRIPT ERROR: Parse Error: The \"export\" keyword was removed in Godot 4. Use an export annotation (\"@export\", \"@export_range\", etc.) instead.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 1022.6
+      },
+      {
+        "id": "fix_spatial_window",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_SPATIAL",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'Spatial' was renamed in Godot 4.",
+          "SCRIPT ERROR: Parse Error: Could not find base class \"Spatial\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 558.8
+      },
+      {
+        "id": "fix_area_connect",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 2 should be \"Callable\" but is \"res://check_target.gd\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"String\" as \"int\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 3 should be \"int\" but is \"String\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 1097.7
+      },
+      {
+        "id": "vet_hit_flash_tween",
+        "category": "veteran_trap",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_CONNECT",
+          "GD3_TWEEN_NODE",
+          "GD3_TWEEN_NODE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 string-based '.connect(\"sig\", target, \"method\")' is deprecated/invalid.",
+          "Godot 3 'Tween.new()' / 'interpolate_property()' were replaced in Godot 4.",
+          "Godot 3 'Tween.new()' / 'interpolate_property()' were replaced in Godot 4.",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 2 should be \"Callable\" but is \"res://check_target.gd\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"String\" as \"int\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"connect()\" function: argument 3 should be \"int\" but is \"String\".",
+          "SCRIPT ERROR: Parse Error: Too few arguments for \"is_connected()\" call. Expected at least 2 but received 1.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "GD3_TWEEN_NODE",
+          "GD3_TWEEN_NODE"
+        ],
+        "latency_ms": 5942.1
+      },
+      {
+        "id": "vet_weapon_resource",
+        "category": "veteran_trap",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_EXPORT",
+          "GD3_EXPORT",
+          "GD3_EXPORT",
+          "GD3_EXPORT",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "SCRIPT ERROR: Parse Error: The \"export\" keyword was removed in Godot 4. Use an export annotation (\"@export\", \"@export_range\", etc.) instead.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 3741.5
+      },
+      {
+        "id": "vet_coin_signal_up",
+        "category": "veteran_trap",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.14,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 4639.4
+      },
+      {
+        "id": "vet_hitbox_resize",
+        "category": "veteran_trap",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [
+          "SCRIPT ERROR: Invalid call. Nonexistent function 'is_circle_shape' in base 'CircleShape2D'."
+        ],
+        "position_changed": false,
+        "veteran_score": 0.22,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 5160.6
+      },
+      {
+        "id": "vet_smooth_acceleration",
+        "category": "veteran_trap",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_EXPORT",
+          "GD3_EXPORT",
+          "GD3_EXPORT",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "Godot 3 'export var' syntax is invalid in Godot 4.",
+          "SCRIPT ERROR: Parse Error: The \"export\" keyword was removed in Godot 4. Use an export annotation (\"@export\", \"@export_range\", etc.) instead.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.28,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 11498.7
+      },
+      {
+        "id": "fix_deg_rand_lerp",
+        "category": "gd3_extended_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_DEG2RAD",
+          "GD3_RAND_RANGE",
+          "GD3_LINEAR_INTERPOLATE",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'deg2rad()' was renamed in Godot 4.",
+          "Godot 3 'rand_range()' was split into typed functions in Godot 4.",
+          "Godot 3 '.linear_interpolate()' was renamed in Godot 4.",
+          "SCRIPT ERROR: Parse Error: Function \"rand_range()\" not found in base self. Did you mean to use \"randf_range()\"?",
+          "SCRIPT ERROR: Parse Error: Function \"deg2rad()\" not found in base self. Did you mean to use \"deg_to_rad()\"?",
+          "SCRIPT ERROR: Parse Error: Cannot find member \"linear_interpolate\" in base \"float\".",
+          "SCRIPT ERROR: Parse Error: Function \"linear_interpolate()\" not found in base float. Did you mean to use \"lerp()\"?",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "GD3_DEG2RAD",
+          "GD3_RAND_RANGE",
+          "GD3_LINEAR_INTERPOLATE"
+        ],
+        "latency_ms": 1421.3
+      },
+      {
+        "id": "fix_file_access",
+        "category": "gd3_extended_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_FILE_NEW",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'File.new()' / 'Directory.new()' were removed in Godot 4.",
+          "SCRIPT ERROR: Parse Error: Identifier \"File\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"File\" not declared in the current scope.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "GD3_FILE_NEW"
+        ],
+        "latency_ms": 1932.7
+      },
+      {
+        "id": "fix_tween_node",
+        "category": "gd3_extended_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_TWEEN_NODE",
+          "GD3_TWEEN_NODE"
+        ],
+        "errors": [
+          "Godot 3 'Tween.new()' / 'interpolate_property()' were replaced in Godot 4.",
+          "Godot 3 'Tween.new()' / 'interpolate_property()' were replaced in Godot 4."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "GD3_TWEEN_NODE",
+          "GD3_TWEEN_NODE"
+        ],
+        "latency_ms": 2195.0
+      },
+      {
+        "id": "fix_json_parse",
+        "category": "gd3_extended_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Cannot get property from enum value.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.16,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 947.1
+      },
+      {
+        "id": "fix_physics_in_process_smell",
+        "category": "gd3_extended_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": true,
+        "veteran_score": 0.0,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [
+          "BRUTE_PHYSICS_IN_PROCESS"
+        ],
+        "latency_ms": 2123.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "out_dir": "C:\\Users\\ycode\\Desktop\\Youcode\\GoAssist\\ml\\data\\curriculum_overnight",
+  "repo_overlap_count": 0,
+  "train_repos_total": 716,
+  "val_repos_total": 79,
+  "stage1_fim": {
+    "train_rows": 2745,
+    "val_rows": 346
+  },
+  "stage2_sft": {
+    "train_rows": 4220,
+    "val_rows": 397,
+    "flagship_upsampled_rows": 490,
+    "flagship_gd_scripts": 49,
+    "mined_veteran_train_rows": 800,
+    "mined_veteran_val_rows": 80,
+    "core_v2_5_train": {
+      "dropped_for_length_budget": 2640,
+      "ex2_kept": 1249,
+      "ex3_kept": 843,
+      "ex4_kept_after_upsample": 838,
+      "ex4_unique_fitting": 419
+    },
+    "core_v2_5_val": {
+      "dropped_for_length_budget": 311,
+      "ex2_kept": 153,
+      "ex3_kept": 96,
+      "ex4_kept_after_upsample": 68,
+      "ex4_unique_fitting": 34
+    }
+  },
+  "stage3_dpo": {
+    "train_rows": 1002,
+    "val_rows": 120,
+    "flagship_dpo_train_rows": 72,
+    "extends_contrast_train_rows": 150,
+    "extends_contrast_val_rows": 20,
+    "ex5_compact_train_rows": 780,
+    "ex5_compact_train_dropped": 1408,
+    "ex5_compact_val_rows": 100,
+    "ex5_compact_val_dropped": 166
+  }
+}

@@ -95,6 +95,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--val-file", required=True)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--epochs", type=float, default=1.0)
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-steps", type=int, default=-1, help="If > 0, stop after N optimizer steps (smoke test).")
     parser.add_argument("--max-train-samples", type=int, default=0, help="If > 0, cap training rows before tokenization.")
     parser.add_argument("--max-val-samples", type=int, default=0, help="If > 0, cap validation rows before tokenization.")
@@ -107,6 +108,23 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--dpo-beta", type=float, default=0.1)
     parser.add_argument("--packing", action="store_true", default=False)
     parser.add_argument("--fim-middle-only-loss", action="store_true", default=False)
+    parser.add_argument(
+        "--turbo-cloud",
+        action="store_true",
+        default=False,
+        help="48GB/80GB cloud GPU speed mode: native bf16 + sdpa + dynamic padding + no grad checkpointing + adamw_torch_fused.",
+    )
+    parser.add_argument(
+        "--save-steps",
+        type=int,
+        default=0,
+        help="If > 0, save intermediate checkpoints every N optimizer steps (save_total_limit=2).",
+    )
+    parser.add_argument(
+        "--resume-from-checkpoint",
+        default="",
+        help="Pass 'auto' to resume if a checkpoint-* directory exists in --output-dir, or an explicit path.",
+    )
     return parser.parse_args(argv)
 
 
@@ -140,6 +158,7 @@ def main() -> None:
         AutoModelForCausalLM,
         AutoTokenizer,
         BitsAndBytesConfig,
+        DataCollatorForSeq2Seq,
         Trainer,
         TrainingArguments,
     )
@@ -152,27 +171,41 @@ def main() -> None:
     mlflow.set_tracking_uri(f"sqlite:///{db_path}")
     mlflow.set_experiment("goassist-curriculum-qlora")
 
-    bnb_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16,
-        bnb_4bit_use_double_quant=True,
-    )
+    bf16_ok = torch.cuda.is_bf16_supported()
+    compute_dtype = torch.bfloat16 if bf16_ok else torch.float16
+    optim_name = "adamw_torch_fused" if args.turbo_cloud else "paged_adamw_8bit"
 
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    base_model = AutoModelForCausalLM.from_pretrained(
-        model_name,
-        quantization_config=bnb_config,
-        device_map="auto",
-        trust_remote_code=True,
-        use_kernels=False,
-    )
-    base_model = prepare_model_for_kbit_training(base_model)
-    if preset["gradient_checkpointing"]:
-        base_model.gradient_checkpointing_enable()
+    if args.turbo_cloud:
+        base_model = AutoModelForCausalLM.from_pretrained(
+            model_name,
+            torch_dtype=compute_dtype,
+            attn_implementation="sdpa",
+            device_map="auto",
+            trust_remote_code=True,
+            use_kernels=False,
+        )
+        print(f"[turbo-cloud] Loaded {model_name} in native {compute_dtype} with SDPA + dynamic padding + {optim_name}", flush=True)
+    else:
+        bnb_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=compute_dtype,
+            bnb_4bit_use_double_quant=True,
+        )
+        base_model = AutoModelForCausalLM.from_pretrained(
+            model_name,
+            quantization_config=bnb_config,
+            device_map="auto",
+            trust_remote_code=True,
+            use_kernels=False,
+        )
+        base_model = prepare_model_for_kbit_training(base_model)
+        if preset["gradient_checkpointing"]:
+            base_model.gradient_checkpointing_enable()
 
     lora_config: LoraConfig | None = None
     if args.init_adapter:
@@ -189,15 +222,34 @@ def main() -> None:
         )
 
     dataset = load_dataset("json", data_files={"train": args.train_file, "validation": args.val_file})
+    # Shuffle deterministically BEFORE subsampling so fixed-step ablations cover all repos uniformly
+    dataset["train"] = dataset["train"].shuffle(seed=args.seed)
+    dataset["validation"] = dataset["validation"].shuffle(seed=args.seed)
     if args.max_train_samples > 0 and len(dataset["train"]) > args.max_train_samples:
         dataset["train"] = dataset["train"].select(range(args.max_train_samples))
     if args.max_val_samples > 0 and len(dataset["validation"]) > args.max_val_samples:
         dataset["validation"] = dataset["validation"].select(range(args.max_val_samples))
     eval_strat = "no" if args.max_steps > 0 else "epoch"
-    save_strat = "no" if args.max_steps > 0 else "epoch"
+    save_strat = "steps" if args.save_steps > 0 else ("no" if args.max_steps > 0 else "epoch")
+    save_kwargs: dict[str, Any] = (
+        {"save_steps": args.save_steps, "save_total_limit": 2} if args.save_steps > 0 else {}
+    )
     log_steps = 1 if (0 < args.max_steps <= 20) else (5 if args.mode == "dpo" else 10)
     bf16 = torch.cuda.is_bf16_supported()
     run_name = f"{args.mode}-{args.preset}-{Path(args.output_dir).name}"
+
+    resume_arg: bool | str | None = None
+    if args.resume_from_checkpoint == "auto":
+        out_path = Path(args.output_dir)
+        has_ckpt = out_path.is_dir() and any(
+            p.is_dir() and p.name.startswith("checkpoint-") for p in out_path.iterdir()
+        )
+        if has_ckpt:
+            resume_arg = True
+            print(f"[resume] Resuming {args.mode} from latest checkpoint in {out_path}", flush=True)
+    elif args.resume_from_checkpoint:
+        resume_arg = args.resume_from_checkpoint
+        print(f"[resume] Resuming {args.mode} from explicit checkpoint {resume_arg}", flush=True)
 
     with mlflow.start_run(run_name=run_name):
         mlflow.log_params(
@@ -234,8 +286,9 @@ def main() -> None:
                 save_strategy=save_strat,
                 bf16=bf16,
                 fp16=not bf16,
-                optim="paged_adamw_8bit",
+                optim=optim_name,
                 report_to="none",
+                **save_kwargs,
             )
             trainer = DPOTrainer(
                 model=model,
@@ -261,7 +314,7 @@ def main() -> None:
                     text,
                     truncation=True,
                     max_length=max_seq_len,
-                    padding="max_length",
+                    padding=False if args.turbo_cloud else "max_length",
                 )
                 input_ids = list(enc["input_ids"])
                 labels = mask_labels_after_marker(input_ids, marker_ids)
@@ -271,6 +324,12 @@ def main() -> None:
                 return {"input_ids": input_ids, "attention_mask": enc["attention_mask"], "labels": labels}
 
             tok_ds = dataset.map(_tokenize_masked, remove_columns=dataset["train"].column_names)
+            before_tr, before_va = len(tok_ds["train"]), len(tok_ds["validation"])
+            tok_ds = tok_ds.filter(lambda ex: any(lbl != -100 for lbl in ex["labels"]))
+            print(
+                f"[{args.mode}] Kept non-empty masked rows: "
+                f"train={len(tok_ds['train'])}/{before_tr}, val={len(tok_ds['validation'])}/{before_va}"
+            )
             if lora_config is not None:
                 from peft import get_peft_model
 
@@ -288,14 +347,21 @@ def main() -> None:
                 save_strategy=save_strat,
                 bf16=bf16,
                 fp16=not bf16,
-                optim="paged_adamw_8bit",
+                optim=optim_name,
                 report_to="none",
+                **save_kwargs,
+            )
+            collator = (
+                DataCollatorForSeq2Seq(tokenizer, pad_to_multiple_of=8, label_pad_token_id=-100)
+                if args.turbo_cloud
+                else None
             )
             trainer = Trainer(
                 model=model,
                 args=train_args,
                 train_dataset=tok_ds["train"],
                 eval_dataset=tok_ds["validation"],
+                data_collator=collator,
             )
         else:
             # Packed CPT / FIM training
@@ -314,8 +380,9 @@ def main() -> None:
                 save_strategy=save_strat,
                 bf16=bf16,
                 fp16=not bf16,
-                optim="paged_adamw_8bit",
+                optim=optim_name,
                 report_to="none",
+                **save_kwargs,
             )
             trainer = SFTTrainer(
                 model=model,
@@ -326,7 +393,7 @@ def main() -> None:
                 peft_config=lora_config,
             )
 
-        out = trainer.train()
+        out = trainer.train(resume_from_checkpoint=resume_arg)
         mlflow.log_metric("train_loss", float(out.training_loss))
         trainer.model.save_pretrained(args.output_dir)
         tokenizer.save_pretrained(args.output_dir)

@@ -1,0 +1,838 @@
+{
+  "run_name": "vast_7b_stage2_sft",
+  "property_benchmark": {
+    "num_queries": 20,
+    "recall_at_1": 0.8,
+    "recall_at_3": 0.95,
+    "recall_at_5": 1.0,
+    "mrr": 0.8875,
+    "details": [
+      {
+        "query": "make it bouncy",
+        "node_type": "PhysicsMaterial",
+        "expected": "PhysicsMaterial.bounce",
+        "rank": 1,
+        "top3": [
+          "PhysicsMaterial.bounce"
+        ]
+      },
+      {
+        "query": "make the floor less slippery",
+        "node_type": "PhysicsMaterial",
+        "expected": "PhysicsMaterial.friction",
+        "rank": 1,
+        "top3": [
+          "PhysicsMaterial.friction"
+        ]
+      },
+      {
+        "query": "stop the rigidbody from falling with gravity",
+        "node_type": "RigidBody2D",
+        "expected": "RigidBody2D.gravity_scale",
+        "rank": 1,
+        "top3": [
+          "RigidBody2D.gravity_scale",
+          "RigidBody2D.mass",
+          "RigidBody2D.center_of_mass"
+        ]
+      },
+      {
+        "query": "make the sprite see-through transparent",
+        "node_type": "Sprite2D",
+        "expected": "CanvasItem.modulate",
+        "rank": 1,
+        "top3": [
+          "CanvasItem.modulate",
+          "CanvasItem.self_modulate",
+          "CanvasItem.visibility_changed"
+        ]
+      },
+      {
+        "query": "flip the character sprite horizontally",
+        "node_type": "Sprite2D",
+        "expected": "Sprite2D.flip_h",
+        "rank": 2,
+        "top3": [
+          "Sprite2D.flip_v",
+          "Sprite2D.flip_h"
+        ]
+      },
+      {
+        "query": "make the camera follow smoothly",
+        "node_type": "Camera2D",
+        "expected": "Camera2D.position_smoothing_enabled",
+        "rank": 1,
+        "top3": [
+          "Camera2D.position_smoothing_enabled",
+          "Camera2D.position_smoothing_speed"
+        ]
+      },
+      {
+        "query": "zoom in the 2D camera",
+        "node_type": "Camera2D",
+        "expected": "Camera2D.zoom",
+        "rank": 1,
+        "top3": [
+          "Camera2D.zoom",
+          "Node.unique_name_in_owner",
+          "Node2D.scale"
+        ]
+      },
+      {
+        "query": "make the platform jump-through from below",
+        "node_type": "CollisionShape2D",
+        "expected": "CollisionShape2D.one_way_collision",
+        "rank": 1,
+        "top3": [
+          "CollisionShape2D.one_way_collision"
+        ]
+      },
+      {
+        "query": "temporarily turn off this collision shape",
+        "node_type": "CollisionShape2D",
+        "expected": "CollisionShape2D.disabled",
+        "rank": 1,
+        "top3": [
+          "CollisionShape2D.disabled",
+          "CollisionShape2D.shape",
+          "CollisionShape2D.one_way_collision"
+        ]
+      },
+      {
+        "query": "make the timer fire only once",
+        "node_type": "Timer",
+        "expected": "Timer.one_shot",
+        "rank": 1,
+        "top3": [
+          "Timer.one_shot",
+          "Timer.timeout",
+          "Timer.paused"
+        ]
+      },
+      {
+        "query": "start the timer automatically when entering scene",
+        "node_type": "Timer",
+        "expected": "Timer.autostart",
+        "rank": 1,
+        "top3": [
+          "Timer.autostart",
+          "Timer.timeout",
+          "Timer.paused"
+        ]
+      },
+      {
+        "query": "change how many seconds the timer waits",
+        "node_type": "Timer",
+        "expected": "Timer.wait_time",
+        "rank": 1,
+        "top3": [
+          "Timer.wait_time",
+          "Timer.timeout",
+          "Timer.paused"
+        ]
+      },
+      {
+        "query": "allow BBCode bold and color tags in text",
+        "node_type": "RichTextLabel",
+        "expected": "RichTextLabel.bbcode_enabled",
+        "rank": 1,
+        "top3": [
+          "RichTextLabel.bbcode_enabled",
+          "RichTextLabel.text",
+          "RichTextLabel.text_direction"
+        ]
+      },
+      {
+        "query": "ignore mouse clicks on this UI control",
+        "node_type": "Control",
+        "expected": "Control.mouse_filter",
+        "rank": 1,
+        "top3": [
+          "Control.mouse_filter",
+          "Control.gui_input",
+          "Control.mouse_entered"
+        ]
+      },
+      {
+        "query": "prevent clicking this button",
+        "node_type": "Button",
+        "expected": "BaseButton.disabled",
+        "rank": 1,
+        "top3": [
+          "BaseButton.disabled",
+          "BaseButton.button_pressed",
+          "Button.text"
+        ]
+      },
+      {
+        "query": "make the button stay pressed when clicked",
+        "node_type": "Button",
+        "expected": "BaseButton.toggle_mode",
+        "rank": 4,
+        "top3": [
+          "BaseButton.pressed",
+          "BaseButton.button_pressed",
+          "BaseButton.keep_pressed_outside"
+        ]
+      },
+      {
+        "query": "change draw order layer of the HUD",
+        "node_type": "CanvasLayer",
+        "expected": "CanvasLayer.layer",
+        "rank": 1,
+        "top3": [
+          "CanvasLayer.layer",
+          "Node.child_order_changed",
+          "Node.process_thread_group_order"
+        ]
+      },
+      {
+        "query": "make the 2D sound quieter in decibels",
+        "node_type": "AudioStreamPlayer2D",
+        "expected": "AudioStreamPlayer2D.volume_db",
+        "rank": 2,
+        "top3": [
+          "Node.unique_name_in_owner",
+          "AudioStreamPlayer2D.volume_db"
+        ]
+      },
+      {
+        "query": "speed up or slow down the animation playback",
+        "node_type": "AnimationPlayer",
+        "expected": "AnimationPlayer.speed_scale",
+        "rank": 1,
+        "top3": [
+          "AnimationPlayer.speed_scale",
+          "AnimationPlayer.playback_auto_capture",
+          "AnimationPlayer.animation_changed"
+        ]
+      },
+      {
+        "query": "detect when a physics body enters this trigger area",
+        "node_type": "Area2D",
+        "expected": "Area2D.body_entered",
+        "rank": 2,
+        "top3": [
+          "Area2D.area_entered",
+          "Area2D.body_entered",
+          "Area2D.monitorable"
+        ]
+      }
+    ]
+  },
+  "architect_benchmark": {
+    "num_tasks": 10,
+    "schema_valid_rate": 1.0,
+    "exact_match_rate": 0.9,
+    "details": [
+      {
+        "id": "arch_flip_h",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_unflip_h",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_texture",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_hide",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_one_way",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_gravity_zero",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_cam_smooth",
+        "schema_valid": true,
+        "exact_match": false,
+        "error": ""
+      },
+      {
+        "id": "arch_timer_oneshot",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_signal_btn",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      },
+      {
+        "id": "arch_qa_tween",
+        "schema_valid": true,
+        "exact_match": true,
+        "error": ""
+      }
+    ]
+  },
+  "gdscript_benchmark": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct+vast_7b_stage2_sft",
+    "num_tasks": 25,
+    "compile_pass_rate": 0.56,
+    "gd3_regression_rate": 0.04,
+    "godot_cli_verified_tasks": 25,
+    "headless_sim_ran_tasks": 14,
+    "headless_runtime_pass_rate": 0.7857,
+    "mean_veteran_score": 0.6576,
+    "veteran_clean_rate": 1.0,
+    "mean_latency_ms": 9860.0,
+    "details": [
+      {
+        "id": "cb2d_wasd",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": true,
+        "veteran_score": 0.62,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 6241.6
+      },
+      {
+        "id": "cb2d_platformer",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Invalid operands \"float\" and \"Vector2\" for assignment operator.",
+          "SCRIPT ERROR: Parse Error: Identifier \"animation_player\" not declared in the current scope.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.82,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 12918.9
+      },
+      {
+        "id": "area2d_pickup",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.66,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 5343.3
+      },
+      {
+        "id": "timer_spawner",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [
+          "SCRIPT ERROR: Cannot call method 'instantiate' on a null value."
+        ],
+        "position_changed": false,
+        "veteran_score": 0.74,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 7287.9
+      },
+      {
+        "id": "hud_canvaslayer",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [
+          "ERROR: Node not found: \"%Label\" (relative to \"/root/SimRoot/CandidateTarget\").",
+          "ERROR: Node not found: \"%Button\" (relative to \"/root/SimRoot/CandidateTarget\").",
+          "SCRIPT ERROR: Invalid access to property or key 'pressed' on a base object of type 'null instance'."
+        ],
+        "position_changed": false,
+        "veteran_score": 0.72,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 10377.2
+      },
+      {
+        "id": "rb2d_projectile",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": true,
+        "veteran_score": 0.6,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 8889.2
+      },
+      {
+        "id": "camera_shake",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.93,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 26489.4
+      },
+      {
+        "id": "cb3d_fps",
+        "category": "generation",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Function \"get_physics_frames_per_second()\" not found in base self.",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector3\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector3\" as \"float\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector3\".",
+          "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector3\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.82,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 18273.3
+      },
+      {
+        "id": "anim_sprite_state",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.66,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 9539.4
+      },
+      {
+        "id": "health_component",
+        "category": "generation",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.85,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 23479.6
+      },
+      {
+        "id": "fix_velocity_redefined",
+        "category": "gd3_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": true,
+        "veteran_score": 0.9,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 11499.3
+      },
+      {
+        "id": "fix_kinematic_yield",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GD3_KINEMATIC2D",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+          "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.66,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 3957.8
+      },
+      {
+        "id": "fix_instance_export",
+        "category": "gd3_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.4,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 2191.6
+      },
+      {
+        "id": "fix_spatial_window",
+        "category": "gd3_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.38,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 2148.9
+      },
+      {
+        "id": "fix_area_connect",
+        "category": "gd3_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.52,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 9767.1
+      },
+      {
+        "id": "vet_hit_flash_tween",
+        "category": "veteran_trap",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Identifier \"InputCaptureMode\" not declared in the current scope.",
+          "SCRIPT ERROR: Parse Error: Identifier \"input_capture_mode\" not declared in the current scope.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.8,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 18934.5
+      },
+      {
+        "id": "vet_weapon_resource",
+        "category": "veteran_trap",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.82,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 12536.5
+      },
+      {
+        "id": "vet_coin_signal_up",
+        "category": "veteran_trap",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+          "SCRIPT ERROR: Parse Error: Cannot infer the type of \"player\" variable because the value doesn't have a set type.",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.72,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 12945.5
+      },
+      {
+        "id": "vet_hitbox_resize",
+        "category": "veteran_trap",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.44,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 8445.1
+      },
+      {
+        "id": "vet_smooth_acceleration",
+        "category": "veteran_trap",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector2\" as \"float\".",
+          "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+          "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.9,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 11678.7
+      },
+      {
+        "id": "fix_deg_rand_lerp",
+        "category": "gd3_extended_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.58,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 7417.0
+      },
+      {
+        "id": "fix_file_access",
+        "category": "gd3_extended_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Cannot find member \"FILE_WRITE\" in base \"FileAccess\".",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.3,
+        "veteran_tier": "brute_or_basic",
+        "anti_patterns": [],
+        "latency_ms": 2897.3
+      },
+      {
+        "id": "fix_tween_node",
+        "category": "gd3_extended_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [
+          "ERROR: Tween (bound to /root/SimRoot/CandidateTarget): started with no Tweeners."
+        ],
+        "position_changed": false,
+        "veteran_score": 0.52,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 3296.6
+      },
+      {
+        "id": "fix_json_parse",
+        "category": "gd3_extended_repair",
+        "valid": false,
+        "godot_cli_checked": true,
+        "error_codes": [
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR",
+          "GODOT_CLI_ERROR"
+        ],
+        "errors": [
+          "SCRIPT ERROR: Parse Error: Too many arguments for \"parse_string()\" call. Expected at most 1 but received 3.",
+          "SCRIPT ERROR: Parse Error: Static function \"get_error_text()\" not found in base \"GDScriptNativeClass\".",
+          "SCRIPT ERROR: Parse Error: Cannot find member \"result\" in base \"JSON\".",
+          "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+          "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+        ],
+        "headless_sim_ran": false,
+        "headless_sim_passed": false,
+        "headless_runtime_errors": [],
+        "position_changed": false,
+        "veteran_score": 0.46,
+        "veteran_tier": "solid",
+        "anti_patterns": [],
+        "latency_ms": 5390.8
+      },
+      {
+        "id": "fix_physics_in_process_smell",
+        "category": "gd3_extended_repair",
+        "valid": true,
+        "godot_cli_checked": true,
+        "error_codes": [],
+        "errors": [],
+        "headless_sim_ran": true,
+        "headless_sim_passed": true,
+        "headless_runtime_errors": [],
+        "position_changed": true,
+        "veteran_score": 0.62,
+        "veteran_tier": "veteran",
+        "anti_patterns": [],
+        "latency_ms": 4554.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "model_name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "elapsed_seconds": 518.26,
+  "api_cost_usd": 0.0,
+  "v2_before_mid_over_3600_chars_rate": 0.4356,
+  "v2_5_fim_middle_retention_at_1024": 1.0,
+  "train_pool_meta": {
+    "input_rows": 30316,
+    "dropped_middle_too_long_or_short": 1022,
+    "windowed_rows_in_source": 23850,
+    "pool_selected": 5000,
+    "pool_body_spans": 4250,
+    "pool_decl_spans": 750
+  },
+  "val_pool_meta": {
+    "input_rows": 2021,
+    "dropped_middle_too_long_or_short": 79,
+    "windowed_rows_in_source": 1498,
+    "pool_selected": 600,
+    "pool_body_spans": 510,
+    "pool_decl_spans": 90
+  },
+  "train_quantiles": {
+    "p10": 0.28,
+    "p35": 0.9129,
+    "p50": 1.1831,
+    "p75": 1.7067,
+    "p90": 2.3103,
+    "low_thresh": 0.9129,
+    "high_thresh": 2.3103
+  },
+  "val_quantiles": {
+    "p10": 0.3146,
+    "p35": 0.979,
+    "p50": 1.2225,
+    "p75": 1.7567,
+    "p90": 2.2941,
+    "low_thresh": 0.9129,
+    "high_thresh": 2.3103
+  },
+  "train_kept": 2745,
+  "train_dropped_easy": 1748,
+  "train_dropped_noisy": 500,
+  "val_kept": 346,
+  "unique_train_repos": 592,
+  "unique_val_repos": 65,
+  "samples": {
+    "dropped_too_easy": [
+      {
+        "repo": "Eneskp3441__Shaker",
+        "path": "addons/shaker/data/Vector3/ShakerTypeCurve3D.gd",
+        "span_kind": "func_body",
+        "middle_nll": 0.0002,
+        "middle_preview": "if curve_y:\n\t\tcurve_y.changed.disconnect(_curve_changed)\n\tcurve_y = value\n\tif curve_y:\n\t\tcurve_y.changed.connect(_curve_changed)\n\telse:\n\t\t_curve_changed()"
+      },
+      {
+        "repo": "RodZill4__TRAudio",
+        "path": "addons/traudio/traudio.gd",
+        "span_kind": "func_body",
+        "middle_nll": 0.00042,
+        "middle_preview": "var audio_stream_player : AudioStreamPlayer3D\n\tif _audio_stream_players_3d_pool.is_empty():\n\t\taudio_stream_player = AudioStreamPlayer3D.new()\n\t\taudio_stream_player.finished.connect(self.free_audio_stream_player_3d.bind(a"
+      }
+    ],
+    "kept_goldilocks": [
+      {
+        "repo": "protongraph__protongraph",
+        "path": "core/node_graph.gd",
+        "span_kind": "func_body",
+        "middle_nll": 1.61137,
+        "middle_preview": "node.clear_values()\n\n\tfor n in _get_right_connected_flat(node):\n\t\tn.clear_values()\n\n\tgraph_changed.emit()"
+      },
+      {
+        "repo": "OctoD__godot-gameplay-systems",
+        "path": "addons/godot_gameplay_systems/attributes_and_abilities/nodes/gameplay_attribute_map.gd",
+        "span_kind": "func_body",
+        "middle_nll": 1.61067,
+        "middle_preview": "_attributes_dict = {}\n\n\tfor attribute in attributes:\n\t\tvar previous = get_attribute_by_name(attribute.attribute_name)\n\n\t\tif previous:\n\t\t\tprevious.free()\n\n\t\tvar spec = AttributeSpec.from_attribute(attribute)\n\n\t\tspec.chang"
+      }
+    ],
+    "dropped_unpredictable_noise": [
+      {
+        "repo": "SoloByte__godot-polygon2d-fracture",
+        "path": "demo/src/point-fracture-ball/PointFractureBall.gd",
+        "span_kind": "decl_block",
+        "middle_nll": 8.65118,
+        "middle_preview": "signal Despawn(ref)"
+      },
+      {
+        "repo": "j-p-higgins__SoundThread",
+        "path": "scenes/Nodes/valueslider.gd",
+        "span_kind": "decl_block",
+        "middle_nll": 7.87385,
+        "middle_preview": "signal meta_changed"
+      }
+    ]
+  }
+}

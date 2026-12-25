@@ -584,7 +584,8 @@ def run_hf_gdscript_benchmark(
     scripts_by_id: dict[str, str] = {}
     latencies_by_id: dict[str, float] = {}
 
-    for task in tasks:
+    for idx, task in enumerate(tasks, start=1):
+        print(f"  [GDScript {idx}/{len(tasks)}] {task['id']}...", flush=True)
         t0 = time.perf_counter()
         prompt_text = tok.apply_chat_template(
             [
@@ -596,7 +597,7 @@ def run_hf_gdscript_benchmark(
         )
         inputs = tok(prompt_text, return_tensors="pt").to(model.device)
         with torch.no_grad():
-            seq = model.generate(**inputs, max_new_tokens=512, do_sample=False, pad_token_id=tok.pad_token_id)
+            seq = model.generate(**inputs, max_new_tokens=768, do_sample=False, pad_token_id=tok.pad_token_id)
         scripts_by_id[task["id"]] = tok.decode(seq[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
         latencies_by_id[task["id"]] = round((time.perf_counter() - t0) * 1000.0, 1)
 
@@ -618,7 +619,8 @@ def run_hf_gdscript_benchmark(
         arch_results: list[dict[str, Any]] = []
         schema_ok = 0
         exact_ok = 0
-        for atask in ARCHITECT_BENCHMARK:
+        for idx, atask in enumerate(ARCHITECT_BENCHMARK, start=1):
+            print(f"  [Architect {idx}/{len(ARCHITECT_BENCHMARK)}] {atask['id']}...", flush=True)
             aprompt = tok.apply_chat_template(
                 [
                     {"role": "system", "content": _SYSTEM_ARCHITECT},
@@ -629,7 +631,7 @@ def run_hf_gdscript_benchmark(
             )
             ainp = tok(aprompt, return_tensors="pt").to(model.device)
             with torch.no_grad():
-                aseq = model.generate(**ainp, max_new_tokens=320, do_sample=False, pad_token_id=tok.pad_token_id)
+                aseq = model.generate(**ainp, max_new_tokens=640, do_sample=False, pad_token_id=tok.pad_token_id)
             raw_json = tok.decode(aseq[0][ainp["input_ids"].shape[1] :], skip_special_tokens=True)
             scored = score_architect_plan(atask, raw_json)
             if scored["schema_valid"]:

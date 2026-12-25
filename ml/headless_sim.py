@@ -24,10 +24,19 @@ EXT_API_PATH = Path(__file__).resolve().parent / "data" / "godot_api" / "extensi
 _INHERITS_CACHE: dict[str, str] | None = None
 _EXTENDS_RE = re.compile(r"^\s*extends\s+([A-Za-z_][A-Za-z0-9_]*)", re.M)
 _ONREADY_TYPED_RE = re.compile(
-    r"""@onready\s+var\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:\$(["']?)([A-Za-z0-9_/]+)\2|get_node\s*\(\s*(["'])([A-Za-z0-9_/]+)\4\s*\))"""
+    r"""@onready\s+var\s+[A-Za-z_][A-Za-z0-9_]*\s*:\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:\$(["']?)([A-Za-z0-9_/]+)\2|%([A-Za-z0-9_]+)|get_node(?:_or_null)?\s*\(\s*(["'])%?([A-Za-z0-9_/]+)\5\s*\))"""
+)
+_AS_CAST_PATH_RE = re.compile(
+    r"""(?:\$(["']?)([A-Za-z_][A-Za-z0-9_/]*)\1|%([A-Za-z_][A-Za-z0-9_]*)|get_node(?:_or_null)?\s*\(\s*(["'])%?([A-Za-z0-9_/]+)\4\s*\))\s+as\s+([A-Za-z_][A-Za-z0-9_]*)"""
+)
+_TYPED_VAR_RE = re.compile(r"""^\s*(?:@onready\s+)?var\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([A-Za-z_][A-Za-z0-9_]*)\b""", re.M)
+_VAR_ASSIGN_NODE_RE = re.compile(
+    r"""^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?:\$(["']?)([A-Za-z0-9_/]+)\2|%([A-Za-z0-9_]+)|get_node(?:_or_null)?\s*\(\s*(["'])%?([A-Za-z0-9_/]+)\5\s*\))""",
+    re.M,
 )
 _DOLLAR_PATH_RE = re.compile(r"""\$(["']?)([A-Za-z_][A-Za-z0-9_/]*)\1""")
-_GET_NODE_PATH_RE = re.compile(r"""\bget_node(?:_or_null)?\s*\(\s*(["'])([A-Za-z_][A-Za-z0-9_/]*)\1\s*\)""")
+_PERCENT_PATH_RE = re.compile(r"""(?:^|[\s=(\[,:])%([A-Za-z_][A-Za-z0-9_]*)""", re.M)
+_GET_NODE_PATH_RE = re.compile(r"""\bget_node(?:_or_null)?\s*\(\s*(["'])%?([A-Za-z_][A-Za-z0-9_/]*)\1\s*\)""")
 _ACTION_STR_RE = re.compile(
     r"""Input\.(?:is_action_(?:pressed|just_pressed|just_released)|get_action_strength)\s*\(\s*["']([^"']+)["']"""
 )
@@ -142,34 +151,84 @@ def resolve_godot_bin(godot_bin: str | None = None) -> str | None:
     return None
 
 
+def _infer_node_type_from_name(leaf: str, default_cls: str) -> str:
+    low = leaf.lower()
+    if low in _FALLBACK_NODE_TYPES:
+        return _FALLBACK_NODE_TYPES[low]
+    rules: tuple[tuple[tuple[str, ...], str], ...] = (
+        (("richtext",), "RichTextLabel"),
+        (("label", "lbl"), "Label"),
+        (("button", "btn"), "Button"),
+        (("timer",), "Timer"),
+        (("sfx", "audio", "sound", "music"), "AudioStreamPlayer2D"),
+        (("animsprite", "animatedsprite"), "AnimatedSprite2D"),
+        (("animplayer", "animationplayer", "anim"), "AnimationPlayer"),
+        (("sprite", "icon", "logo"), "Sprite2D"),
+        (("raycast", "ray"), "RayCast2D"),
+        (("camera", "cam"), "Camera2D"),
+        (("progressbar", "healthbar", "bar"), "ProgressBar"),
+        (("slider",), "HSlider"),
+        (("colorrect", "background", "bg"), "ColorRect"),
+        (("panel",), "PanelContainer"),
+        (("hbox",), "HBoxContainer"),
+        (("vbox",), "VBoxContainer"),
+        (("hitbox", "hurtbox", "area"), "Area2D"),
+        (("collision", "colshape"), "CollisionShape2D"),
+    )
+    for tokens, cls_name in rules:
+        if any(tok in low for tok in tokens):
+            return cls_name
+    return default_cls
+
+
 def _discover_child_specs(script_content: str, base_class: str) -> dict[str, str]:
     """Return ordered mapping of child relative path -> Godot node class."""
     specs: dict[str, str] = {}
 
-    # 1. Typed @onready hints first (highest fidelity)
-    for m in _ONREADY_TYPED_RE.finditer(script_content):
-        type_hint = m.group(1)
-        rel_path = m.group(3) or m.group(5)
-        if not rel_path or rel_path.startswith("..") or "/" in rel_path.split("..")[0] and rel_path.startswith("/"):
-            continue
+    def _record(rel_path: str | None, type_hint: str) -> None:
+        if not rel_path:
+            return
+        cleaned = rel_path.lstrip("%").strip("/")
+        if not cleaned or cleaned.startswith("..") or ".." in cleaned:
+            return
         if _inherits_from(type_hint, "Node"):
-            specs[rel_path.strip("/")] = type_hint
+            specs[cleaned] = type_hint
 
-    # 2. Remaining $Child or get_node("Child") paths
+    # 1. Typed @onready hints first (highest fidelity, incl. %UniqueName and get_node_or_null)
+    for m in _ONREADY_TYPED_RE.finditer(script_content):
+        rel = m.group(3) or m.group(4) or m.group(6)
+        _record(rel, m.group(1))
+
+    # 2. Explicit `as <NodeClass>` casts (e.g. `get_node_or_null("SpawnTimer") as Timer`)
+    for m in _AS_CAST_PATH_RE.finditer(script_content):
+        rel = m.group(2) or m.group(3) or m.group(5)
+        _record(rel, m.group(6))
+
+    # 3. Two-step typed member assignments (`var _timer: Timer` -> `_timer = $SpawnTimer`)
+    var_types = {m.group(1): m.group(2) for m in _TYPED_VAR_RE.finditer(script_content)}
+    for m in _VAR_ASSIGN_NODE_RE.finditer(script_content):
+        vname = m.group(1)
+        t_hint = var_types.get(vname, "")
+        if t_hint:
+            rel = m.group(3) or m.group(4) or m.group(6)
+            _record(rel, t_hint)
+
+    # 4. Remaining $Child, %UniqueName, or get_node[_or_null]("Child") paths
     found_paths: list[str] = []
     for m in _DOLLAR_PATH_RE.finditer(script_content):
         found_paths.append(m.group(2))
+    for m in _PERCENT_PATH_RE.finditer(script_content):
+        found_paths.append(m.group(1))
     for m in _GET_NODE_PATH_RE.finditer(script_content):
         found_paths.append(m.group(2))
 
     default_fallback = "Node2D" if _inherits_from(base_class, "Node2D") else "Node"
     for raw_path in found_paths:
-        rel_path = raw_path.strip("/")
+        rel_path = raw_path.lstrip("%").strip("/")
         if not rel_path or ".." in rel_path or rel_path in specs:
             continue
         leaf = rel_path.split("/")[-1]
-        inferred = _FALLBACK_NODE_TYPES.get(leaf.lower(), default_fallback)
-        specs[rel_path] = inferred
+        specs[rel_path] = _infer_node_type_from_name(leaf, default_fallback)
 
     return specs
 
@@ -277,6 +336,9 @@ func _ensure_child_path(root: Node, rel_path: String, leaf_class: String) -> voi
 \t\tvar node := _instantiate_node(cls_to_make)
 \t\tnode.name = part
 \t\tcur.add_child(node)
+\t\tnode.owner = root
+\t\tif i == parts.size() - 1:
+\t\t\tnode.unique_name_in_owner = true
 \t\tcur = node
 
 func _ready() -> void:
@@ -319,12 +381,50 @@ func _exit_tree() -> void:
 def _build_non_node_driver_gd() -> str:
     return """extends Node
 
+func _dummy_for_type(t: int):
+\tmatch t:
+\t\tTYPE_BOOL:
+\t\t\treturn false
+\t\tTYPE_INT:
+\t\t\treturn 1
+\t\tTYPE_FLOAT:
+\t\t\treturn 1.0
+\t\tTYPE_STRING:
+\t\t\treturn "test"
+\t\tTYPE_STRING_NAME:
+\t\t\treturn &"test"
+\t\tTYPE_VECTOR2:
+\t\t\treturn Vector2.ONE
+\t\tTYPE_VECTOR2I:
+\t\t\treturn Vector2i.ONE
+\t\tTYPE_VECTOR3:
+\t\t\treturn Vector3.ONE
+\t\tTYPE_VECTOR3I:
+\t\t\treturn Vector3i.ONE
+\t\tTYPE_COLOR:
+\t\t\treturn Color.WHITE
+\t\tTYPE_DICTIONARY:
+\t\t\treturn {}
+\t\tTYPE_ARRAY:
+\t\t\treturn []
+\t\t_:
+\t\t\treturn null
+
 func _ready() -> void:
 \tvar cand_script := load("res://candidate.gd")
 \tif cand_script == null:
 \t\tpush_error("Failed to load res://candidate.gd")
 \t\treturn
-\tvar inst = cand_script.new()
+\tvar init_args: Array = []
+\tfor m in cand_script.get_script_method_list():
+\t\tif m.get("name", "") == "_init":
+\t\t\tvar args: Array = m.get("args", [])
+\t\t\tvar defs: Array = m.get("default_args", [])
+\t\t\tvar req_count := maxi(0, args.size() - defs.size())
+\t\t\tfor i in range(req_count):
+\t\t\t\tinit_args.append(_dummy_for_type(int(args[i].get("type", TYPE_NIL))))
+\t\t\tbreak
+\tvar inst = cand_script.callv("new", init_args) if init_args.size() > 0 else cand_script.new()
 \tif inst == null:
 \t\tpush_error("Failed to instantiate non-Node script")
 \t\treturn

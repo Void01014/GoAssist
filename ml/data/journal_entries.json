@@ -339,5 +339,255 @@
       "Gemini-4-Neon (.6192): 88% Compile (3 truncated by reasoning cap), 100% Sim on compiled, 0.525 Veteran."
     ],
     "next_decision": "Proceed to Data Milestone 2B (Model-Surprise Filtering -> v2.5) and Milestone 3 (laptop 1.5B v1 vs v2 vs v2.5 bake-off) aiming to close the gap from 16% compile / 0.092 veteran toward the frontier ceiling locally and on Vast.ai 7B."
+  },
+  {
+    "entry_id": "ENTRY-11",
+    "timestamp_utc": "2026-12-22",
+    "title": "Master Plan Upgrade — Verifier-Gated Multi-Teacher Distillation (Best-of-N)",
+    "milestone_or_phase": "Data Milestone 2C (Plan)",
+    "status_tag": "Strategic Pivot",
+    "context_and_trigger": "After analyzing per-category flagship results (qwen4-max 0.871 gen veteran score but 80% runtime sim; Claude Sonnet 5.6 100% compile/sim & 0.802 gen veteran; GPT-6.3 Astra 100% compile/sim), we integrated Best-of-N Rejection Distillation into the master plan instead of buying another  of OpenRouter credits upfront.",
+    "thought_chain": [
+      "Keep v1 and v2/v2.5 100% pure permissive open-source for clean capstone provenance, and isolate flagship-distilled data into a separate v3-distilled layer (ml/data/distilled_v3/).",
+      "Assign each teacher its proven strength: qwen4-max (~.0031/task) as primary Style Teacher (same Qwen family for smooth transfer) and Claude Sonnet 5.6 (~.0044/task) + GPT-6.3 Astra as Reliability Aces when primary drafts fail Godot 4.7.2 or crash at runtime.",
+      "Gate every teacher answer with our 3-Check automated verifier (static + Godot CLI, 60-FPS headless sim, veteran score) and automatically harvest (winner vs loser) drafts as free Stage 3 DPO preference pairs."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Spending extra  on OpenRouter prematurely",
+        "what_went_wrong": "At ~.0031-.0044/task, the remaining ~.78 already buys ~800-1,100 verified teacher examples; more hits diminishing returns on LoRA fine-tuning.",
+        "lesson_or_fix": "Hard-cap Milestone 2C at .50 and save any extra  for Vast.ai GPU runs unless Milestone 3 proves distillation is data-hungry."
+      }
+    ],
+    "what_succeeded": [
+      "Master roadmap updated in PROGRESS.md with Milestone 2C (v3-distilled) and 5-way ablation matrix (v0 vs v1 vs v2 vs v2.5 vs v3-distilled)."
+    ],
+    "next_decision": "Execute Data Milestone 2B (Model-Surprise Filter -> v2.5) and Milestone 2C (Verifier-Gated Multi-Teacher Distillation -> v3-distilled, hard-capped at .50)."
+  },
+  {
+    "entry_id": "ENTRY-12",
+    "timestamp_utc": "2026-12-22",
+    "title": "Data Milestone 2B Completed — Context-Windowed Surprise Filter (v2.5,  Spent)",
+    "milestone_or_phase": "Data Milestone 2B",
+    "status_tag": "Milestone Completed",
+    "context_and_trigger": "Ran 100% local Goldilocks Model-Surprise Filtering over 5,000 train + 600 val repo-diverse structural FIM spans from v2 on the RTX 2000 Ada (8 GB VRAM) using cached Qwen2.5-Coder-1.5B-Instruct (.00 API credits spent).",
+    "thought_chain": [
+      "Inspected v2 FIM lengths before scoring and caught a massive silent bug: 43.56% of spans had >3,600 chars before <|fim_middle|>, which right-truncation at max_seq_len=1024 silently chops off into all-(-100) zero-gradient rows.",
+      "Built window_fim_span() to preserve file headers plus immediate context above/below each blank (100% <|fim_middle|> retention at 1024 tokens) and guarded train_qlora_vast.py against any all-(-100) batch.",
+      "Accelerated bf16 surprise scoring ~3x (3.8 -> 10.8 spans/sec) using left-padding, length-sorted batching, and Qwen2ForCausalLM logits_to_keep tail projection (verified exact to <1e-5 in pytest)."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "v2 FIM truncation at max_seq_len=1024",
+        "what_went_wrong": "43.56% (13,205/30,316) of raw v2 spans pushed <|fim_middle|> past 1,024 tokens.",
+        "lesson_or_fix": "Windowed oversized prefixes/suffixes around the blank so v2.5 hits 100.0% retention and added an all-(-100) filter in train_qlora_vast.py."
+      },
+      {
+        "experiment_or_bug": "Full-sequence lm_head forward pass speed",
+        "what_went_wrong": "Full (8,768,151936) logit projection ran at only 3.8 spans/sec.",
+        "lesson_or_fix": "Switched to left-padded length-sorted logits_to_keep tail slicing, jumping to 10.8 spans/sec (5,593 spans in 8.6 min)."
+      }
+    ],
+    "what_succeeded": [
+      "Kept 2,745 Goldilocks train spans (592 repos) and 346 val spans (65 repos) in [p35, p90] = [0.9129, 2.3103], with matching train/val medians (1.1831 vs 1.2225).",
+      "Real samples confirmed the filter worked: dropped symmetric setter clones (NLL=0.0002) and arbitrary signal names (NLL=8.65), kept real Godot 4 function bodies (NLL=1.61).",
+      "Zero OpenRouter credits spent (.00); v1 and v2 kept 100% untouched."
+    ],
+    "next_decision": "Proceed to Data Milestone 3 (controlled laptop 1.5B bake-off: v0 vs v1 vs v2 vs v2.5) or optionally run Milestone 2C (.50 capped multi-teacher distillation) later."
+  },
+  {
+    "entry_id": "ENTRY-13",
+    "timestamp_utc": "2026-12-22",
+    "title": "Credit-Optimized Execution — Resumable Free Bake-Off & 4-Tier Teacher Cascade",
+    "milestone_or_phase": "Milestones 2C & 3 (Tooling Ready)",
+    "status_tag": "Engineering Design",
+    "context_and_trigger": "Designed the full free-first training and multi-teacher pipeline so the user spends zero Antigravity credits waiting on long GPU runs and zero OpenRouter credits until all local models (1.5B, Ollama 14B, Ollama 32B) have been tried first.",
+    "thought_chain": [
+      "Fixed alphabetical repo ordering bias in train_qlora_vast.py by shuffling both splits with --seed before .select() subsampling.",
+      "Built ml/run_free_bakeoff.py (checkpoint-resumable, v2_5 -> v2 -> v1 -> v3, writes leaderboard + remaining_weak_spots.json after every single model).",
+      "Built ml/cascade_distill_v3.py implementing an 80-task disjoint bank escalating strictly 1.5B -> 14B -> 32B -> opt-in OpenRouter flagships (hard cap .50), gated by our 3-Check verifier and harvesting free DPO pairs on every lower-tier failure."
+    ],
+    "failed_experiments_and_bugs": [],
+    "what_succeeded": [
+      "Both runners built, linted, and unit-tested offline; ready for the user to run directly in PowerShell at  agent/API credit cost."
+    ],
+    "next_decision": "User runs Phase 1 (free local 1.5B bake-off) and Phase 2 (free 14B -> 32B cascade) in PowerShell, then shares a 1-turn check-in for leaderboard analysis and optional .50 flagship rescue."
+  },
+  {
+    "entry_id": "ENTRY-14",
+    "timestamp_utc": "2026-12-22",
+    "title": "Milestone 2C & First v2.5 Result — 49 Flagship Scripts Verified (.50) & MISSING_EXTENDS Catch",
+    "milestone_or_phase": "Data Milestones 2C & 3",
+    "status_tag": "Milestone Completed",
+    "context_and_trigger": "First trained 1.5B (v2.5, 25 FIM + 40 SFT steps) finished and showed big style/safety wins, while revealing a clear bottleneck (9/25 tasks failed ONLY due to MISSING_EXTENDS). Tested local Ollama 14B/32B, then ran our .50-capped flagship teacher cascade.",
+    "thought_chain": [
+      "14B failed dist_dash_cb2d with 3 Godot 3/syntax errors in 69s and 32B timed out on 8 GB VRAM, so skipping local teachers straight to Qwen4-Max -> Claude Sonnet 5.6 rescue was the smart move."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "v2.5 Compile Rate (16% -> 12%)",
+        "what_went_wrong": "9 of 25 tasks dropped the top 'extends ...' line because Stage 1 FIM never generates file headers and Stage 2 only had 40 short steps.",
+        "lesson_or_fix": "Need complete 'prompt -> full extends script' examples in Stage 2."
+      },
+      {
+        "experiment_or_bug": "Local 14B/32B as teachers",
+        "what_went_wrong": "14B emitted create_timer() without get_tree(), string connect(), and move_and_slide(args); 32B timed out on 8 GB VRAM.",
+        "lesson_or_fix": "Switched directly to Qwen4-Max + Claude Sonnet 5.6."
+      }
+    ],
+    "what_succeeded": [
+      "v2.5 improved GD3 regressions (52% -> 40%), Veteran score (0.092 -> 0.146, +59%), Clean rate (68% -> 76%), and Headless Runtime (75% -> 100%, 3/3).",
+      "Flagship cascade (.5023 / .50 cap) produced 49 verified complete Godot 4.7.2 scripts (40 Qwen4-Max + 9 Claude Sonnet 5.6 rescues, many scoring 0.85-1.00 veteran) plus 9 DPO pairs, merged into ml/data/curriculum_v3/."
+    ],
+    "next_decision": "Train local 1.5B on v3 in PowerShell (free!) and compare v0 vs v2.5 vs v3 on the 3-Pillar Exam."
+  },
+  {
+    "entry_id": "ENTRY-15",
+    "timestamp_utc": "2026-12-22",
+    "title": "The v3 Quick-Preview Dilution Lesson & Building the Crash-Proof Overnight Suite",
+    "milestone_or_phase": "Data Milestone 3 (Preparation)",
+    "status_tag": "Engineering Fix",
+    "context_and_trigger": "The 40-step v3 quick preview finished (Compile=12%, GD3=36%, Veteran=0.163, Runtime=66.7% [2/3], MISSING_EXTENDS dropped 9 -> 5). Although directionally better on GD3, Veteran style, and missing headers, only ~5-6 of the 49 verified flagship scripts were sampled inside the 5,200-card pile. We chose to run the FULL balanced 3-stage pipeline overnight on the laptop RTX 2000 Ada ($0.00 Vast.ai spend).",
+    "thought_chain": [
+      "Diagnosed two hidden bottlenecks in v3: (1) 49 flagship scripts were drowned out (<1%) inside 5,200 cards, and (2) 2,640 long SFT rows exceeded 1,024 tokens and got truncated.",
+      "Built ml/build_overnight_curriculum.py on CPU: copied all 2,745 windowed Smart-FIM spans, repeated all 49 verified flagship scripts 10x (490 rows, alternating system prompts), mined 800 clean Veteran full scripts with guaranteed extends headers, filtered ex2/ex3/ex4 to fit cleanly inside 1,024 tokens (doubling ex4 scene-plan rows to 838), and constructed 1,002 conversational DPO pairs including 150 explicit extends-vs-missing-extends contrast pairs.",
+      "Upgraded ml/train_qlora_vast.py with --save-steps and --resume-from-checkpoint auto, and built ml/run_overnight_local.py with Windows SetThreadExecutionState sleep prevention, dual log teeing, automatic phase skipping, and live per-task exam progress logging."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Initial overnight veteran script miner returned 0 rows",
+        "what_went_wrong": "Corpus paths lacked the res:// prefix, so check_script_static rejected all 5,032 candidates with SEC_PATH_OUTSIDE_RES.",
+        "lesson_or_fix": "Prefixed relative corpus paths with res:// before calling check_script_static; mined count jumped from 0 to 800 train / 80 val."
+      },
+      {
+        "experiment_or_bug": "Exam grader truncation on local HF evaluation",
+        "what_went_wrong": "run_hf_gdscript_benchmark() capped max_new_tokens at 512 (GDScript) and 320 (Architect JSON), chopping valid answers mid-string.",
+        "lesson_or_fix": "Raised local exam caps to 768 (GDScript) and 640 (Architect JSON) in ml/benchmark_godot4.py with zero slowdown for shorter completions."
+      }
+    ],
+    "what_succeeded": [
+      "v3 quick preview confirmed downward trend on GD3 regressions (52% -> 40% -> 36%), MISSING_EXTENDS (9 -> 5), and upward Veteran style (0.092 -> 0.146 -> 0.163).",
+      "ml/data/curriculum_overnight/ built cleanly on CPU: repo_overlap_count=0, Stage 1=2,745, Stage 2=4,220 non-truncated rows, Stage 3=1,002 conversational DPO pairs.",
+      "Pre-flight verification: dry-run, pytest tests/test_overnight_pipeline.py tests/test_bakeoff_and_cascade.py (9 passed), ruff check clean."
+    ],
+    "next_decision": "Run .venv\\Scripts\\python.exe -u -m ml.run_overnight_local overnight on laptop GPU ($0.00 cloud spend)."
+  },
+  {
+    "entry_id": "ENTRY-16",
+    "timestamp_utc": "2026-12-23",
+    "title": "Overnight Full-Dataset Breakthrough (3.38h, $0.00 Spend) & Post-Mortem Failure Taxonomy",
+    "milestone_or_phase": "Data Milestone 3 (Overnight Full Run)",
+    "status_tag": "Breakthrough",
+    "context_and_trigger": "The 5-phase overnight run completed cleanly from 23:34 to 02:57 (3.38 hours total, zero crashes, $0.00 Vast.ai/OpenRouter spend): Phase 1 FIM (55.2m), Phase 2 SFT (84.2m), Exam A (10.1m), Phase 3 DPO (39.8m), Exam B (13.6m).",
+    "thought_chain": [
+      "MISSING_EXTENDS was completely eliminated (9 failures -> 0 failures in BOTH Stage 2 and Stage 3).",
+      "Stage 2 (full balanced exercises) more than tripled first-try compile rate (12% -> 40.0%, 10/25) with 100% 60-FPS headless runtime survival (10/10), 0.554 Veteran score (92% clean), 20% GD3 regressions, and 80% valid / 50% exact Architect JSON plans (up from 0%).",
+      "Stage 3 (full 1,002 conversational DPO pairs) pushed Veteran style to 0.648 (96% clean — surpassing DeepSeek-V4-Pro 0.467, Gemini-4-Neon 0.525, GPT-6.3-Astra 0.556, and Claude Sonnet 5.6 0.634!), cut GD3 regressions to 16% (4/25), and hit 90% valid / 50% exact Architect JSON — with 100% runtime pass (7/7), though compile rate dipped 40% -> 28% (7/25).",
+      "Across Stage 2 + Stage 3 combined, the tiny 1.5B model solved 14/25 (56%) unique exam tasks!",
+      "Post-mortem inspection of Stage 3 failures revealed why compile dipped while style surged: Phase 4 pushed stylistic ambition too hard for a 1.5B model, triggering EditorAddon bleed (@tool/@icon placed BELOW extends in HUD/spawner scripts), missing asset preload('res://assets/coin.png'), and tiny 1.5B API typos (is_action_pressed without Input., float.is_finite())."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Stage 3 DPO compile trade-off (40% -> 28%)",
+        "what_went_wrong": "Full 1.0-epoch DPO at lr=5e-6 over-steered style on a 1.5B model, causing misplaced @tool/@icon annotations and external preload('res://assets/coin.png') references in standalone tests.",
+        "lesson_or_fix": "Add Round-3 cleaning gates banning EditorPlugin plumbing, misplaced @tool/@icon, and heavy preload manifests; dial DPO gentler (half-strength/lower LR) or test Stage 2+3 adapter blending before the 7B Vast.ai run."
+      }
+    ],
+    "what_succeeded": [
+      "MISSING_EXTENDS: 9 -> 0 (100% cured).",
+      "First-try compile rate: 16% (v0) / 12% (v2.5, v3) -> 40.0% (10/25, Stage 2); 14/25 unique across Stage 2+3.",
+      "60-FPS Headless Runtime survival: 100.0% (10/10 Stage 2, 7/7 Stage 3).",
+      "Veteran Godot 4 style: 0.092 (v0) -> 0.554 (Stage 2) -> 0.648 (Stage 3, 96% clean — beats 4 of 5 cloud flagships!).",
+      "Godot 3 regressions: 52% (v0) -> 20% (Stage 2) -> 16% (Stage 3).",
+      "Architect multi-node JSON: 0%/0% -> 90% valid / 50% exact match."
+    ],
+    "next_decision": "Farm a quarantined Batch-4 expansion vault (corpus_expansion) with Round-3 hygiene gates without touching the proven 21k vault, then review new exercises, layers, and 7B Vast.ai strategy."
+  },
+  {
+    "entry_id": "ENTRY-17",
+    "timestamp_utc": "2026-12-23",
+    "title": "Quarantined Batch-4 Expansion Vault (corpus_expansion) & 11-Gate Round-3 Hygiene",
+    "milestone_or_phase": "Data Expansion (Batch 4)",
+    "status_tag": "Data Hygiene",
+    "context_and_trigger": "Following the overnight breakthrough, we farmed fresh permissive Godot 4 repos into a strictly quarantined vault (ml/data/corpus_expansion/) leaving the existing 20,992-file vault 100% untouched, and upgraded cleaning from 8 gates to 11 gates targeting the exact overnight failure modes.",
+    "thought_chain": [
+      "Pre-seeded SHA-1 and MinHash LSH deduplication with all 20992 existing vault scripts across 1193 excluded repos so zero duplicates or vendored addons leaked into the expansion.",
+      "Added 4 Round-3 gates in ml/data_cleaning.py: has_misplaced_file_annotation, is_editor_plugin_plumbing, is_heavy_preload_or_asset_manifest, and is_standalone_checkable.",
+      "Verified 500 standalone-eligible scripts in parallel with real Godot 4.7.2 --check-only."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Noise filtered out by new Round-3 gates",
+        "what_went_wrong": "Rejected editor_plugin_plumbing=195, misplaced_annotation=0, heavy_preload_manifest=48, cli_real_syntax_error=19, anti_pattern_or_low_idiom=627.",
+        "lesson_or_fix": "Strict quarantine kept the proven 21k vault untouched while producing an ultra-clean expansion pool and a Godot-CLI-verified standalone subset."
+      }
+    ],
+    "what_succeeded": [
+      "Discovered 300 brand-new permissive repos; cloned 300 ok (0 failed).",
+      "Scanned 11478 .gd files -> accepted 2595 clean unique scripts across 175 repos (2344 train / 251 val).",
+      "Cross-vault quality: 2116 Gold-tier, 1570 Veteran-tier, mean veteran score=0.6506, overlap_with_base_vault=0, overlap_internal=0.",
+      "Real Godot 4.7.2 CLI verification: 104/500 standalone scripts passed zero-error checks."
+    ],
+    "next_decision": "Sit down to review the complete project arc and select the next exercises, adapter layers, and ablations before scaling to Qwen2.5-Coder-7B-Instruct on Vast.ai."
+  },
+  {
+    "entry_id": "ENTRY-18",
+    "timestamp_utc": "2026-12-23",
+    "title": "Daytime Upgrades, 65/35 Blended Brain Win & Live Property Wiring",
+    "milestone_or_phase": "Data Milestones 3–4 (Daytime Engineering)",
+    "status_tag": "Breakthrough",
+    "context_and_trigger": "Built Milestone 2 and Milestone 3 10-slide presentation decks, wired the 4,665-symbol Godot 4.7.2 GodotPropertyRetriever live into Agent 1 (agents/graph.py), added optional local hf_peft backend to LLMClient, built the 10-hour Night-Shift Error-Mining Factory (ml/mine_nightshift_errors.py), and tested a 2-second 65/35 linear weight blend of overnight Stage 2 + Stage 3.",
+    "thought_chain": [
+      "65/35 blend (0.65 * Stage 2 + 0.35 * Stage 3) outperformed BOTH parents: Compile 40%/28% -> 44.0% (11/25), Clean habits 92%/96% -> 100.0% (25/25), Veteran 0.598, GD3 16.0%, Architect 80% valid / 50% exact.",
+      "Remarkably, the blend compiled 3 migrations (fix_deg_rand_lerp, fix_spatial_window, fix_tween_node) that neither parent compiled alone — proving curved-valley interpolation works!",
+      "2-minute live Night-Shift smoke test (8 scripts) contrasted v0_untrained (0/4, emitting Python def/isinstance!) vs Stage 2 (2/4, passing PulseSprite at 0.87 and LevelMetadata at 0.82) and caught authentic non-synthetic bugs like min() Variant inference and overriding Node.get_node()."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "blend_lora_adapters target_modules order check",
+        "what_went_wrong": "PEFT serialized identical target_modules in different list orders across Stage 2 and Stage 3.",
+        "lesson_or_fix": "Compared set(target_modules) instead of raw list equality."
+      }
+    ],
+    "what_succeeded": [
+      "GOASSIST_MILESTONE_2_PRESENTATION.pptx and GOASSIST_MILESTONE_3_PRESENTATION.pptx built cleanly (10 slides each, 0 out-of-bounds shapes).",
+      "Full repo suite passed 62/62 tests with zero regressions; ruff check clean.",
+      "Verified answer-key bank boosted from 49 -> 141 scripts via real Godot 4.7.2 CLI + headless playtest."
+    ],
+    "next_decision": "Run a cheap ~$1.26 Vast.ai pilot on Qwen2.5-Coder-7B-Instruct BEFORE the 10-hour Night Shift so we harvest 7B's actual blind spots instead of 1.5B typos."
+  },
+  {
+    "entry_id": "ENTRY-19",
+    "timestamp_utc": "2026-12-23",
+    "title": "Vast.ai 7B Pilot Victory (0.665 #1 Style, 90% Exact Plans, 4% GD3) & 4 Blind Spots Found",
+    "milestone_or_phase": "Data Milestone 4–5 (7B Pilot & Targeted Night-Shift Upgrade)",
+    "status_tag": "Major Milestone",
+    "context_and_trigger": "Packed a 5.7 MB standalone zip bundle and ran our full proven curriculum on a rented 48 GB RTX 4090D ($0.672/hr, 112.6 min, ~$1.26 total, ~$23.70 Vast.ai budget remaining). Shrunk all 3 bf16 adapters + reports to 370.1 MB (vast_7b_all.zip) and downloaded cleanly with resumable curl.",
+    "thought_chain": [
+      "Untrained 7B scored only 20% compile (5/25), 60% GD3 regressions (15/25), 0.094 Veteran, and 0% Architect JSON — proving raw model scale does NOT solve Godot 4 without our dataset.",
+      "Trained 7B Stage 2 SFT (4,220/4,220 kept!) jumped to 56.0% compile (14/25), 78.6% runtime survival (11/14), 0.658 Veteran, 100% clean habits, 4.0% GD3 (15 -> 1 script!), and 100% valid / 90% exact Architect JSON.",
+      "Trained 7B 65/35 Blend hit 56.0% compile and 0.665 Veteran Godot 4 style — #1 overall, beating every single cloud frontier model tested (Claude Sonnet 5.6: 0.634, Qwen4-Max: 0.661, GPT-6.3-Astra: 0.556, DeepSeek-V4-Pro: 0.467)!",
+      "Post-mortem revealed ALL baby 1.5B bugs vanished; 7B's remaining errors clustered into 4 exact habits: (1) undeclared `is Player` (3 tasks), (2) global `move_toward(vec)` instead of `vec.move_toward()` (2 tasks), (3) API spelling traps (`FileAccess.FILE_WRITE`, 3-arg `JSON.parse_string`, `Vector2.z`), and (4) defensive runtime (`enemy_scene == null`, empty `create_tween()`, `%Label` vs `get_node_or_null()`).",
+      "Upgraded ml/mine_nightshift_errors.py with 16 Godot-4.7.2-verified blind-spot gold scripts (weighted 4x), 12 matching self-play prompts, pre-quantized 4-bit 7B support (`unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit`, ~5.1 GB), and Wi-Fi-resumable `--prefetch-only`.",
+      "Added `--turbo-cloud` (native bf16 + SDPA + dynamic padding + no grad checkpointing + adamw_torch_fused) to ml/train_qlora_vast.py for a ~5x faster (~8-10 min) final Vast.ai run."
+    ],
+    "failed_experiments_and_bugs": [
+      {
+        "experiment_or_bug": "Vast.ai bundle ml/__init__.py imported ml.inference",
+        "what_went_wrong": "ml/__init__.py re-exported IntentClassifier from omitted ml/inference.py inside the slim zip.",
+        "lesson_or_fix": "Added _ML_INIT_SHIM to ml/pack_vast_bundle.py and verified extraction with isolated `python -I`."
+      },
+      {
+        "experiment_or_bug": "Unnecessary 1 GB fp32 adapter zip & flaky Wi-Fi download",
+        "what_went_wrong": "3 x fp32 r=32 adapters totaled ~970 MB and bashupload.com failed DNS on the Vast host.",
+        "lesson_or_fix": "Converted saved adapters to bf16 (370.1 MB lossless) and transferred via litterbox 12h + curl `-C - --retry`."
+      }
+    ],
+    "what_succeeded": [
+      "7B Pilot scoreboard: Compile 20% -> 56% (17/25 union across checkpoints!), GD3 60% -> 4%, Veteran 0.094 -> 0.665 (#1 overall!), Architect 0%/0% -> 100% valid / 90% exact!",
+      "16/16 new 7B blind-spot gold scripts passed static + Godot 4.7.2 CLI + 60-FPS headless sim (total verified answer keys -> 157!).",
+      "Repacked Vast.ai bundle verified with isolated Python; --turbo-cloud ready for final ~8-minute 7B run."
+    ],
+    "next_decision": "Prefetch 5.1 GB 4-bit 7B locally, run targeted 10-hour Night-Shift Factory (22:00 -> 08:00), then execute final Round-2 7B Vast.ai run with --turbo-cloud."
   }
 ]

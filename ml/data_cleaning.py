@@ -241,3 +241,163 @@ class MinHashDeduplicator:
             key = tuple(int(v) for v in sig[start : start + self.rows_per_band])
             self._buckets[band_idx][key].append(new_id)
         return False, None
+
+
+# ---------------------------------------------------------------------------
+# Round-3 Cleaning Gates (informed by overnight 1.5B failure taxonomy)
+# ---------------------------------------------------------------------------
+
+_EXTENDS_LINE_RE = re.compile(r"^\s*extends\b")
+_FILE_ANNOTATION_RE = re.compile(r"^\s*@(?:tool|icon)\b")
+_HALLUCINATED_ANNOTATION_RE = re.compile(r"@(?:tool_node|export_string)\b")
+_EDITOR_PLUMBING_EXTENDS_RE = re.compile(
+    r"^\s*extends\s+(?:"
+    r"EditorPlugin|EditorInspectorPlugin|EditorImportPlugin|EditorExportPlugin|"
+    r"EditorProperty|EditorSyntaxHighlighter|EditorDebuggerPlugin|"
+    r"EditorTranslationParserPlugin|EditorSceneFormatImporter|EditorScenePostImport|"
+    r"EditorNode3DGizmoPlugin|EditorResourcePreviewGenerator|"
+    r"EditorFileSystemImportFormatSupportQuery"
+    r")\b",
+    re.M,
+)
+_PRELOAD_OR_LOAD_RES_RE = re.compile(r"""\b(?:preload|load)\s*\(\s*["']res://""")
+_STANDALONE_EXTENDS_RE = re.compile(r"^\s*extends\s+([A-Za-z_][A-Za-z0-9_]*)\b", re.M)
+_COMMON_GODOT4_BASE_CLASSES: set[str] = {
+    "Node",
+    "Node2D",
+    "Node3D",
+    "CanvasItem",
+    "CanvasLayer",
+    "Control",
+    "Container",
+    "Panel",
+    "PanelContainer",
+    "VBoxContainer",
+    "HBoxContainer",
+    "MarginContainer",
+    "GridContainer",
+    "ScrollContainer",
+    "CenterContainer",
+    "Label",
+    "RichTextLabel",
+    "Button",
+    "BaseButton",
+    "TextureButton",
+    "CheckBox",
+    "CheckButton",
+    "OptionButton",
+    "LineEdit",
+    "TextEdit",
+    "ProgressBar",
+    "TextureProgressBar",
+    "Slider",
+    "HSlider",
+    "VSlider",
+    "TextureRect",
+    "ColorRect",
+    "TabContainer",
+    "Popup",
+    "PopupPanel",
+    "Window",
+    "CharacterBody2D",
+    "CharacterBody3D",
+    "RigidBody2D",
+    "RigidBody3D",
+    "StaticBody2D",
+    "StaticBody3D",
+    "AnimatableBody2D",
+    "AnimatableBody3D",
+    "Area2D",
+    "Area3D",
+    "CollisionShape2D",
+    "CollisionShape3D",
+    "RayCast2D",
+    "RayCast3D",
+    "ShapeCast2D",
+    "ShapeCast3D",
+    "Sprite2D",
+    "Sprite3D",
+    "AnimatedSprite2D",
+    "AnimatedSprite3D",
+    "Camera2D",
+    "Camera3D",
+    "AnimationPlayer",
+    "AnimationTree",
+    "AudioStreamPlayer",
+    "AudioStreamPlayer2D",
+    "AudioStreamPlayer3D",
+    "Timer",
+    "Path2D",
+    "Path3D",
+    "PathFollow2D",
+    "PathFollow3D",
+    "Marker2D",
+    "Marker3D",
+    "TileMap",
+    "TileMapLayer",
+    "NavigationAgent2D",
+    "NavigationAgent3D",
+    "GPUParticles2D",
+    "GPUParticles3D",
+    "CPUParticles2D",
+    "CPUParticles3D",
+    "Line2D",
+    "Polygon2D",
+    "MeshInstance3D",
+    "MultiMeshInstance3D",
+    "Light2D",
+    "PointLight2D",
+    "DirectionalLight2D",
+    "Light3D",
+    "DirectionalLight3D",
+    "OmniLight3D",
+    "SpotLight3D",
+    "Resource",
+    "RefCounted",
+    "Object",
+    "Shader",
+    "StyleBox",
+    "HTTPRequest",
+}
+
+
+def has_misplaced_file_annotation(content: str) -> bool:
+    """Detect `@tool`/`@icon` appearing after `extends` or invalid hallucinated annotations."""
+    if _HALLUCINATED_ANNOTATION_RE.search(content):
+        return True
+    extends_idx: int | None = None
+    for idx, line in enumerate(content.splitlines()):
+        if extends_idx is None:
+            if _EXTENDS_LINE_RE.match(line):
+                extends_idx = idx
+        elif _FILE_ANNOTATION_RE.match(line):
+            return True
+    return False
+
+
+def is_editor_plugin_plumbing(rel_path: str, content: str) -> bool:
+    """Detect Godot EditorPlugin/Inspector/Importer plumbing that bleeds `@tool` into gameplay code."""
+    _ = rel_path
+    return bool(_EDITOR_PLUMBING_EXTENDS_RE.search(content))
+
+
+def is_heavy_preload_or_asset_manifest(content: str, max_preloads: int = 5) -> bool:
+    """Reject scripts overloaded with hardcoded `preload("res://...")`/`load("res://...")` paths."""
+    count = len(_PRELOAD_OR_LOAD_RES_RE.findall(content))
+    if count > max_preloads:
+        return True
+    code_lines = max(1, sum(1 for ln in content.splitlines() if ln.strip() and not ln.strip().startswith("#")))
+    return (count / code_lines) > 0.20
+
+
+def is_standalone_checkable(content: str) -> bool:
+    """Return True if a script extends a native Godot 4 class and has zero `res://` preload/load calls."""
+    match = _STANDALONE_EXTENDS_RE.search(content)
+    if not match:
+        return False
+    base = match.group(1)
+    if base not in _COMMON_GODOT4_BASE_CLASSES:
+        return False
+    if _PRELOAD_OR_LOAD_RES_RE.search(content):
+        return False
+    return True
