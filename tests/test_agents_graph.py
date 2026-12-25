@@ -149,3 +149,38 @@ def test_guardrails_redaction_and_injection_blocking() -> None:
         rag_docs=rag_docs,
     )
     assert len(warnings) == 1
+
+
+@pytest.mark.asyncio
+async def test_hf_peft_native_gdscript_generation(monkeypatch: pytest.MonkeyPatch) -> None:
+    import asyncio
+
+    from agents.schemas import ScriptGenerationReport
+
+    async def fake_to_thread(fn, *args, **kwargs):  # type: ignore[no-untyped-def]
+        _ = (fn, args, kwargs)
+        return (
+            "```gdscript\nclass_name PlayerMovement\nextends CharacterBody2D\n\nfunc _physics_process(_d: float) -> void:\n\tmove_and_slide()\n```",
+            42,
+            24,
+        )
+
+    monkeypatch.setattr(asyncio, "to_thread", fake_to_thread)
+    client = LLMClient(LLMSettings(backend="hf_peft", model="test-7b", lora_adapter="test-r2"))
+    report, usage = await client.generate_structured(
+        role="gdscript_coder",
+        system_prompt="Write Godot 4 code.",
+        user_prompt="Create player movement.",
+        schema=ScriptGenerationReport,
+        context={
+            "architecture_plan": {
+                "script_path": "res://scripts/ph_move.gd",
+                "target_node_path": "Player",
+            }
+        },
+    )
+    assert report.script_path == "res://scripts/ph_move.gd"
+    assert report.target_node_path == "Player"
+    assert "class_name PlayerMovement" in report.script_content
+    assert "extends CharacterBody2D" in report.script_content
+    assert usage.backend == "hf_peft"

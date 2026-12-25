@@ -1,0 +1,4535 @@
+{
+  "generated_at": "2026-12-25T12:11:37",
+  "round2": true,
+  "elapsed_minutes": 94.9,
+  "best_7b_model": "vast: 7B R2 (65/35 blend)",
+  "entries": [
+    {
+      "model": "local: 1.5B (overnight Stage 2)",
+      "gdscript_benchmark": {
+        "compile_pass_rate": 0.4,
+        "headless_runtime_pass_rate": 1.0,
+        "mean_veteran_score": 0.5536,
+        "gd3_regression_rate": 0.2
+      },
+      "architect_benchmark": {
+        "schema_valid_rate": 0.8,
+        "exact_match_rate": 0.5
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "model": "local: 1.5B (overnight Stage 3)",
+      "gdscript_benchmark": {
+        "compile_pass_rate": 0.28,
+        "headless_runtime_pass_rate": 1.0,
+        "mean_veteran_score": 0.6476,
+        "gd3_regression_rate": 0.16
+      },
+      "architect_benchmark": {
+        "schema_valid_rate": 0.9,
+        "exact_match_rate": 0.5
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "model": "local: 1.5B (65/35 blend)",
+      "gdscript_benchmark": {
+        "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct+overnight_blended_65_35",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.44,
+        "gd3_regression_rate": 0.16,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 11,
+        "headless_runtime_pass_rate": 0.8182,
+        "mean_veteran_score": 0.5984,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 37496.5,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_MOVE_AND_SLIDE",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+              "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 17807.9
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"int\" as \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_and_collide()\" function: argument 1 should be \"Vector2\" but is \"int\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 32035.2
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"points\" variable because the value doesn't have a set type.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.64,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 19704.0
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 21688.5
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.52,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 12224.1
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 28388.6
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Expected end of file.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.95,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 44053.4
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"get_physics_contact_modifier()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_gravity_scale\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"direction\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"direction\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.9,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 65999.1
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_MOVE_AND_SLIDE",
+              "GD3_MOVE_AND_SLIDE",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+              "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+              "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+              "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.48,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 76113.0
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.73,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 53807.1
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_MOVE_AND_SLIDE",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 4 'move_and_slide()' takes zero arguments (velocity is a node property).",
+              "SCRIPT ERROR: Parse Error: Member \"velocity\" redefined (original in native class 'CharacterBody2D')",
+              "SCRIPT ERROR: Parse Error: Too many arguments for \"move_and_slide()\" call. Expected at most 0 but received 1.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 23003.8
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_KINEMATIC2D",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+              "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 21670.5
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 16978.2
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "SCRIPT ERROR: Invalid call. Nonexistent function 'get_size' in base 'Node2D'."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.24,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 11973.5
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Member \"body_entered\" redefined (original in native class 'Area2D')",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.42,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 18230.5
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"color\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"color\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"color\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 19631.9
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 44780.3
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"randomf()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Identifier \"size\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"size\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Function \"randomf()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Identifier \"Coin\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"coin\" variable because the value doesn't have a set type.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 112411.6
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.45,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 28784.3
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot assign a value of type Node to variable \"_input_map\" with specified type InputMap.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"direction\" variable because the value doesn't have a set type.",
+              "SCRIPT ERROR: Parse Error: Identifier \"move_speed\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"move_acceleration\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Too few arguments for \"move_toward()\" call. Expected at least 3 but received 2.",
+              "SCRIPT ERROR: Parse Error: Identifier \"gravity\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"jump_pressed\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 52903.1
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.48,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 35312.0
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Static function \"delete()\" not found in base \"GDScriptNativeClass\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 21753.6
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "ERROR: Tween (bound to /root/SimRoot/CandidateTarget): started with no Tweeners."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.5,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 60141.8
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Expected end of statement after expression, found \":\" instead.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.55,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 58156.3
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.68,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 39860.5
+          }
+        ]
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 0.8,
+        "exact_match_rate": 0.5,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\nconnect_signals.0.source_path\n  Field required [type=missing, input_value={'source_node_path': 'HUD...e': '_on_start_pressed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nconnect_signals.0.target_path\n  Field required [type=missing, input_value={'source_node_path': 'HUD...e': '_on_start_pressed'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "Expecting ',' delimiter: line 1 column 98 (char 97)"
+          }
+        ]
+      },
+      "cost_usd": null
+    },
+    {
+      "model": "vast: 7B R1 (Stage 2 SFT)",
+      "gdscript_benchmark": {
+        "model": "Qwen/Qwen2.5-Coder-7B-Instruct+vast_7b_stage2_sft",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.56,
+        "gd3_regression_rate": 0.04,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 14,
+        "headless_runtime_pass_rate": 0.7857,
+        "mean_veteran_score": 0.6576,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 9860.0,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6241.6
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Invalid operands \"float\" and \"Vector2\" for assignment operator.",
+              "SCRIPT ERROR: Parse Error: Identifier \"animation_player\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 12918.9
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5343.3
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "SCRIPT ERROR: Cannot call method 'instantiate' on a null value."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7287.9
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "ERROR: Node not found: \"%Label\" (relative to \"/root/SimRoot/CandidateTarget\").",
+              "ERROR: Node not found: \"%Button\" (relative to \"/root/SimRoot/CandidateTarget\").",
+              "SCRIPT ERROR: Invalid access to property or key 'pressed' on a base object of type 'null instance'."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10377.2
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.6,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 8889.2
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.93,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 26489.4
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Function \"get_physics_frames_per_second()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector3\".",
+              "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector3\" as \"float\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector3\".",
+              "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector3\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 18273.3
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 9539.4
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.85,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 23479.6
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.9,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 11499.3
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_KINEMATIC2D",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+              "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3957.8
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2191.6
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.38,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2148.9
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.52,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 9767.1
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"InputCaptureMode\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"input_capture_mode\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.8,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 18934.5
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 12536.5
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"player\" variable because the value doesn't have a set type.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 12945.5
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 8445.1
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector2\" as \"float\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.9,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 11678.7
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.58,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 7417.0
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot find member \"FILE_WRITE\" in base \"FileAccess\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.3,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 2897.3
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "ERROR: Tween (bound to /root/SimRoot/CandidateTarget): started with no Tweeners."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.52,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3296.6
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Too many arguments for \"parse_string()\" call. Expected at most 1 but received 3.",
+              "SCRIPT ERROR: Parse Error: Static function \"get_error_text()\" not found in base \"GDScriptNativeClass\".",
+              "SCRIPT ERROR: Parse Error: Cannot find member \"result\" in base \"JSON\".",
+              "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 5390.8
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4554.6
+          }
+        ]
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.9,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          }
+        ]
+      },
+      "cost_usd": null
+    },
+    {
+      "model": "vast: 7B R1 (65/35 blend)",
+      "gdscript_benchmark": {
+        "model": "Qwen/Qwen2.5-Coder-7B-Instruct+vast_7b_blended_65_35",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.56,
+        "gd3_regression_rate": 0.04,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 14,
+        "headless_runtime_pass_rate": 0.6429,
+        "mean_veteran_score": 0.6648,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 9402.7,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6196.2
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Invalid operands \"float\" and \"Vector2\" for assignment operator.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.84,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 12888.3
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "SCRIPT ERROR: Parse Error: Could not find type \"Player\" in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5142.5
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "SCRIPT ERROR: Cannot call method 'instantiate' on a null value."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7123.6
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "ERROR: Node not found: \"%Label\" (relative to \"/root/SimRoot/CandidateTarget\").",
+              "ERROR: Node not found: \"%Button\" (relative to \"/root/SimRoot/CandidateTarget\").",
+              "SCRIPT ERROR: Invalid access to property or key 'pressed' on a base object of type 'null instance'."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10260.0
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.54,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 5369.0
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_angular_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_positional_offset\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.93,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 28274.2
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"get_physics_delta()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Cannot find member \"z\" in base \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Function \"get_physics_delta()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Function \"get_physics_delta()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Function \"get_physics_delta()\" not found in base self.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 22271.4
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 9631.3
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.85,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 23339.2
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector2\" as \"float\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.9,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 13608.4
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_KINEMATIC2D",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+              "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3728.9
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2223.4
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "ERROR: Node not found: \"%Label\" (relative to \"/root/SimRoot/CandidateTarget\").",
+              "SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'null instance'."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.38,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2255.8
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "SCRIPT ERROR: Invalid access to property or key 'body_entered' on a base object of type 'Node'."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.58,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3068.7
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.68,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7112.0
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 12326.2
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"TIMER_ONE_SHOT\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 13068.1
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Too many arguments for \"is_zero_approx()\" call. Expected at most 1 but received 2.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10960.8
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 1 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Cannot pass a value of type \"Vector2\" as \"float\".",
+              "SCRIPT ERROR: Parse Error: Invalid argument for \"move_toward()\" function: argument 2 should be \"float\" but is \"Vector2\".",
+              "SCRIPT ERROR: Parse Error: Value of type \"float\" cannot be assigned to a variable of type \"Vector2\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.9,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 11596.9
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.58,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 7242.6
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot find member \"FILE_WRITE\" in base \"FileAccess\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.3,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 2846.7
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "ERROR: Tween (bound to /root/SimRoot/CandidateTarget): started with no Tweeners."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.52,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3232.3
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Annotation \"@tool\" must be at the top of the script, before \"extends\" and \"class_name\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.36,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 6693.8
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4606.4
+          }
+        ]
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.9,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          }
+        ]
+      },
+      "cost_usd": null
+    },
+    {
+      "model": "vast: 7B R2 (Stage 2 SFT)",
+      "gdscript_benchmark": {
+        "model": "Qwen/Qwen2.5-Coder-7B-Instruct+vast_7b_r2_stage2_sft",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.68,
+        "gd3_regression_rate": 0.04,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 17,
+        "headless_runtime_pass_rate": 1.0,
+        "mean_veteran_score": 0.6232,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 7894.1,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 11500.0
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 17103.3
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5382.1
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.8,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7798.3
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.64,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5108.0
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"velocity\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.68,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10016.8
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"set_physics_interpolation_weight()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Function \"set_physics_interpolation_weight()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Function \"set_physics_interpolation_weight()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.95,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 30573.4
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7373.2
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"flip_h\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 4895.2
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"_previous_value\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_previous_value\" not declared in the current scope.",
+              "SCRIPT ERROR: Parse Error: Identifier \"_previous_value\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.85,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 18444.4
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3612.0
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_KINEMATIC2D",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+              "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2593.5
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.54,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2880.9
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Static function \"get_window_size()\" not found in base \"GDScriptNativeClass\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 867.0
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.22,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 1526.4
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.8,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7191.0
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find base class \"WeaponData\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 5719.4
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3899.6
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.38,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 1920.9
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10171.6
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.89,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 15431.1
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+              "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+              "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.55,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 11758.3
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.8,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5308.0
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.36,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 3765.9
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2513.3
+          }
+        ]
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.9,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          }
+        ]
+      },
+      "cost_usd": null
+    },
+    {
+      "model": "vast: 7B R2 (Stage 3 DPO)",
+      "gdscript_benchmark": {
+        "model": "Qwen/Qwen2.5-Coder-7B-Instruct+vast_7b_r2_stage3_dpo",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.52,
+        "gd3_regression_rate": 0.04,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 13,
+        "headless_runtime_pass_rate": 0.9231,
+        "mean_veteran_score": 0.6648,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 7988.2,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"get_travel_distance_squared()\" not found in base self.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 1.0,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 31345.4
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"gravity\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6397.2
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3134.7
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"INFINITE_TIMEOUT_SEC\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 1.0,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 21910.3
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.64,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3002.3
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot find member \"basis\" in base \"Transform2D\".",
+              "SCRIPT ERROR: Parse Error: Cannot find member \"basis\" in base \"Transform2D\".",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"direction\" variable because the value doesn't have a set type.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7173.4
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Standalone lambdas cannot be accessed. Consider assigning it to a variable.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.73,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 15655.6
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 15062.9
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"flip_h\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 9743.9
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.85,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 18951.1
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3322.5
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_KINEMATIC2D",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+              "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2375.0
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.54,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3501.9
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Static function \"get_window_size()\" not found in base \"GDScriptNativeClass\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 838.3
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [
+              "SCRIPT ERROR: Invalid access to property or key 'body_entered' on a base object of type 'Node'."
+            ],
+            "position_changed": false,
+            "veteran_score": 0.58,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 1823.7
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.87,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 12623.2
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find base class \"WeaponData\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 4840.1
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3676.7
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"radius_changed\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.59,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 4840.3
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6468.6
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.79,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7699.9
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Cannot find member \"FILE_WRITE\" in base \"FileAccess\".",
+              "SCRIPT ERROR: Parse Error: Cannot find member \"FILE_READ\" in base \"FileAccess\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.55,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 4400.9
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.54,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3408.4
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Unrecognized annotation: \"@export_static\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 4130.5
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3377.4
+          }
+        ]
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.9,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          }
+        ]
+      },
+      "cost_usd": null
+    },
+    {
+      "model": "vast: 7B R2 (65/35 blend)",
+      "gdscript_benchmark": {
+        "model": "Qwen/Qwen2.5-Coder-7B-Instruct+vast_7b_r2_blended_65_35",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.72,
+        "gd3_regression_rate": 0.04,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 18,
+        "headless_runtime_pass_rate": 1.0,
+        "mean_veteran_score": 0.612,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 6445.9,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 8563.9
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 16074.5
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5396.8
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 5278.5
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.64,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2758.7
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Identifier \"velocity\" not declared in the current scope.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.6,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6046.3
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.73,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 17350.4
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7161.0
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 6548.6
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Preload file \"uid://a975q682gkzj\" does not exist.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.85,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 20170.2
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3311.5
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GD3_KINEMATIC2D",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+              "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2388.6
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.54,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2783.7
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Static function \"get_window_size()\" not found in base \"GDScriptNativeClass\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 838.3
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.22,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 1471.7
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.8,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 9030.4
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Could not find base class \"WeaponData\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 4808.5
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4593.8
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2902.2
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6368.6
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.79,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 9914.8
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+              "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+              "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+              "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.55,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 6273.9
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.8,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4861.6
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Unrecognized annotation: \"@export_static\".",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3772.9
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2478.9
+          }
+        ]
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 1.0,
+        "exact_match_rate": 0.9,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": true,
+            "exact_match": false,
+            "error": ""
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": true,
+            "exact_match": true,
+            "error": ""
+          }
+        ]
+      },
+      "cost_usd": null
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "gdscript_benchmark": {
+        "model": "google/gemini-4-neon",
+        "num_tasks": 25,
+        "compile_pass_rate": 0.88,
+        "gd3_regression_rate": 0.0,
+        "godot_cli_verified_tasks": 23,
+        "headless_sim_ran_tasks": 22,
+        "headless_runtime_pass_rate": 1.0,
+        "mean_veteran_score": 0.5248,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 14497.0,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 13501.8
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 18105.2
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.73,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10397.3
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.74,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 28413.7
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.65,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 9935.6
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.48,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 12880.5
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": false,
+            "error_codes": [
+              "EMPTY_SCRIPT"
+            ],
+            "errors": [
+              "Script content is empty."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.0,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 25523.2
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10028.1
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.84,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 13378.9
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": false,
+            "godot_cli_checked": true,
+            "error_codes": [
+              "GODOT_CLI_ERROR",
+              "GODOT_CLI_ERROR"
+            ],
+            "errors": [
+              "SCRIPT ERROR: Parse Error: Expected \":\" after \"if\" condition.",
+              "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.79,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 30502.6
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7225.0
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 7070.4
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 8303.3
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 13291.4
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.22,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 5938.1
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 10651.7
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.6,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 10036.6
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.93,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 16494.8
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": false,
+            "godot_cli_checked": false,
+            "error_codes": [
+              "EMPTY_SCRIPT"
+            ],
+            "errors": [
+              "Script content is empty."
+            ],
+            "headless_sim_ran": false,
+            "headless_sim_passed": false,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.0,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 37524.5
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 16363.2
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.38,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 11563.1
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.3,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 11511.6
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 7466.9
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 7138.3
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.68,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 19178.4
+          }
+        ],
+        "base_url": "https://openrouter.ai/api/v1",
+        "token_usage": {
+          "prompt_tokens": 9919,
+          "completion_tokens": 39295,
+          "reported_cost_usd": 0.619182
+        }
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 0.0,
+        "exact_match_rate": 0.0,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Flip Player/...es': {'flip_h': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Flip Player/...es': {'flip_h': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Reset horizo...s': {'flip_h': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Reset horizo...s': {'flip_h': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Assign the t...ure': 'res://OC.png'}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Assign the t...ure': 'res://OC.png'}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'plan_summary': 'Hide th...': {'visible': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'plan_summary': 'Hide th...': {'visible': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Enable one-w...way_collision': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Enable one-w...way_collision': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Disable grav...'gravity_scale': 0.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Disable grav...'gravity_scale': 0.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Enable posit...moothing_speed': 5.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Enable posit...moothing_speed': 5.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Set the one_...': {'one_shot': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Set the one_...': {'one_shot': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Connect the ...'_on_start_pressed'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Connect the ...'_on_start_pressed'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "Unterminated string starting at: line 8 column 7 (char 267)"
+          }
+        ]
+      },
+      "cost_usd": 0.619182
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "gdscript_benchmark": {
+        "model": "openai/gpt-6.3-astra",
+        "num_tasks": 25,
+        "compile_pass_rate": 1.0,
+        "gd3_regression_rate": 0.0,
+        "godot_cli_verified_tasks": 25,
+        "headless_sim_ran_tasks": 25,
+        "headless_runtime_pass_rate": 1.0,
+        "mean_veteran_score": 0.5556,
+        "veteran_clean_rate": 1.0,
+        "mean_latency_ms": 3073.6,
+        "details": [
+          {
+            "id": "cb2d_wasd",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.68,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2819.3
+          },
+          {
+            "id": "cb2d_platformer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4401.4
+          },
+          {
+            "id": "area2d_pickup",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2492.6
+          },
+          {
+            "id": "timer_spawner",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.82,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4236.5
+          },
+          {
+            "id": "hud_canvaslayer",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.58,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2087.3
+          },
+          {
+            "id": "rb2d_projectile",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.48,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2198.2
+          },
+          {
+            "id": "camera_shake",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.52,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 5484.2
+          },
+          {
+            "id": "cb3d_fps",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4511.3
+          },
+          {
+            "id": "anim_sprite_state",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.84,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3841.5
+          },
+          {
+            "id": "health_component",
+            "category": "generation",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.73,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3422.8
+          },
+          {
+            "id": "fix_velocity_redefined",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.62,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2143.4
+          },
+          {
+            "id": "fix_kinematic_yield",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.66,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 2354.0
+          },
+          {
+            "id": "fix_instance_export",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.4,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 1776.1
+          },
+          {
+            "id": "fix_spatial_window",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 1903.7
+          },
+          {
+            "id": "fix_area_connect",
+            "category": "gd3_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.22,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 2265.0
+          },
+          {
+            "id": "vet_hit_flash_tween",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2389.9
+          },
+          {
+            "id": "vet_weapon_resource",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.46,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2018.8
+          },
+          {
+            "id": "vet_coin_signal_up",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.72,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 4076.3
+          },
+          {
+            "id": "vet_hitbox_resize",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.6,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 6008.8
+          },
+          {
+            "id": "vet_smooth_acceleration",
+            "category": "veteran_trap",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.76,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3833.7
+          },
+          {
+            "id": "fix_deg_rand_lerp",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.38,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 3303.0
+          },
+          {
+            "id": "fix_file_access",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.3,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 2328.9
+          },
+          {
+            "id": "fix_tween_node",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.44,
+            "veteran_tier": "solid",
+            "anti_patterns": [],
+            "latency_ms": 2159.3
+          },
+          {
+            "id": "fix_json_parse",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": false,
+            "veteran_score": 0.16,
+            "veteran_tier": "brute_or_basic",
+            "anti_patterns": [],
+            "latency_ms": 1763.6
+          },
+          {
+            "id": "fix_physics_in_process_smell",
+            "category": "gd3_extended_repair",
+            "valid": true,
+            "godot_cli_checked": true,
+            "error_codes": [],
+            "errors": [],
+            "headless_sim_ran": true,
+            "headless_sim_passed": true,
+            "headless_runtime_errors": [],
+            "position_changed": true,
+            "veteran_score": 0.68,
+            "veteran_tier": "veteran",
+            "anti_patterns": [],
+            "latency_ms": 3020.7
+          }
+        ],
+        "base_url": "https://openrouter.ai/api/v1",
+        "token_usage": {
+          "prompt_tokens": 9063,
+          "completion_tokens": 4403,
+          "reported_cost_usd": 0.248624
+        }
+      },
+      "architect_benchmark": {
+        "num_tasks": 10,
+        "schema_valid_rate": 0.0,
+        "exact_match_rate": 0.0,
+        "details": [
+          {
+            "id": "arch_flip_h",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...es': {'flip_h': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...es': {'flip_h': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_unflip_h",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...s': {'flip_h': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...s': {'flip_h': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_texture",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...ure': 'res://OC.png'}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...ure': 'res://OC.png'}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_hide",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...': {'visible': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...': {'visible': False}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_one_way",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...way_collision': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...way_collision': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_gravity_zero",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...'gravity_scale': 0.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...'gravity_scale': 0.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_cam_smooth",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...moothing_speed': 5.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...moothing_speed': 5.0}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_timer_oneshot",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...': {'one_shot': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...': {'one_shot': True}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_signal_btn",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'actions': [{'action': '...'_on_start_pressed'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'actions': [{'action': '...'_on_start_pressed'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          },
+          {
+            "id": "arch_qa_tween",
+            "schema_valid": false,
+            "exact_match": false,
+            "error": "2 validation errors for ArchitecturePlan\ngoal\n  Field required [type=missing, input_value={'summary': 'Use create_t...hanges_required': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nintent\n  Field required [type=missing, input_value={'summary': 'Use create_t...hanges_required': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          }
+        ]
+      },
+      "cost_usd": 0.248624
+    }
+  ]
+}

@@ -128,6 +128,32 @@ def _extract_scene_node_types(scene_dict: dict[str, Any]) -> list[str]:
     return types
 
 
+_NODE_TYPE_ALIASES: dict[str, str] = {
+    "Character2D": "CharacterBody2D",
+    "Character3D": "CharacterBody3D",
+    "KinematicBody2D": "CharacterBody2D",
+    "KinematicBody3D": "CharacterBody3D",
+    "Rigid2D": "RigidBody2D",
+    "Rigid3D": "RigidBody3D",
+    "Static2D": "StaticBody2D",
+    "Static3D": "StaticBody3D",
+    "Spatial": "Node3D",
+    "Sprite": "Sprite2D",
+    "AnimatedSprite": "AnimatedSprite2D",
+    "Position2D": "Marker2D",
+    "Position3D": "Marker3D",
+    "Particles2D": "GPUParticles2D",
+    "Particles": "GPUParticles3D",
+    "Collision2D": "CollisionShape2D",
+    "Collision3D": "CollisionShape3D",
+}
+
+
+def _normalize_godot4_node_type(node_type: str) -> str:
+    cleaned = str(node_type or "").strip()
+    return _NODE_TYPE_ALIASES.get(cleaned, cleaned)
+
+
 class GoAssistOrchestrator:
     """Compiles and executes the 4-agent LangGraph workflow with bounded self-correction."""
 
@@ -340,9 +366,10 @@ class GoAssistOrchestrator:
                 if _node_exists_in_tree(current_tree, expected_path):
                     continue
                 try:
+                    norm_type = _normalize_godot4_node_type(node_spec.node_type)
                     res = await self.toolbox.create_node(
                         parent_path=node_spec.parent_path,
-                        node_type=node_spec.node_type,
+                        node_type=norm_type,
                         node_name=node_spec.node_name,
                         properties=node_spec.properties,
                     )

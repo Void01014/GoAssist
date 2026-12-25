@@ -1,0 +1,127 @@
+{
+  "best_7b_model": "vast: 7B R2 (65/35 blend)",
+  "remaining_error_count": 7,
+  "remaining_errors": [
+    {
+      "id": "rb2d_projectile",
+      "category": "generation",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Identifier \"velocity\" not declared in the current scope.",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.6
+    },
+    {
+      "id": "health_component",
+      "category": "generation",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Preload file \"uid://a975q682gkzj\" does not exist.",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.85
+    },
+    {
+      "id": "fix_kinematic_yield",
+      "category": "gd3_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GD3_KINEMATIC2D",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "Godot 3 'KinematicBody2D' was renamed in Godot 4.",
+        "SCRIPT ERROR: Parse Error: Could not find base class \"KinematicBody2D\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.66
+    },
+    {
+      "id": "fix_spatial_window",
+      "category": "gd3_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Static function \"get_window_size()\" not found in base \"GDScriptNativeClass\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.16
+    },
+    {
+      "id": "vet_weapon_resource",
+      "category": "veteran_trap",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Could not find base class \"WeaponData\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.44
+    },
+    {
+      "id": "fix_file_access",
+      "category": "gd3_extended_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type.",
+        "SCRIPT ERROR: Parse Error: Function \"get_user_dir()\" not found in base self.",
+        "SCRIPT ERROR: Parse Error: Cannot infer the type of \"path\" variable because the value doesn't have a set type."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.55
+    },
+    {
+      "id": "fix_json_parse",
+      "category": "gd3_extended_repair",
+      "compile_valid": false,
+      "runtime_passed": false,
+      "error_codes": [
+        "GODOT_CLI_ERROR",
+        "GODOT_CLI_ERROR"
+      ],
+      "errors": [
+        "SCRIPT ERROR: Parse Error: Unrecognized annotation: \"@export_static\".",
+        "ERROR: Failed to load script \"res://check_target.gd\" with error \"Parse error\"."
+      ],
+      "runtime_errors": [],
+      "veteran_score": 0.46
+    }
+  ]
+}

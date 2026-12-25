@@ -10,18 +10,19 @@ function NodeRow({ node, depth = 0 }: { node: SceneNodeInfo; depth?: number }) {
   return (
     <div>
       <div
-        className="flex items-center justify-between py-1 px-2 rounded hover:bg-slate-800/70 text-xs"
+        className="flex items-center justify-between py-1.5 px-2 rounded-md hover:bg-white/[0.05] text-xs font-mono transition"
         style={{ paddingLeft: `${depth * 14 + 8}px` }}
       >
         <div className="flex items-center gap-1.5 min-w-0">
-          <Boxes className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-          <span className="font-medium text-slate-200 truncate">{node.name}</span>
-          <span className="text-[10px] text-slate-500 shrink-0">({node.type})</span>
+          {depth > 0 && <span className="text-neutral-700 shrink-0">└</span>}
+          <Boxes className="w-3.5 h-3.5 text-neutral-300 shrink-0" />
+          <span className="text-neutral-100 truncate">{node.name}</span>
+          <span className="text-[10px] text-neutral-500 shrink-0">({node.type})</span>
         </div>
         {node.script && (
           <span
             title={node.script}
-            className="flex items-center gap-1 text-[10px] text-emerald-400 shrink-0 ml-2"
+            className="flex items-center gap-1 text-[10px] text-white shrink-0 ml-2"
           >
             <FileCode2 className="w-3 h-3" />
           </span>
@@ -40,37 +41,41 @@ export function SceneTreePanel({ status, onRefresh }: SceneTreePanelProps) {
   const root = status?.scene_tree?.root || null;
 
   return (
-    <aside className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex flex-col h-full">
+    <aside className="terminal-panel rounded-xl p-4 flex flex-col h-full">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Godot 4 SceneTree
+        <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+          Scene Tree
         </h2>
         <button
           type="button"
           onClick={onRefresh}
-          className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition"
-          title="Refresh SceneTree"
+          className="p-1.5 rounded-md border border-transparent hover:border-neutral-700 hover:bg-white/[0.04] text-neutral-400 hover:text-white transition"
+          title="Refresh Scene Tree"
         >
           <RefreshCw className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="mb-3 flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-2.5 py-1.5 text-xs">
+      <div className="mb-3 flex items-center gap-2 rounded-lg border border-neutral-800 bg-[#080808] px-2.5 py-1.5 font-mono text-[11px]">
         <span
           className={`h-2 w-2 rounded-full ${
-            connected ? "bg-emerald-400" : "bg-amber-400"
+            connected && mode !== "mock"
+              ? "bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] animate-pulse"
+              : connected
+              ? "bg-neutral-400"
+              : "bg-neutral-700 border border-neutral-500"
           }`}
         />
-        <span className="text-slate-200 font-medium">
-          {connected ? (mode === "mock" ? "Mock Bridge" : "Connected") : "Disconnected"}
+        <span className="text-neutral-200">
+          {connected ? (mode === "mock" ? "mock" : "live") : "offline"}
         </span>
-        <span className="ml-auto text-[10px] text-slate-500">
-          {status?.engine?.engine_version || "4.3"}
+        <span className="ml-auto text-[10px] text-neutral-500">
+          v{status?.engine?.engine_version || "4.3"}
         </span>
       </div>
 
       {status?.scene_tree?.scene_path && (
-        <div className="text-[11px] text-slate-400 mb-2 truncate font-mono">
+        <div className="font-mono text-[11px] text-neutral-500 mb-2 truncate px-1">
           {status.scene_tree.scene_path}
         </div>
       )}
@@ -79,8 +84,8 @@ export function SceneTreePanel({ status, onRefresh }: SceneTreePanelProps) {
         {root ? (
           <NodeRow node={root} />
         ) : (
-          <p className="text-xs text-slate-500 italic py-4 text-center">
-            No active SceneTree loaded.
+          <p className="font-mono text-xs text-neutral-600 py-6 text-center">
+            no active scene
           </p>
         )}
       </div>

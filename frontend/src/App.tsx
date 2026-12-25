@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Gamepad2, LogOut, Send, Sparkles } from "lucide-react";
+import { ChevronDown, ChevronRight, LogOut, Send, Terminal } from "lucide-react";
 import {
   fetchGodotStatus,
   fetchMe,
@@ -23,25 +23,20 @@ import type {
   UserPublic,
 } from "./types";
 
-const SAMPLE_PROMPTS = [
-  "Create a 2D player CharacterBody2D with CollisionShape2D and WASD movement script",
-  "Add a CanvasLayer HUD with ScoreLabel and StartButton connected via pressed signal",
-  "Create an Area2D coin pickup with CollisionShape2D and body_entered signal",
-];
-
 export function App() {
   const [token, setToken] = useState<string>(() => localStorage.getItem("goassist_token") || "");
   const [user, setUser] = useState<UserPublic | null>(null);
   const [sessionId] = useState<string>(() => `sess-${crypto.randomUUID().slice(0, 8)}`);
   const [activeTab, setActiveTab] = useState<"workbench" | "history">("workbench");
 
-  const [prompt, setPrompt] = useState(SAMPLE_PROMPTS[0]);
+  const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [godotStatus, setGodotStatus] = useState<GodotStatusResponse | null>(null);
   const [mlInfo, setMlInfo] = useState<Record<string, unknown> | null>(null);
   const [result, setResult] = useState<GoAssistResponse | null>(null);
   const [turns, setTurns] = useState<SessionTurn[]>([]);
+  const [showDiagnostics, setShowDiagnostics] = useState(false);
 
   const refreshStatus = useCallback(async () => {
     try {
@@ -76,6 +71,7 @@ export function App() {
     setToken("");
     setUser(null);
     setResult(null);
+    setShowDiagnostics(false);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -86,6 +82,7 @@ export function App() {
     try {
       const res = await submitAssist(token, prompt, sessionId);
       setResult(res);
+      setShowDiagnostics(false);
       const [hist] = await Promise.all([
         fetchSessionHistory(token, sessionId),
         refreshStatus(),
@@ -103,32 +100,29 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-slate-100 flex flex-col">
-      <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div className="min-h-screen bg-terminal-grid text-neutral-100 flex flex-col">
+      <header className="sticky top-0 z-20 border-b border-neutral-800/90 bg-[#050505]/90 backdrop-blur-md px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
-            <Gamepad2 className="w-5 h-5" />
+          <div className="h-8 w-8 rounded-lg bg-white text-black flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.12)]">
+            <Terminal className="w-4 h-4 stroke-[2.2]" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-white">GoAssist</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                Godot 4.3 MCP + LangGraph
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400">
-              Active ML: {String(mlInfo?.active_model || "loading")} · Session: {sessionId}
-            </p>
+          <div className="flex items-baseline gap-2">
+            <span className="font-mono font-semibold text-sm tracking-tight text-white">
+              GoAssist
+            </span>
+            <span className="font-mono text-[11px] text-neutral-500">~/godot4</span>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex rounded-lg bg-slate-900 p-1 text-xs border border-slate-800">
+          <div className="flex rounded-lg bg-[#0a0a0a] p-1 text-xs font-mono border border-neutral-800">
             <button
               type="button"
               onClick={() => setActiveTab("workbench")}
-              className={`px-3 py-1 rounded-md transition ${
-                activeTab === "workbench" ? "bg-sky-600 text-white" : "text-slate-400 hover:text-white"
+              className={`px-3 py-1 rounded-md transition-all duration-150 ${
+                activeTab === "workbench"
+                  ? "bg-white text-black font-medium shadow-sm"
+                  : "text-neutral-400 hover:text-white"
               }`}
             >
               Workbench
@@ -136,21 +130,23 @@ export function App() {
             <button
               type="button"
               onClick={() => setActiveTab("history")}
-              className={`px-3 py-1 rounded-md transition ${
-                activeTab === "history" ? "bg-sky-600 text-white" : "text-slate-400 hover:text-white"
+              className={`px-3 py-1 rounded-md transition-all duration-150 ${
+                activeTab === "history"
+                  ? "bg-white text-black font-medium shadow-sm"
+                  : "text-neutral-400 hover:text-white"
               }`}
             >
-              Session History ({turns.length})
+              History ({turns.length})
             </button>
           </div>
 
-          <div className="text-xs text-slate-400 hidden sm:block">
+          <div className="text-xs font-mono text-neutral-500 hidden sm:block">
             {user?.email}
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="p-2 rounded-lg border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white transition"
+            className="p-2 rounded-lg border border-neutral-800 bg-[#0a0a0a] hover:bg-neutral-900 hover:border-neutral-600 text-neutral-400 hover:text-white transition"
             title="Sign Out"
           >
             <LogOut className="w-4 h-4" />
@@ -170,74 +166,105 @@ export function App() {
             <>
               <form
                 onSubmit={handleSubmit}
-                className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3"
+                className="terminal-panel rounded-xl p-4 space-y-3 transition-colors"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                    Godot 4 Developer Prompt
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SAMPLE_PROMPTS.map((sample, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setPrompt(sample)}
-                        className="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-                      >
-                        Preset {i + 1}
-                      </button>
-                    ))}
-                  </div>
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="goassist-prompt"
+                    className="font-mono text-xs text-neutral-400 tracking-wide"
+                  >
+                    <span className="text-white">goassist@godot4</span>
+                    <span className="text-neutral-600">:</span>
+                    <span className="text-neutral-400">~</span>
+                    <span className="text-white">$</span>
+                    <span className="ml-2 text-neutral-500">command</span>
+                  </label>
                 </div>
 
                 <textarea
+                  id="goassist-prompt"
                   rows={3}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  placeholder="Describe the Godot 4 scene nodes, signals, or GDScript behavior..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+                  onKeyDown={(e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                      e.preventDefault();
+                      void handleSubmit(e as unknown as React.FormEvent);
+                    }
+                  }}
+                  placeholder="Describe the Godot 4 nodes, signals, or GDScript behavior you want to build..."
+                  className="w-full rounded-lg border border-neutral-800 bg-[#080808] p-3 font-mono text-sm text-neutral-100 placeholder-neutral-600 focus:border-white/50 focus:outline-none focus:ring-1 focus:ring-white/20 transition resize-y"
                 />
 
                 {error && (
-                  <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
-                    {error}
+                  <div className="rounded-lg border border-dashed border-neutral-500 bg-[#0a0a0a] px-3 py-2 font-mono text-xs text-neutral-200">
+                    [ERR] {error}
                   </div>
                 )}
 
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500">
-                    Scene mutations go strictly through atomic Godot MCP tools (zero raw .tscn edits).
+                <div className="flex items-center justify-end gap-3">
+                  <span className="font-mono text-[10px] text-neutral-600 hidden sm:inline">
+                    Ctrl+Enter to run
                   </span>
                   <button
                     type="submit"
-                    disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white transition"
+                    disabled={loading || !prompt.trim()}
+                    className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-neutral-200 disabled:opacity-40 disabled:hover:bg-white px-4 py-2 font-mono text-xs font-semibold text-black transition-all duration-150"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    {loading ? "Running 4 Agents..." : "Run GoAssist Pipeline"}
+                    {loading ? "executing..." : "Run"}
                   </button>
                 </div>
               </form>
 
               {result && (
-                <div className="space-y-4">
-                  <MLTriageBadge prediction={result.ml_prediction} />
-
-                  <AgentStepper
-                    steps={result.agent_trace}
-                    retryCount={result.retry_count}
-                  />
-
+                <div className="space-y-3">
                   <GDScriptViewer
                     scriptPath={result.script_path}
                     scriptContent={result.generated_script}
                     verdict={result.review_verdict}
                   />
 
-                  <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                    <MCPAuditLog calls={result.mcp_tool_calls} />
-                    <RAGSourcesPanel docs={result.rag_docs} />
+                  <div className="terminal-panel rounded-xl overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setShowDiagnostics((v) => !v)}
+                      className="w-full px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition"
+                    >
+                      <span className="inline-flex items-center gap-2 font-mono text-xs text-neutral-200">
+                        {showDiagnostics ? (
+                          <ChevronDown className="w-3.5 h-3.5 text-white" />
+                        ) : (
+                          <ChevronRight className="w-3.5 h-3.5 text-neutral-500" />
+                        )}
+                        <span className="text-neutral-500">&gt;</span> Diagnostics
+                      </span>
+                      <span className="font-mono text-[11px] text-neutral-500">
+                        {result.agent_trace.length} agents · {result.mcp_tool_calls.length} tools ·{" "}
+                        {result.rag_docs.length} docs
+                      </span>
+                    </button>
+
+                    {showDiagnostics && (
+                      <div className="border-t border-neutral-800 p-4 space-y-4 bg-[#080808]/60">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-800/80 font-mono text-[11px] text-neutral-500">
+                          <span>Active ML: {String(mlInfo?.active_model || "unknown")}</span>
+                          <span>Session: {sessionId}</span>
+                        </div>
+
+                        <MLTriageBadge prediction={result.ml_prediction} />
+
+                        <AgentStepper
+                          steps={result.agent_trace}
+                          retryCount={result.retry_count}
+                        />
+
+                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                          <MCPAuditLog calls={result.mcp_tool_calls} />
+                          <RAGSourcesPanel docs={result.rag_docs} />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

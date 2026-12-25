@@ -191,7 +191,7 @@ def create_app() -> FastAPI:
     async def global_exception_handler(_req: Request, exc: Exception) -> JSONResponse:
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={"detail": f"Internal GoAssist error: {type(exc).__name__}"},
+            content={"detail": f"Internal GoAssist error: {type(exc).__name__}: {str(exc)[:220]}"},
         )
 
     application.include_router(auth_router)
